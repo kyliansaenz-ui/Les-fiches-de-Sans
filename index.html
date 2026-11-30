@@ -2308,9 +2308,6 @@
 
   <audio id="bgAudio" loop></audio>
 
-  <!-- Chargement optionnel de fiches.js lorsqu'il est présent sur GitHub -->
-  <script src="fiches.js"></script>
-
   <script>
     (function () {
       "use strict";
@@ -2588,7 +2585,8 @@
       ];
 
       // Fusion automatique avec fiches.js si le fichier est présent sur GitHub
-      if (Array.isArray(window.FICHES_DATA)) {
+      function applyExternalFiches() {
+        if (!Array.isArray(window.FICHES_DATA)) return;
         window.FICHES_DATA.forEach(function (ext) {
           const target = CHARACTERS.find(function (c) { return c.id === ext.id; });
           if (target) {
@@ -4472,6 +4470,10 @@
           };
         });
 
+        const photoCount = exportPayload.filter(function (p) {
+          return typeof p.image === "string" && p.image.indexOf("data:image/") === 0;
+        }).length;
+
         const fileContent =
           "// Fichier généré depuis Les Fiches de Sans\n"
           + "// Place ce fichier dans le même dossier que index.html sur ton dépôt GitHub.\n"
@@ -4487,7 +4489,7 @@
           link.click();
           document.body.removeChild(link);
           setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          showToast("Fichier fiches.js téléchargé avec tes photos et textes !", "#10b981");
+          showToast("fiches.js téléchargé (" + photoCount + " photo(s) incluse(s)) !", "#10b981");
         } catch (err) {
           showToast("Impossible de lancer le téléchargement dans cet aperçu", "#ef4444");
         }
@@ -4516,6 +4518,15 @@
 
       // Affichage immédiat des 22 cartes
       renderCards();
+
+      // Chargement anti-cache de fiches.js depuis GitHub (évite que le PC garde une vieille version)
+      const fichesScript = document.createElement("script");
+      fichesScript.src = "fiches.js?v=" + Date.now();
+      fichesScript.onload = function () {
+        applyExternalFiches();
+        renderCards();
+      };
+      document.head.appendChild(fichesScript);
     })();
   </script>
 </body>
