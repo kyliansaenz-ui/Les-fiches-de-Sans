@@ -433,17 +433,27 @@
       overflow: hidden;
     }
 
+    .fear-portrait-zoom {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.55s ease;
+    }
+
+    .char-card[data-id="fear"]:hover .fear-portrait-zoom,
+    .char-card[data-id="fear"].touch-active .fear-portrait-zoom {
+      transform: scale(1.05);
+    }
+
     .fear-portrait-stage img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
-      transition: transform 0.55s ease, filter 0.35s ease;
+      transition: filter 0.35s ease;
     }
 
     .char-card[data-id="fear"]:hover .fear-portrait-stage img,
     .char-card[data-id="fear"].touch-active .fear-portrait-stage img {
-      transform: scale(1.05);
       filter: contrast(1.08) brightness(0.92);
     }
 
@@ -4052,14 +4062,12 @@
             const stage = document.createElement("div");
             stage.className = "fear-portrait-stage";
 
+            const zoomWrap = document.createElement("div");
+            zoomWrap.className = "fear-portrait-zoom";
+
             const img = document.createElement("img");
             img.src = coverSrc;
             img.alt = perso.nom;
-            img.onerror = function () {
-              img.style.display = "none";
-              fallback.classList.remove("hidden");
-            };
-            stage.appendChild(img);
 
             const eyeGlow = document.createElement("div");
             eyeGlow.className = "fear-eye-glow";
@@ -4067,9 +4075,49 @@
               '<div class="fear-eye-flare-h"></div>'
               + '<div class="fear-eye-flare-v"></div>'
               + '<div class="fear-eye-core"></div>';
-            stage.appendChild(eyeGlow);
 
+            // Calcule la position exacte de l'œil selon le recadrage réel (object-fit: cover)
+            const syncFearEye = function () {
+              const nw = img.naturalWidth;
+              const nh = img.naturalHeight;
+              const cw = stage.clientWidth;
+              const ch = stage.clientHeight;
+              if (!nw || !nh || !cw || !ch) return;
+
+              const scale = Math.max(cw / nw, ch / nh);
+              const renderedW = nw * scale;
+              const renderedH = nh * scale;
+              const offsetX = (cw - renderedW) * 0.5;
+              const offsetY = (ch - renderedH) * 0.2;
+
+              // Coordonnées normalisées de la pupille sur l'image originale de Fear
+              const eyeX = offsetX + 0.402 * renderedW;
+              const eyeY = offsetY + 0.415 * renderedH;
+
+              eyeGlow.style.left = eyeX.toFixed(1) + "px";
+              eyeGlow.style.top = eyeY.toFixed(1) + "px";
+            };
+
+            img.onload = syncFearEye;
+            img.onerror = function () {
+              img.style.display = "none";
+              fallback.classList.remove("hidden");
+            };
+
+            zoomWrap.appendChild(img);
+            zoomWrap.appendChild(eyeGlow);
+            stage.appendChild(zoomWrap);
             inner.appendChild(stage);
+
+            if (typeof ResizeObserver !== "undefined") {
+              const ro = new ResizeObserver(syncFearEye);
+              ro.observe(stage);
+            } else {
+              window.addEventListener("resize", syncFearEye);
+            }
+            if (img.complete && img.naturalWidth) {
+              requestAnimationFrame(syncFearEye);
+            }
           } else {
             const img = document.createElement("img");
             img.src = coverSrc;
