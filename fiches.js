@@ -197,6 +197,7 @@ window.FICHES_DATA = [
     "sousTitre": "Accès restreint",
     "musique": "amelia.mp3",
     "image": "amelia.jpg",
-    "contenu": "Ce n'est pas encore mon heure"
+    "contenu": "Ce n'est pas encore mon heure",
+    "redirectUrl": "https://kyliansaenz-ui.github.io/breche-sabaron/"
   }
 ];
