@@ -2716,6 +2716,144 @@
 
       audio.volume = parseFloat(volumeSlider.value);
 
+      /* =====================================================================
+         4. NOTIFICATIONS (TOAST) & COMPRESSION D'IMAGES
+         ===================================================================== */
+      function showToast(message, color) {
+        toastText.textContent = message;
+        toastDot.style.backgroundColor = color || "#38bdf8";
+        toastBox.classList.remove("hidden");
+        toastBox.classList.add("flex");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastBox.classList.add("hidden");
+          toastBox.classList.remove("flex");
+        }, 3600);
+      }
+
+      function compressImageDataUrl(dataUrl, maxDim, quality, callback) {
+        const img = new Image();
+        img.onload = function () {
+          try {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL("image/jpeg", quality));
+          } catch (err) {
+            callback(dataUrl);
+          }
+        };
+        img.onerror = function () {
+          callback(dataUrl);
+        };
+        img.src = dataUrl;
+      }
+
+      /* =====================================================================
+         5. LECTEUR AUDIO & BARRE DE PROGRESSION
+         ===================================================================== */
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function updateAudioUI(isPlaying) {
+        playPauseBtn.textContent = isPlaying ? "❚❚" : "▶";
+        eqBars.classList.toggle("playing", isPlaying);
+      }
+
+      function playTrack(perso) {
+        const src = localAudioBlobs[perso.id] || getCharMusic(perso);
+        audioTitle.textContent = perso.nom;
+        audioStatus.textContent = "Thème musical — " + perso.badge;
+        audioBar.style.borderColor = perso.accent;
+        audioBar.style.setProperty("--audio-accent", perso.accent);
+        audioProgressFill.style.backgroundColor = perso.accent;
+
+        if (audio.getAttribute("data-src") !== src) {
+          audio.setAttribute("data-src", src);
+          audio.src = src;
+          audio.load();
+        }
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(function () {
+            updateAudioUI(true);
+          }).catch(function () {
+            updateAudioUI(false);
+            audioStatus.textContent = "Musique introuvable ou bloquée (" + getCharMusic(perso) + ")";
+          });
+        }
+      }
+
+      playPauseBtn.addEventListener("click", function () {
+        if (!audio.src) {
+          showToast("Clique sur une fiche pour lancer sa musique", "#38bdf8");
+          return;
+        }
+        if (audio.paused) {
+          audio.play().then(function () {
+            updateAudioUI(true);
+          }).catch(function () {
+            updateAudioUI(false);
+          });
+        } else {
+          audio.pause();
+          updateAudioUI(false);
+        }
+      });
+
+      volumeSlider.addEventListener("input", function () {
+        audio.volume = parseFloat(volumeSlider.value);
+      });
+
+      audio.addEventListener("play", function () { updateAudioUI(true); });
+      audio.addEventListener("pause", function () { updateAudioUI(false); });
+
+      audio.addEventListener("timeupdate", function () {
+        const cur = audio.currentTime || 0;
+        const dur = audio.duration || 0;
+        audioTime.textContent = formatTime(cur) + " / " + formatTime(dur);
+        audioProgressFill.style.width = dur > 0 ? ((cur / dur) * 100).toFixed(1) + "%" : "0%";
+      });
+
+      audio.addEventListener("loadedmetadata", function () {
+        audioTime.textContent = "0:00 / " + formatTime(audio.duration || 0);
+      });
+
+      audio.addEventListener("error", function () {
+        updateAudioUI(false);
+        if (audio.getAttribute("data-src")) {
+          audioStatus.textContent = "Musique introuvable : " + audio.getAttribute("data-src");
+        }
+      });
+
+      audioProgressTrack.addEventListener("click", function (e) {
+        if (!audio.duration || !isFinite(audio.duration)) return;
+        const rect = audioProgressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * audio.duration;
+      });
+
+      /* =====================================================================
+         6. DIAGNOSTIC & IMPORT DE PHOTOS
+         ===================================================================== */
       function updateEditStatusBar() {
         const localPhotos = Object.keys(savedData).filter(function (id) {
           return savedData[id] && typeof savedData[id].image === "string" && savedData[id].image.indexOf("data:image/") === 0;
@@ -4418,27 +4556,35 @@
       // Affichage immédiat des 22 cartes
       renderCards();
 
-      // Chargement anti-cache de fiches.js depuis GitHub (évite que le PC garde une vieille version)
-      const fichesScript = document.createElement("script");
-      fichesScript.src = "fiches.js?v=" + Date.now();
-      fichesScript.onload = function () {
-        if (Array.isArray(window.FICHES_DATA)) {
-          remoteFichesState = "loaded";
-          remotePhotoCount = window.FICHES_DATA.filter(function (p) {
-            return typeof p.image === "string" && p.image.indexOf("data:image/") === 0;
-          }).length;
-        } else {
+      // Chargement anti-cache de fiches.js (avec secours sur fish.js si besoin)
+      function loadExternalFiches(fileName, fallbackFileName) {
+        const s = document.createElement("script");
+        s.src = fileName + "?v=" + Date.now();
+        s.onload = function () {
+          if (Array.isArray(window.FICHES_DATA)) {
+            remoteFichesState = "loaded";
+            remotePhotoCount = window.FICHES_DATA.filter(function (p) {
+              return typeof p.image === "string" && p.image.indexOf("data:image/") === 0;
+            }).length;
+          } else {
+            remoteFichesState = "error";
+          }
+          applyExternalFiches();
+          renderCards();
+          updateEditStatusBar();
+        };
+        s.onerror = function () {
+          if (fallbackFileName) {
+            loadExternalFiches(fallbackFileName, null);
+            return;
+          }
           remoteFichesState = "error";
-        }
-        applyExternalFiches();
-        renderCards();
-        updateEditStatusBar();
-      };
-      fichesScript.onerror = function () {
-        remoteFichesState = "error";
-        updateEditStatusBar();
-      };
-      document.head.appendChild(fichesScript);
+          updateEditStatusBar();
+        };
+        document.head.appendChild(s);
+      }
+
+      loadExternalFiches("fiches.js", "fish.js");
     })();
   </script>
 </body>
