@@ -2596,6 +2596,7 @@
             if (typeof ext.sousTitre === "string") target.sousTitre = ext.sousTitre;
             if (typeof ext.badge === "string") target.badge = ext.badge;
             if (typeof ext.musique === "string" && ext.musique.trim()) target.musique = ext.musique.trim();
+            if (typeof ext.image === "string" && ext.image.trim()) target.image = ext.image.trim();
           }
         });
       }
@@ -2808,8 +2809,40 @@
       });
 
       /* =====================================================================
-         6. UPLOAD MANUEL DE PHOTO (DATA URL -> LOCALSTORAGE)
+         6. UPLOAD MANUEL DE PHOTO (COMPRESSION LÉGÈRE -> LOCALSTORAGE & FICHES.JS)
          ===================================================================== */
+      function compressImageDataUrl(rawDataUrl, maxSize, quality, callback) {
+        try {
+          const img = new Image();
+          img.onload = function () {
+            try {
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (w > maxSize || h > maxSize) {
+                const ratio = Math.min(maxSize / w, maxSize / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              const compressed = canvas.toDataURL("image/jpeg", quality);
+              callback(compressed && compressed.length < rawDataUrl.length ? compressed : rawDataUrl);
+            } catch (err) {
+              callback(rawDataUrl);
+            }
+          };
+          img.onerror = function () {
+            callback(rawDataUrl);
+          };
+          img.src = rawDataUrl;
+        } catch (err) {
+          callback(rawDataUrl);
+        }
+      }
+
       function triggerPhotoUpload(charId) {
         pendingUploadCharId = charId;
         hiddenFileInput.value = "";
@@ -2820,22 +2853,26 @@
         const file = e.target.files && e.target.files[0];
         if (!file || !pendingUploadCharId) return;
 
+        const targetId = pendingUploadCharId;
         const reader = new FileReader();
         reader.onload = function (ev) {
-          const dataUrl = ev.target.result;
-          const perso = CHARACTERS.find(function (c) { return c.id === pendingUploadCharId; });
+          const rawUrl = ev.target.result;
+          const perso = CHARACTERS.find(function (c) { return c.id === targetId; });
           if (!perso) return;
 
-          if (!savedData[perso.id]) savedData[perso.id] = {};
-          savedData[perso.id].image = dataUrl;
+          // Compresse l'image pour éviter de saturer le navigateur et garder fiches.js léger
+          compressImageDataUrl(rawUrl, 720, 0.78, function (finalDataUrl) {
+            if (!savedData[perso.id]) savedData[perso.id] = {};
+            savedData[perso.id].image = finalDataUrl;
 
-          if (persistData()) {
-            renderCards();
-            if (activeCharacter && activeCharacter.id === perso.id) {
-              updateModalPortrait(perso);
+            if (persistData()) {
+              renderCards();
+              if (activeCharacter && activeCharacter.id === perso.id) {
+                updateModalPortrait(perso);
+              }
+              showToast("Photo enregistrée pour " + perso.nom + " (pense à exporter fiches.js)", perso.accent);
             }
-            showToast("Photo enregistrée pour " + perso.nom, perso.accent);
-          }
+          });
         };
         reader.readAsDataURL(file);
       });
@@ -4421,7 +4458,7 @@
         resetDataBtn.textContent = "Réinitialiser";
       });
 
-      // Export d'un fichier fiches.js propre prêt à être déposé sur GitHub
+      // Export d'un fichier fiches.js propre prêt à être déposé sur GitHub (textes, musiques et photos)
       exportFichesBtn.addEventListener("click", function () {
         const exportPayload = CHARACTERS.map(function (perso) {
           return {
@@ -4430,7 +4467,7 @@
             badge: perso.badge,
             sousTitre: perso.sousTitre,
             musique: getCharMusic(perso),
-            image: perso.image,
+            image: getCharImage(perso),
             contenu: getCharText(perso)
           };
         });
@@ -4450,7 +4487,7 @@
           link.click();
           document.body.removeChild(link);
           setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          showToast("Fichier fiches.js téléchargé ! Glisse-le sur GitHub.", "#10b981");
+          showToast("Fichier fiches.js téléchargé avec tes photos et textes !", "#10b981");
         } catch (err) {
           showToast("Impossible de lancer le téléchargement dans cet aperçu", "#ef4444");
         }
