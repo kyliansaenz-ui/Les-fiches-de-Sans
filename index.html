@@ -1655,7 +1655,6 @@
       opacity: 1;
     }
 
-    /* Flash électrique bref au moment de l'impact des griffes */
     .hunter-volt-strobe {
       position: absolute;
       inset: 0;
@@ -1669,7 +1668,6 @@
       animation: hunterImpactFlash 0.38s ease-out forwards, hunterAmbientFlicker 1.9s steps(3) 0.38s infinite;
     }
 
-    /* Déchirure progressive des 4 griffes en diagonale */
     .hunter-claw-tear {
       clip-path: inset(0 100% 100% 0);
       opacity: 0;
@@ -1695,7 +1693,6 @@
       animation: hunterTearSwipe 0.2s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
     }
 
-    /* Réseaux d'éclairs ramifiés qui crépitent de manière imprévisible */
     .hunter-volt-a,
     .hunter-volt-b,
     .hunter-volt-c {
@@ -1717,7 +1714,6 @@
       animation: hunterCrackleC 0.47s steps(1) 0.2s infinite;
     }
 
-    /* Étincelles électriques projetées hors des entailles */
     .hunter-spark {
       opacity: 0;
       transform-box: fill-box;
@@ -2198,7 +2194,7 @@
           <img id="modalPortrait" src="" alt="" class="w-full h-full object-cover">
           <div id="modalPortraitFallback" class="hidden flex-col items-center justify-center gap-3 text-slate-400">
             <span id="modalPortraitInitial" class="font-display text-5xl font-bold"></span>
-            <span class="text-xs">Aucune image locale chargée</span>
+            <span class="text-xs">Aucune image chargée</span>
           </div>
           <button id="modalChangePhotoBtn" type="button" class="hidden absolute bottom-3 right-3 px-3.5 py-2 rounded-full text-xs font-semibold bg-black/75 hover:bg-black/95 border border-white/25 text-white backdrop-blur-md transition">
             Changer la photo
@@ -2209,13 +2205,13 @@
         <div id="modalMusicEditorBox" class="hidden rounded-xl bg-white/[0.025] border border-white/[0.08] p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <h3 class="text-xs uppercase tracking-[0.18em] text-slate-400 font-semibold">Musique du personnage (sauvegardée dans fiches.js)</h3>
-            <span class="text-[11px] text-slate-400">Ex : <code class="text-cyan-300">musiques/fear.mp3</code> ou lien direct</span>
+            <span class="text-[11px] text-slate-400">Ex : <code class="text-cyan-300">fear.mp3</code> ou lien direct</span>
           </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <input
               id="modalMusicInput"
               type="text"
-              placeholder="musiques/personnage.mp3"
+              placeholder="personnage.mp3"
               class="flex-1 rounded-lg bg-[#070a12] border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400/60"
             >
             <div class="flex items-center gap-2 shrink-0">
@@ -2266,7 +2262,7 @@
 
   <!-- Écran de plantage plein écran d'Amelia -->
   <section id="ameliaCrashScreen" class="amelia-crash-screen" aria-hidden="true">
-    <img id="ameliaCrashBg" src="images/amelia.jpg" alt="Amelia" class="amelia-crash-bg">
+    <img id="ameliaCrashBg" src="amelia.jpg" alt="Amelia" class="amelia-crash-bg">
     <div class="amelia-crash-noise"></div>
     <div class="amelia-crash-center">
       <div class="font-mono text-xs tracking-[0.26em] uppercase text-red-400/90 mb-4">
@@ -2320,9 +2316,27 @@
       "use strict";
 
       /* =====================================================================
-         1. LISTE EXACTE DES 22 PERSONNAGES
+         1. LISTE EXACTE DES 22 PERSONNAGES (RACINE GITHUB)
          ===================================================================== */
       const STORAGE_KEY = "les_fiches_de_sans_portal_v4";
+
+      function cleanRootAssetPath(path, folderPrefix) {
+        if (typeof path !== "string") return "";
+        const trimmed = path.trim();
+        if (!trimmed) return "";
+        if (
+          trimmed.indexOf("data:") === 0 ||
+          trimmed.indexOf("http://") === 0 ||
+          trimmed.indexOf("https://") === 0 ||
+          trimmed.indexOf("blob:") === 0
+        ) {
+          return trimmed;
+        }
+        if (folderPrefix && trimmed.indexOf(folderPrefix) === 0) {
+          return trimmed.slice(folderPrefix.length);
+        }
+        return trimmed;
+      }
 
       const CHARACTERS = [
         {
@@ -2333,8 +2347,8 @@
           accent: "#00f0ff",
           glow: "rgba(0, 240, 255, 0.42)",
           palette: ["#071326", "#00f0ff", "#020617"],
-          musique: "musiques/fear.mp3",
-          image: "images/fear.jpg",
+          musique: "fear.mp3",
+          image: "fear.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Fear."
         },
         {
@@ -2345,8 +2359,8 @@
           accent: "#b4532a",
           glow: "rgba(180, 83, 42, 0.52)",
           palette: ["#b4532a", "#5c2b16", "#3b7a6c"],
-          musique: "musiques/millenia.mp3",
-          image: "images/millenia.jpg",
+          musique: "millenia.mp3",
+          image: "millenia.png",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Millenia."
         },
         {
@@ -2357,8 +2371,8 @@
           accent: "#e11d48",
           glow: "rgba(225, 29, 72, 0.62)",
           palette: ["#070709", "#e11d48", "#fff1f2"],
-          musique: "musiques/dartheus.mp3",
-          image: "images/dartheus.jpg",
+          musique: "dartheus.mp3",
+          image: "dartheus.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Dartheus Pater."
         },
         {
@@ -2369,8 +2383,8 @@
           accent: "#38bdf8",
           glow: "rgba(56, 189, 248, 0.56)",
           palette: ["#04070d", "#38bdf8", "#e0f2fe"],
-          musique: "musiques/adrian.mp3",
-          image: "images/adrian.jpg",
+          musique: "adrian.mp3",
+          image: "adrian.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète d'Adrian."
         },
         {
@@ -2381,8 +2395,8 @@
           accent: "#a3e635",
           glow: "rgba(132, 204, 22, 0.55)",
           palette: ["#060807", "#84cc16", "#a3e635"],
-          musique: "musiques/xenomorphe.mp3",
-          image: "images/xenomorphe.jpg",
+          musique: "xenomorphe.mp3",
+          image: "xenomorphe.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète du Xénomorphe XX121."
         },
         {
@@ -2393,8 +2407,8 @@
           accent: "#dc2626",
           glow: "rgba(220, 38, 38, 0.56)",
           palette: ["#dc2626", "#0a0809", "#f59e0b"],
-          musique: "musiques/ashira.mp3",
-          image: "images/ashira.jpg",
+          musique: "ashira.mp3",
+          image: "ashira.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète d'Ashira."
         },
         {
@@ -2405,8 +2419,8 @@
           accent: "#f9a8d4",
           glow: "rgba(249, 168, 212, 0.48)",
           palette: ["#08080b", "#f9a8d4", "#e11d48", "#4ade80"],
-          musique: "musiques/eden.mp3",
-          image: "images/eden.jpg",
+          musique: "eden.mp3",
+          image: "eden.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète d'Eden."
         },
         {
@@ -2417,8 +2431,8 @@
           accent: "#10b981",
           glow: "rgba(16, 185, 129, 0.52)",
           palette: ["#0c1836", "#10b981", "#6ee7b7"],
-          musique: "musiques/kaelyn.mp3",
-          image: "images/kaelyn.jpg",
+          musique: "kaelyn.mp3",
+          image: "kaelyn.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Kaelyn Erstein."
         },
         {
@@ -2429,8 +2443,8 @@
           accent: "#f97316",
           glow: "rgba(249, 115, 22, 0.52)",
           palette: ["#141215", "#f97316", "#a855f7"],
-          musique: "musiques/mark.mp3",
-          image: "images/mark.jpg",
+          musique: "mark.mp3",
+          image: "mark.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Mark."
         },
         {
@@ -2441,8 +2455,8 @@
           accent: "#dc2626",
           glow: "rgba(220, 38, 38, 0.58)",
           palette: ["#070709", "#dc2626", "#374151"],
-          musique: "musiques/sam.mp3",
-          image: "images/sam.jpg",
+          musique: "sam.mp3",
+          image: "sam.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Sam Lone."
         },
         {
@@ -2453,8 +2467,8 @@
           accent: "#d4af37",
           glow: "rgba(212, 175, 55, 0.5)",
           palette: ["#0b080c", "#d4af37", "#7f1d1d"],
-          musique: "musiques/eragon.mp3",
-          image: "images/eragon.jpg",
+          musique: "eragon.mp3",
+          image: "eragon.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète d'Eragon Soulbash."
         },
         {
@@ -2465,8 +2479,8 @@
           accent: "#22c55e",
           glow: "rgba(34, 197, 94, 0.52)",
           palette: ["#030706", "#22c55e", "#06b6d4"],
-          musique: "musiques/trent.mp3",
-          image: "images/trent.jpg",
+          musique: "trent.mp3",
+          image: "trent.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Trent Vance."
         },
         {
@@ -2477,8 +2491,8 @@
           accent: "#eab308",
           glow: "rgba(153, 27, 27, 0.65)",
           palette: ["#991b1b", "#eab308", "#0b0305"],
-          musique: "musiques/victor.mp3",
-          image: "images/victor.jpg",
+          musique: "victor.mp3",
+          image: "victor.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Victor DE SANG-PUR."
         },
         {
@@ -2489,8 +2503,8 @@
           accent: "#e2e8f0",
           glow: "rgba(226, 232, 240, 0.45)",
           palette: ["#0a0b0f", "#ffffff", "#94a3b8"],
-          musique: "musiques/morrigan.mp3",
-          image: "images/morrigan.jpg",
+          musique: "morrigan.mp3",
+          image: "morrigan.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Morrigan."
         },
         {
@@ -2501,8 +2515,8 @@
           accent: "#ef4444",
           glow: "rgba(239, 68, 68, 0.62)",
           palette: ["#070507", "#ef4444", "#f8fafc"],
-          musique: "musiques/clara.mp3",
-          image: "images/clara.jpg",
+          musique: "clara.mp3",
+          image: "clara.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Clara Almin."
         },
         {
@@ -2513,8 +2527,8 @@
           accent: "#4ade80",
           glow: "rgba(34, 197, 94, 0.6)",
           palette: ["#111827", "#374151", "#4ade80"],
-          musique: "musiques/bane.mp3",
-          image: "images/bane.jpg",
+          musique: "bane.mp3",
+          image: "bane.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Bane."
         },
         {
@@ -2525,8 +2539,8 @@
           accent: "#fbbf24",
           glow: "rgba(251, 191, 36, 0.65)",
           palette: ["#f8fafc", "#fbbf24", "#bae6fd"],
-          musique: "musiques/sol.mp3",
-          image: "images/sol.jpg",
+          musique: "sol.mp3",
+          image: "sol.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Sol."
         },
         {
@@ -2537,8 +2551,8 @@
           accent: "#ef4444",
           glow: "rgba(239, 68, 68, 0.56)",
           palette: ["#090a0d", "#374151", "#ef4444"],
-          musique: "musiques/naito.mp3",
-          image: "images/naito.jpg",
+          musique: "naito.mp3",
+          image: "naito.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Naito Amano."
         },
         {
@@ -2549,8 +2563,8 @@
           accent: "#3b82f6",
           glow: "rgba(59, 130, 246, 0.62)",
           palette: ["#090b0f", "#b45309", "#3b82f6"],
-          musique: "musiques/hunterfall.mp3",
-          image: "images/hunterfall.jpg",
+          musique: "hunterfall.mp3",
+          image: "hunterfall.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Hunterfall."
         },
         {
@@ -2561,8 +2575,8 @@
           accent: "#f59e0b",
           glow: "rgba(190, 18, 60, 0.64)",
           palette: ["#0b0406", "#be123c", "#f59e0b"],
-          musique: "musiques/darcy.mp3",
-          image: "images/darcy.jpg",
+          musique: "darcy.mp3",
+          image: "darcy.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Darcy Frey."
         },
         {
@@ -2573,8 +2587,8 @@
           accent: "#fbbf24",
           glow: "rgba(251, 191, 36, 0.78)",
           palette: ["#271a08", "#fbbf24", "#fef08a"],
-          musique: "musiques/joyce.mp3",
-          image: "images/joyce.jpg",
+          musique: "joyce.mp3",
+          image: "joyce.jpg",
           contenu: "Active le Mode Édition pour coller ici la fiche complète de Joyce."
         },
         {
@@ -2585,13 +2599,12 @@
           accent: "#ef4444",
           glow: "rgba(239, 68, 68, 0.8)",
           palette: ["#090203", "#ef4444", "#7f1d1d"],
-          musique: "musiques/amelia.mp3",
-          image: "images/amelia.jpg",
+          musique: "amelia.mp3",
+          image: "amelia.jpg",
           contenu: "Ce n'est pas encore mon heure"
         }
       ];
 
-      // Fusion automatique avec fiches.js si le fichier est présent sur GitHub
       function applyExternalFiches() {
         if (!Array.isArray(window.FICHES_DATA)) return;
         window.FICHES_DATA.forEach(function (ext) {
@@ -2600,14 +2613,18 @@
             if (typeof ext.contenu === "string") target.contenu = ext.contenu;
             if (typeof ext.sousTitre === "string") target.sousTitre = ext.sousTitre;
             if (typeof ext.badge === "string") target.badge = ext.badge;
-            if (typeof ext.musique === "string" && ext.musique.trim()) target.musique = ext.musique.trim();
-            if (typeof ext.image === "string" && ext.image.trim()) target.image = ext.image.trim();
+            if (typeof ext.musique === "string" && ext.musique.trim()) {
+              target.musique = cleanRootAssetPath(ext.musique, "musiques/");
+            }
+            if (typeof ext.image === "string" && ext.image.trim()) {
+              target.image = cleanRootAssetPath(ext.image, "images/");
+            }
           }
         });
       }
 
       /* =====================================================================
-         2. PERSISTANCE LOCALE (PHOTOS, TEXTES ET MUSIQUES)
+         2. PERSISTANCE LOCALE & DÉTECTION AUTOMATIQUE DES IMAGES À LA RACINE
          ===================================================================== */
       let savedData = {};
       const localAudioBlobs = {};
@@ -2630,9 +2647,9 @@
 
       function getCharImage(perso) {
         if (savedData[perso.id] && savedData[perso.id].image) {
-          return savedData[perso.id].image;
+          return cleanRootAssetPath(savedData[perso.id].image, "images/");
         }
-        return perso.image;
+        return cleanRootAssetPath(perso.image, "images/");
       }
 
       function getCharText(perso) {
@@ -2644,9 +2661,40 @@
 
       function getCharMusic(perso) {
         if (savedData[perso.id] && typeof savedData[perso.id].musique === "string" && savedData[perso.id].musique.trim()) {
-          return savedData[perso.id].musique.trim();
+          return cleanRootAssetPath(savedData[perso.id].musique, "musiques/");
         }
-        return perso.musique;
+        return cleanRootAssetPath(perso.musique, "musiques/");
+      }
+
+      function attachSmartImage(imgEl, perso, onAllFailed, onLoaded) {
+        const primary = getCharImage(perso);
+        const cap = perso.id.charAt(0).toUpperCase() + perso.id.slice(1);
+        const candidates = [];
+        [
+          primary,
+          perso.id + ".jpg",
+          perso.id + ".png",
+          perso.id + ".webp",
+          perso.id + ".jpeg",
+          cap + ".jpg",
+          cap + ".png"
+        ].forEach(function (src) {
+          if (src && candidates.indexOf(src) === -1) candidates.push(src);
+        });
+
+        let idx = 0;
+        imgEl.onload = function () {
+          if (typeof onLoaded === "function") onLoaded();
+        };
+        imgEl.onerror = function () {
+          idx += 1;
+          if (idx < candidates.length) {
+            imgEl.src = candidates[idx];
+          } else if (typeof onAllFailed === "function") {
+            onAllFailed();
+          }
+        };
+        imgEl.src = candidates[0];
       }
 
       /* =====================================================================
@@ -2778,28 +2826,53 @@
       }
 
       function playTrack(perso) {
-        const src = localAudioBlobs[perso.id] || getCharMusic(perso);
+        const primarySrc = localAudioBlobs[perso.id] || getCharMusic(perso);
+        const candidates = [];
+        [
+          primarySrc,
+          perso.id + ".mp3",
+          perso.id + ".mp4",
+          perso.id + ".m4a",
+          perso.id + ".ogg",
+          perso.id + ".wav"
+        ].forEach(function (src) {
+          if (src && candidates.indexOf(src) === -1) candidates.push(src);
+        });
+
+        let attemptIdx = 0;
         audioTitle.textContent = perso.nom;
         audioStatus.textContent = "Thème musical — " + perso.badge;
         audioBar.style.borderColor = perso.accent;
         audioBar.style.setProperty("--audio-accent", perso.accent);
         audioProgressFill.style.backgroundColor = perso.accent;
 
-        if (audio.getAttribute("data-src") !== src) {
+        function tryPlayCandidate(index) {
+          if (index >= candidates.length) {
+            updateAudioUI(false);
+            audioStatus.textContent = "Musique introuvable (" + getCharMusic(perso) + ")";
+            return;
+          }
+          attemptIdx = index;
+          const src = candidates[index];
           audio.setAttribute("data-src", src);
           audio.src = src;
           audio.load();
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(function () {
+              updateAudioUI(true);
+            }).catch(function () {
+              tryPlayCandidate(attemptIdx + 1);
+            });
+          }
         }
 
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.then === "function") {
-          playPromise.then(function () {
-            updateAudioUI(true);
-          }).catch(function () {
-            updateAudioUI(false);
-            audioStatus.textContent = "Musique introuvable ou bloquée (" + getCharMusic(perso) + ")";
-          });
-        }
+        audio.onerror = function () {
+          tryPlayCandidate(attemptIdx + 1);
+        };
+
+        tryPlayCandidate(0);
       }
 
       playPauseBtn.addEventListener("click", function () {
@@ -2837,13 +2910,6 @@
         audioTime.textContent = "0:00 / " + formatTime(audio.duration || 0);
       });
 
-      audio.addEventListener("error", function () {
-        updateAudioUI(false);
-        if (audio.getAttribute("data-src")) {
-          audioStatus.textContent = "Musique introuvable : " + audio.getAttribute("data-src");
-        }
-      });
-
       audioProgressTrack.addEventListener("click", function (e) {
         if (!audio.duration || !isFinite(audio.duration)) return;
         const rect = audioProgressTrack.getBoundingClientRect();
@@ -2864,8 +2930,8 @@
           fichesRemoteStatus.textContent = "fiches.js chargé depuis le site (" + remotePhotoCount + " photo(s) dedans)";
           fichesRemoteStatus.className = remotePhotoCount > 0 ? "text-emerald-300 font-medium" : "text-amber-300 font-medium";
         } else if (remoteFichesState === "error") {
-          fichesRemoteStatus.textContent = "fiches.js introuvable sur le site (vérifie le nom exact sur GitHub)";
-          fichesRemoteStatus.className = "text-red-300 font-medium";
+          fichesRemoteStatus.textContent = "fiches.js absent (images chargées depuis la racine GitHub)";
+          fichesRemoteStatus.className = "text-slate-300 font-medium";
         } else {
           fichesRemoteStatus.textContent = "Chargement de fiches.js...";
           fichesRemoteStatus.className = "text-slate-300";
@@ -2889,7 +2955,6 @@
           const perso = CHARACTERS.find(function (c) { return c.id === targetId; });
           if (!perso) return;
 
-          // Compresse l'image pour éviter de saturer le navigateur et garder fiches.js léger
           compressImageDataUrl(rawUrl, 720, 0.78, function (finalDataUrl) {
             if (!savedData[perso.id]) savedData[perso.id] = {};
             savedData[perso.id].image = finalDataUrl;
@@ -3066,35 +3131,29 @@
                   </filter>
                 </defs>
 
-                <!-- Vapeur acide toxique qui s'échappe des zones rongées -->
                 <path class="xeno-vapor" d="M276 48 C262 24 288 8 278 -14 C298 -4 310 18 298 46 Z" fill="url(#xenoVaporGrad)"/>
                 <path class="xeno-vapor v2" d="M28 192 C10 166 34 146 22 120 C42 132 52 158 40 190 Z" fill="url(#xenoVaporGrad)"/>
                 <path class="xeno-vapor v3" d="M254 402 C240 378 264 362 256 340 C276 350 284 374 272 400 Z" fill="url(#xenoVaporGrad)"/>
 
-                <!-- Morsures de corrosion qui font fondre les bords de la carte -->
                 <g class="xeno-melt-glow" filter="url(#xenoAcidGlow)">
                   <path d="M242 16 C256 26 262 46 278 44 C292 42 296 62 314 62 C328 62 332 82 346 92 L346 16 Z" fill="#07090f" stroke="#bef264" stroke-width="2.4"/>
                   <path d="M14 142 C28 152 40 166 30 182 C20 198 46 210 34 228 C24 242 24 252 14 262 Z" fill="#07090f" stroke="#a3e635" stroke-width="2.4"/>
                   <path d="M208 416 C224 404 242 394 258 402 C272 410 286 388 308 396 C322 400 334 386 346 376 L346 416 Z" fill="#07090f" stroke="#bef264" stroke-width="2.6"/>
                 </g>
 
-                <!-- Éclaboussures et flaques visqueuses de sang acide -->
                 <g filter="url(#xenoAcidGlow)">
-                  <!-- Coin supérieur droit fondu + coulée -->
                   <path d="M258 22 C276 14 306 20 324 38 C338 52 338 82 324 94 C314 102 308 82 296 76 C284 70 278 62 266 56 C250 48 244 30 258 22 Z" fill="url(#xenoCoreGlow)"/>
                   <path class="xeno-drip-stretch" d="M312 76 C318 96 318 118 313 130 C308 118 306 96 304 76 Z" fill="url(#xenoAcidFluid)"/>
                   <circle cx="242" cy="48" r="5" fill="#bef264"/>
                   <circle cx="228" cy="32" r="2.8" fill="#fef08a"/>
                   <circle cx="342" cy="112" r="3.6" fill="#a3e635"/>
 
-                  <!-- Flanc gauche rongé + filaments acides -->
                   <path d="M16 156 C32 152 48 168 42 188 C38 202 56 218 40 236 C28 248 12 240 14 218 Z" fill="url(#xenoCoreGlow)"/>
                   <path class="xeno-drip-stretch slow" d="M22 232 C26 254 27 274 22 288 C17 274 16 254 16 232 Z" fill="url(#xenoAcidFluid)"/>
                   <circle cx="54" cy="176" r="3.8" fill="#fef08a"/>
                   <circle cx="48" cy="252" r="4.5" fill="#a3e635"/>
                   <circle cx="62" cy="212" r="2.5" fill="#bef264"/>
 
-                  <!-- Bas droit rongé + coulées épaisses qui dégoulinent sous la case -->
                   <path d="M222 406 C248 390 286 386 318 394 C338 398 342 420 322 426 C300 432 276 436 246 426 C228 420 210 414 222 406 Z" fill="url(#xenoCoreGlow)"/>
                   <path class="xeno-drip-stretch" d="M280 416 C286 436 287 454 282 464 C276 454 275 436 272 416 Z" fill="url(#xenoAcidFluid)"/>
                   <path class="xeno-drip-stretch slow" d="M244 414 C249 430 249 444 245 452 C240 444 239 430 238 414 Z" fill="url(#xenoAcidFluid)"/>
@@ -3103,17 +3162,14 @@
                   <circle cx="182" cy="402" r="2.4" fill="#fef08a"/>
                 </g>
 
-                <!-- Reflets brillants liquides -->
                 <path d="M276 34 C290 30 306 36 316 48" stroke="#fefce8" stroke-opacity="0.78" stroke-width="2" stroke-linecap="round"/>
                 <path d="M24 172 C32 178 34 192 28 206" stroke="#fefce8" stroke-opacity="0.72" stroke-width="1.8" stroke-linecap="round"/>
                 <path d="M254 402 C276 396 300 398 318 404" stroke="#fefce8" stroke-opacity="0.78" stroke-width="2" stroke-linecap="round"/>
 
-                <!-- Gouttes qui se détachent et tombent -->
                 <path class="xeno-drop" d="M282 462 C282 462 287 470 287 474 A5 5 0 1 1 277 474 C277 470 282 462 282 462 Z" fill="#bef264"/>
                 <path class="xeno-drop d2" d="M22 286 C22 286 26 293 26 296.5 A4 4 0 1 1 18 296.5 C18 293 22 286 22 286 Z" fill="#a3e635"/>
                 <path class="xeno-drop d3" d="M313 128 C313 128 317 134 317 137.5 A3.8 3.8 0 1 1 309.4 137.5 C309.4 134 313 128 313 128 Z" fill="#fef08a"/>
 
-                <!-- Bulles d'effervescence acide -->
                 <circle class="xeno-bubble" cx="296" cy="50" r="5" fill="#fef9c3" fill-opacity="0.85" stroke="#ffffff" stroke-width="1"/>
                 <circle class="xeno-bubble b2" cx="312" cy="64" r="3.2" fill="#d9f99d" stroke="#ffffff" stroke-width="0.9"/>
                 <circle class="xeno-bubble b3" cx="28" cy="194" r="4.6" fill="#fef9c3" fill-opacity="0.85" stroke="#ffffff" stroke-width="1"/>
@@ -3150,17 +3206,13 @@
                 <!-- Tentacule Haut-Gauche -->
                 <g class="ashira-arm left-top">
                   <g class="ashira-arm-sway">
-                    <!-- Spine mécanique interne -->
                     <path d="M108 136 C74 128 46 96 22 46" stroke="url(#ashiraDarkSteel)" stroke-width="18" stroke-linecap="round"/>
-                    <!-- Plaques d'armure rouges articulées -->
                     <path d="M106 146 C86 144 74 134 66 122 L80 108 C90 118 100 124 114 126 Z" fill="url(#ashiraArmorRed)" stroke="#140406" stroke-width="1.5"/>
                     <path d="M76 124 C58 114 48 102 42 86 L58 76 C66 90 74 100 88 110 Z" fill="url(#ashiraArmorRed)" stroke="#140406" stroke-width="1.5"/>
                     <path d="M52 90 C38 76 30 62 24 44 L40 38 C46 54 54 66 64 78 Z" fill="url(#ashiraArmorRed)" stroke="#140406" stroke-width="1.5"/>
-                    <!-- Joints dorés et vérins -->
                     <ellipse cx="88" cy="128" rx="9" ry="6" transform="rotate(24 88 128)" fill="url(#ashiraGoldMetal)" stroke="#1c0a04" stroke-width="1.2"/>
                     <ellipse cx="62" cy="102" rx="8.5" ry="5.5" transform="rotate(42 62 102)" fill="url(#ashiraGoldMetal)" stroke="#1c0a04" stroke-width="1.2"/>
                     <ellipse cx="40" cy="68" rx="7.5" ry="5" transform="rotate(56 40 68)" fill="url(#ashiraGoldMetal)" stroke="#1c0a04" stroke-width="1.2"/>
-                    <!-- Pince tranchante en pointe -->
                     <g class="ashira-claw-tip">
                       <path d="M36 44 L8 14 L24 46 Z" fill="url(#ashiraGoldMetal)" stroke="#1c0a04" stroke-width="1.2"/>
                       <path d="M26 48 L2 36 L22 58 Z" fill="url(#ashiraArmorRed)" stroke="#140406" stroke-width="1.2"/>
@@ -3252,17 +3304,12 @@
 
                 <!-- Masse d'encre organique noire qui grouille sur les 4 bords façon manga -->
                 <g class="sam-ink-mass">
-                  <!-- Flanc gauche épais qui déborde et englobe l'œil gauche -->
                   <path d="M-8 16 C32 -10 104 16 158 6 C110 24 68 50 48 98 C34 134 32 186 44 242 C24 226 10 202 4 176 C-2 124 4 64 -8 16 Z" fill="#050407"/>
-                  <!-- Flanc droit massif enveloppant le grand œil droit -->
                   <path d="M398 16 C362 56 346 116 352 182 C358 242 376 296 352 362 C336 404 306 432 262 454 C298 408 320 358 328 298 C334 236 322 168 342 104 C354 64 374 36 398 16 Z" fill="#050407"/>
-                  <!-- Masse inférieure organique qui encadre les mâchoires -->
                   <path d="M2 256 C20 314 48 372 118 416 C178 452 258 460 334 436 C268 468 172 470 98 434 C42 404 10 346 -6 278 Z" fill="#050407"/>
-                  <!-- Couronne d'ombre en haut à droite -->
                   <path d="M204 8 C258 -8 334 -4 392 14 C354 24 316 38 278 44 C244 36 220 22 204 8 Z" fill="#050407"/>
                 </g>
 
-                <!-- Mèches et filaments d'encre nerveux griffonnés qui fouettent tout autour -->
                 <g class="sam-ink-mass alt" stroke="#060409" stroke-linecap="round">
                   <path d="M12 28 C64 2 138 36 204 10" stroke-width="3.6"/>
                   <path d="M4 54 C54 22 122 52 184 26" stroke-width="1.6" stroke="#1e1524"/>
@@ -3275,7 +3322,7 @@
                   <path d="M24 388 C94 432 180 444 260 434" stroke-width="1.4" stroke="#3b131e"/>
                 </g>
 
-                <!-- Grand œil gauche en amande verticale (outer <g> positionne, inner .sam-eye-lid anime) -->
+                <!-- Grand œil gauche en amande verticale -->
                 <g transform="translate(34, 144) rotate(-8)">
                   <g class="sam-eye-lid" style="--edelay:0.06s;">
                     <path d="M-25 0 C-15 -52 17 -58 25 0 C17 58 -15 52 -25 0 Z" fill="url(#samSclera)" stroke="#070408" stroke-width="4.4"/>
@@ -3285,13 +3332,12 @@
                       <ellipse cx="1" cy="2" rx="3.4" ry="4.6" fill="#180205"/>
                       <path d="M-4 -11 L-6 19" stroke="#ffffff" stroke-opacity="0.72" stroke-width="2.3" stroke-linecap="round"/>
                     </g>
-                    <!-- Mèches noires coupant devant l'œil -->
                     <path d="M-28 -16 C-4 -8 10 -2 28 10" stroke="#060408" stroke-width="2"/>
                     <path d="M-24 22 C-2 12 12 8 26 -6" stroke="#060408" stroke-width="1.2"/>
                   </g>
                 </g>
 
-                <!-- Grand œil droit en amande allongée (plus imposant, regard scrutateur) -->
+                <!-- Grand œil droit en amande allongée -->
                 <g transform="translate(356, 214) rotate(11)">
                   <g class="sam-eye-lid" style="--edelay:0.12s;">
                     <path d="M-29 0 C-17 -62 19 -68 29 0 C19 68 -17 62 -29 0 Z" fill="url(#samSclera)" stroke="#070408" stroke-width="4.8"/>
@@ -3329,14 +3375,14 @@
                   </g>
                 </g>
 
-                <!-- Mâchoire inférieure gauche esquissée : gencives sang + dents irrégulières hachurées -->
+                <!-- Mâchoire inférieure gauche -->
                 <g class="sam-maw-inner">
                   <path d="M24 342 C64 406 142 444 232 446 C166 426 98 392 48 332 Z" fill="#881337" stroke="#070408" stroke-width="3.2"/>
                   <path d="M38 346 L54 360 L46 374 L68 374 L60 390 L86 388 L80 404 L108 400 L104 418 L134 412 L132 430 L164 422 L166 438 L196 428 L202 442 L228 438" fill="#f8fafc" stroke="#18080c" stroke-width="1.7" stroke-linejoin="round"/>
                   <path d="M56 362 L50 372 M80 388 L76 398 M106 402 L104 412 M134 414 L133 424 M164 422 L166 432" stroke="#18080c" stroke-width="1.2"/>
                 </g>
 
-                <!-- Mâchoire droite remontant sur le flanc -->
+                <!-- Mâchoire droite -->
                 <g class="sam-maw-inner m2">
                   <path d="M366 318 C348 378 308 424 252 446 C296 414 330 370 348 314 Z" fill="#9f1239" stroke="#070408" stroke-width="3.2"/>
                   <path d="M354 324 L338 340 L346 354 L326 362 L332 378 L310 382 L314 400 L290 402 L292 420 L266 422 L258 438" fill="#f8fafc" stroke="#18080c" stroke-width="1.7" stroke-linejoin="round"/>
@@ -3482,11 +3528,9 @@
                   </radialGradient>
                 </defs>
 
-                <!-- Colline végétale arrière + avant couvrant tout le bas de la case -->
                 <path d="M-4 394 L-4 328 C34 308 74 322 118 312 C164 300 212 316 258 308 C288 302 308 314 324 324 L324 394 Z" fill="url(#edenBedBack)"/>
                 <path d="M-4 394 L-4 352 C42 338 86 350 134 340 C182 330 228 346 276 336 C298 332 312 338 324 346 L324 394 Z" fill="url(#edenBedFront)"/>
 
-                <!-- Tiges, herbes fines et feuillage souple qui ondulent légèrement -->
                 <g class="eden-sway-stem" style="--sdel:0s;" stroke-linecap="round">
                   <path d="M18 392 C14 362 18 334 26 308" stroke="#22c55e" stroke-width="2.6"/>
                   <path d="M48 392 C44 366 50 342 56 320" stroke="#4ade80" stroke-width="2.2"/>
@@ -3501,7 +3545,6 @@
                   <path d="M302 392 C306 362 302 334 294 308" stroke="#22c55e" stroke-width="2.6"/>
                 </g>
 
-                <!-- Feuilles détaillées réparties sur toute la largeur -->
                 <g opacity="0.95">
                   <path d="M26 368 C4 350 18 330 42 350 C36 360 30 364 26 368 Z" fill="#16a34a"/>
                   <path d="M72 360 C54 338 78 320 98 344 C88 354 80 358 72 360 Z" fill="#22c55e"/>
@@ -3512,7 +3555,6 @@
                   <path d="M294 368 C316 350 302 330 278 350 C284 360 290 364 294 368 Z" fill="#16a34a"/>
                 </g>
 
-                <!-- Rangée haute du parterre (outer <g> positionne, inner .eden-bloom-inner éclot sans écraser translate) -->
                 <g transform="translate(28, 314)">
                   <g class="eden-bloom-inner" style="--delay:0.86s;">
                     <circle cx="0" cy="-9" r="8" fill="url(#edenPinkRose)"/><circle cx="8.5" cy="-2.5" r="8" fill="url(#edenPinkRose)"/>
@@ -3559,7 +3601,6 @@
                   </g>
                 </g>
 
-                <!-- Rangée médiane dense -->
                 <g transform="translate(56, 344)">
                   <g class="eden-bloom-inner" style="--delay:1.05s;">
                     <circle cx="0" cy="-9.5" r="8.5" fill="url(#edenCherryRose)"/><circle cx="9" cy="-2" r="8.5" fill="url(#edenCherryRose)"/>
@@ -3596,7 +3637,6 @@
                   </g>
                 </g>
 
-                <!-- Rangée basse posée directement le long du bord inférieur -->
                 <g transform="translate(22, 372)">
                   <g class="eden-bloom-inner" style="--delay:1.15s;">
                     <circle cx="0" cy="-8" r="7.2" fill="url(#edenPinkRose)"/><circle cx="7.5" cy="-2" r="7.2" fill="url(#edenPinkRose)"/>
@@ -3637,13 +3677,11 @@
                   </g>
                 </g>
 
-                <!-- Petits bourgeons blancs et touches lumineuses dans le parterre -->
                 <circle cx="62" cy="318" r="3" fill="#fff1f2" opacity="0.9"/>
                 <circle cx="132" cy="314" r="2.6" fill="#fef08a" opacity="0.9"/>
                 <circle cx="192" cy="314" r="2.8" fill="#fff1f2" opacity="0.9"/>
                 <circle cx="256" cy="318" r="3" fill="#fef08a" opacity="0.9"/>
 
-                <!-- Pétales qui s'élèvent doucement depuis le parterre -->
                 <ellipse class="eden-petal" style="--pdelay:1.15s; --px:18px;" cx="68" cy="316" rx="5.5" ry="3.2" fill="#f9a8d4"/>
                 <ellipse class="eden-petal" style="--pdelay:1.65s; --px:-22px;" cx="162" cy="306" rx="5.2" ry="3" fill="#fb7185"/>
                 <ellipse class="eden-petal" style="--pdelay:2.15s; --px:16px;" cx="250" cy="314" rx="5.5" ry="3.2" fill="#86efac"/>
@@ -3741,11 +3779,8 @@
           return `
             <div class="clara-chara-wrap" aria-hidden="true">
               <svg class="clara-face-svg w-full h-full" viewBox="0 0 64 78" shape-rendering="crispEdges" fill="none">
-                <!-- Deux yeux rouges rectangulaires verticaux style pixel-art -->
                 <rect x="22" y="21" width="3" height="15" fill="#ff0000"/>
                 <rect x="39" y="21" width="3" height="15" fill="#ff0000"/>
-
-                <!-- Sourire rouge pixelisé en escalier façon Chara -->
                 <rect x="13" y="36" width="2" height="2" fill="#ff0000"/>
                 <rect x="14" y="37" width="2" height="2" fill="#ff0000"/>
                 <rect x="15" y="38" width="2" height="2" fill="#ff0000"/>
@@ -3810,7 +3845,6 @@
                   </filter>
                 </defs>
 
-                <!-- 4 vraies balafres effilées et dentelées qui déchirent la case -->
                 <g class="hunter-claw-tear c1">
                   <path d="M74 18 L112 44 L132 54 L168 84 L196 104 L234 140 L278 182 L242 154 L204 122 L172 98 L138 72 L106 48 Z" fill="url(#hunterTearVoid)" stroke="#38bdf8" stroke-width="1.6" filter="url(#hunterSharpGlow)"/>
                   <path d="M84 26 L132 56 L196 106 L268 174" stroke="#f0f9ff" stroke-width="1.2" stroke-opacity="0.9"/>
@@ -3834,22 +3868,18 @@
                   <path d="M22 156 L84 202 L170 272 L216 314" stroke="#f0f9ff" stroke-width="1.1" stroke-opacity="0.88"/>
                 </g>
 
-                <!-- Réseau d'éclairs A : décharges ramifiées qui sautent entre les entailles -->
                 <g class="hunter-volt-a" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M88 32 L114 58 L98 82 L134 106 L122 142 L162 164 L154 204 L196 228 L188 266 L224 298" stroke="#2563eb" stroke-width="5" filter="url(#hunterVoltGlow)"/>
                   <path d="M88 32 L114 58 L98 82 L134 106 L122 142 L162 164 L154 204 L196 228 L188 266 L224 298" stroke="#ffffff" stroke-width="1.6"/>
-                  <!-- Micro-ramifications -->
                   <path d="M114 58 L142 46 L158 56 M134 106 L168 98 L186 112 M162 164 L132 184 L120 206 M196 228 L236 218 L254 232" stroke="#7dd3fc" stroke-width="1.2" filter="url(#hunterSharpGlow)"/>
                 </g>
 
-                <!-- Réseau d'éclairs B : arcs haute tension en zigzag à travers les griffures -->
                 <g class="hunter-volt-b" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M24 102 L64 94 L82 126 L126 118 L148 158 L194 148 L222 192 L264 186 L292 232" stroke="#38bdf8" stroke-width="4.5" filter="url(#hunterVoltGlow)"/>
                   <path d="M24 102 L64 94 L82 126 L126 118 L148 158 L194 148 L222 192 L264 186 L292 232" stroke="#ffffff" stroke-width="1.5"/>
                   <path d="M82 126 L68 162 L52 178 M148 158 L178 134 L198 124 M222 192 L212 234 L228 256" stroke="#bae6fd" stroke-width="1.1" filter="url(#hunterSharpGlow)"/>
                 </g>
 
-                <!-- Réseau d'éclairs C : courts arcs vifs et rapides sur les bords -->
                 <g class="hunter-volt-c" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M168 82 L192 70 L204 94 L232 88 L248 118" stroke="#3b82f6" stroke-width="4" filter="url(#hunterVoltGlow)"/>
                   <path d="M168 82 L192 70 L204 94 L232 88 L248 118" stroke="#ffffff" stroke-width="1.4"/>
@@ -3857,7 +3887,6 @@
                   <path d="M46 176 L76 164 L88 192 L116 184 L132 218 L164 214" stroke="#ffffff" stroke-width="1.3"/>
                 </g>
 
-                <!-- Étincelles électriques qui giclent des coups de griffes -->
                 <line class="hunter-spark" style="--sx:24px; --sy:-22px; --sdur:0.85s; --sdel:0.12s;" x1="126" y1="112" x2="134" y2="104" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/>
                 <line class="hunter-spark" style="--sx:-26px; --sy:18px; --sdur:0.95s; --sdel:0.2s;" x1="158" y1="154" x2="150" y2="160" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>
                 <line class="hunter-spark" style="--sx:28px; --sy:20px; --sdur:0.78s; --sdel:0.16s;" x1="212" y1="186" x2="220" y2="192" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
@@ -3939,7 +3968,7 @@
       /* =====================================================================
          9. CONSTRUCTION D'UN CLONE POUR MARK
          ===================================================================== */
-      function buildMarkClone(perso, coverSrc, sideClass, isReal) {
+      function buildMarkClone(perso, sideClass, isReal) {
         const clone = document.createElement("div");
         clone.className = "mark-clone " + sideClass;
         clone.dataset.real = isReal ? "true" : "false";
@@ -3962,13 +3991,12 @@
         });
 
         const img = document.createElement("img");
-        img.src = coverSrc;
         img.alt = perso.nom;
         img.className = "card-media";
-        img.onerror = function () {
+        attachSmartImage(img, perso, function () {
           img.style.display = "none";
           fallback.classList.remove("hidden");
-        };
+        });
         inner.appendChild(img);
         inner.appendChild(fallback);
 
@@ -4018,7 +4046,6 @@
         emptyState.classList.toggle("hidden", list.length > 0);
 
         list.forEach(function (perso) {
-          const coverSrc = getCharImage(perso);
           const card = document.createElement("article");
           card.className = "char-card group";
           card.dataset.id = perso.id;
@@ -4038,8 +4065,8 @@
             let realSide = Math.random() < 0.5 ? "left" : "right";
             let isResetting = false;
 
-            const leftClone = buildMarkClone(perso, coverSrc, "mark-left", realSide === "left");
-            const rightClone = buildMarkClone(perso, coverSrc, "mark-right", realSide === "right");
+            const leftClone = buildMarkClone(perso, "mark-left", realSide === "left");
+            const rightClone = buildMarkClone(perso, "mark-right", realSide === "right");
 
             function assignRandomSide() {
               realSide = Math.random() < 0.5 ? "left" : "right";
@@ -4133,7 +4160,6 @@
             zoomWrap.className = "fear-portrait-zoom";
 
             const img = document.createElement("img");
-            img.src = coverSrc;
             img.alt = perso.nom;
 
             const eyeGlow = document.createElement("div");
@@ -4143,7 +4169,6 @@
               + '<div class="fear-eye-flare-v"></div>'
               + '<div class="fear-eye-core"></div>';
 
-            // Calcule la position exacte de l'œil selon le recadrage réel (object-fit: cover)
             const syncFearEye = function () {
               const nw = img.naturalWidth;
               const nh = img.naturalHeight;
@@ -4157,7 +4182,6 @@
               const offsetX = (cw - renderedW) * 0.5;
               const offsetY = (ch - renderedH) * 0.2;
 
-              // Coordonnées normalisées de la pupille sur l'image originale de Fear
               const eyeX = offsetX + 0.402 * renderedW;
               const eyeY = offsetY + 0.415 * renderedH;
 
@@ -4165,11 +4189,10 @@
               eyeGlow.style.top = eyeY.toFixed(1) + "px";
             };
 
-            img.onload = syncFearEye;
-            img.onerror = function () {
+            attachSmartImage(img, perso, function () {
               img.style.display = "none";
               fallback.classList.remove("hidden");
-            };
+            }, syncFearEye);
 
             zoomWrap.appendChild(img);
             zoomWrap.appendChild(eyeGlow);
@@ -4187,13 +4210,12 @@
             }
           } else {
             const img = document.createElement("img");
-            img.src = coverSrc;
             img.alt = perso.nom;
             img.className = "card-media";
-            img.onerror = function () {
+            attachSmartImage(img, perso, function () {
               img.style.display = "none";
               fallback.classList.remove("hidden");
-            };
+            });
             inner.appendChild(img);
           }
 
@@ -4229,7 +4251,6 @@
 
           card.appendChild(inner);
 
-          // Trent Vance : effet aléatoire à chaque survol
           if (perso.id === "trent") {
             const modes = ["electric", "tv", "binary"];
             let lastMode = "";
@@ -4244,7 +4265,6 @@
             card.addEventListener("touchstart", pickTrentMode, { passive: true });
           }
 
-          // Naito Amano : probabilités prédictives en direct
           if (perso.id === "naito") {
             let naitoTimer = null;
             const threatEl = card.querySelector(".naito-val-threat");
@@ -4269,7 +4289,6 @@
             });
           }
 
-          // Support tactile : permet de ressentir l'effet visuel au toucher sur mobile
           card.addEventListener("touchstart", function () {
             document.querySelectorAll(".char-card.touch-active").forEach(function (el) {
               if (el !== card) el.classList.remove("touch-active");
@@ -4289,20 +4308,18 @@
          11. MODALE DE FICHE & ÉCRAN DE PLANTAGE D'AMELIA
          ===================================================================== */
       function updateModalPortrait(perso) {
-        const src = getCharImage(perso);
         modalPortrait.style.display = "block";
         modalPortraitFallback.classList.add("hidden");
         modalPortraitFallback.classList.remove("flex");
-        modalPortrait.src = src;
         modalPortrait.alt = perso.nom;
         modalPortraitInitial.textContent = perso.nom.charAt(0).toUpperCase();
         modalPortraitInitial.style.color = perso.accent;
 
-        modalPortrait.onerror = function () {
+        attachSmartImage(modalPortrait, perso, function () {
           modalPortrait.style.display = "none";
           modalPortraitFallback.classList.remove("hidden");
           modalPortraitFallback.classList.add("flex");
-        };
+        });
       }
 
       function setModalTextEditing(editing) {
@@ -4354,12 +4371,10 @@
       }
 
       function triggerAmeliaCrash(perso) {
-        const src = getCharImage(perso);
         ameliaCrashBg.style.display = "block";
-        ameliaCrashBg.src = src;
-        ameliaCrashBg.onerror = function () {
+        attachSmartImage(ameliaCrashBg, perso, function () {
           ameliaCrashBg.style.display = "none";
-        };
+        });
         ameliaCrashScreen.classList.add("open");
         ameliaCrashScreen.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -4398,13 +4413,12 @@
         const file = e.target.files && e.target.files[0];
         if (!file || !activeCharacter) return;
 
-        // Crée un aperçu audio immédiat pour cette session et prépare le chemin GitHub
         if (localAudioBlobs[activeCharacter.id]) {
           URL.revokeObjectURL(localAudioBlobs[activeCharacter.id]);
         }
         localAudioBlobs[activeCharacter.id] = URL.createObjectURL(file);
 
-        const suggestedPath = "musiques/" + file.name;
+        const suggestedPath = file.name;
         modalMusicInput.value = suggestedPath;
 
         if (!savedData[activeCharacter.id]) savedData[activeCharacter.id] = {};
@@ -4492,7 +4506,6 @@
         resetDataBtn.textContent = "Réinitialiser";
       });
 
-      // Export d'un fichier fiches.js propre prêt à être déposé sur GitHub (textes, musiques et photos)
       exportFichesBtn.addEventListener("click", function () {
         const exportPayload = CHARACTERS.map(function (perso) {
           return {
