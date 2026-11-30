@@ -1879,7 +1879,7 @@
     }
 
     /* =====================================================================
-       22. AMELIA : GRAND "A" GRIFFÉ EN GLITCH CONTINU + ÉCRAN DE PLANTAGE
+       22. AMELIA : GRAND "A" GRIFFÉ EN GLITCH CONTINU + REDIRECTION 5s
        ===================================================================== */
     .char-card[data-id="amelia"] .card-inner {
       background: radial-gradient(circle at 50% 35%, rgba(239, 68, 68, 0.28), transparent 58%), linear-gradient(160deg, #160506 0%, #090203 60%, #040102 100%);
@@ -1934,7 +1934,7 @@
       100% { transform: translate(-1px, -1px); }
     }
 
-    /* Écran de plantage plein écran d'Amelia */
+    /* Écran d'alerte plein écran d'Amelia */
     .amelia-crash-screen {
       position: fixed;
       inset: 0;
@@ -2002,9 +2002,9 @@
       font-family: monospace;
       font-size: 0.76rem;
       letter-spacing: 0.14em;
-      color: rgba(255, 215, 215, 0.45);
-      background: rgba(20, 0, 2, 0.45);
-      border: 1px solid rgba(255, 60, 60, 0.25);
+      color: rgba(255, 215, 215, 0.55);
+      background: rgba(20, 0, 2, 0.55);
+      border: 1px solid rgba(255, 60, 60, 0.32);
       padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
@@ -2013,8 +2013,8 @@
 
     .amelia-reset-signal:hover {
       color: #ffffff;
-      border-color: rgba(255, 60, 60, 0.8);
-      background: rgba(120, 0, 10, 0.6);
+      border-color: rgba(255, 60, 60, 0.85);
+      background: rgba(120, 0, 10, 0.7);
     }
 
     @keyframes crashEntryFlash {
@@ -2034,7 +2034,7 @@
     }
 
     /* =====================================================================
-       ÉGALISEUR BARRE AUDIO
+       ÉGALISEUR BARRE AUDIO & THÈME DYNAMIQUE DE LA MODALE
        ===================================================================== */
     .eq-bars {
       display: inline-flex;
@@ -2060,6 +2060,76 @@
     @keyframes eqBounce {
       0% { height: 4px; }
       100% { height: 16px; }
+    }
+
+    #modalBox {
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.25s ease;
+    }
+
+    .modal-section-card {
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #modalBox.modal-light-theme #modalTitle,
+    #modalBox.modal-light-theme #modalContentView {
+      color: #0f172a;
+    }
+
+    #modalBox.modal-light-theme .modal-section-title {
+      color: #334155;
+    }
+
+    #modalBox.modal-light-theme #modalPlayMusicBtn,
+    #modalBox.modal-light-theme #closeModalBtn,
+    #modalBox.modal-light-theme #editTextBtn,
+    #modalBox.modal-light-theme #cancelTextBtn {
+      background: rgba(15, 23, 42, 0.1);
+      border-color: rgba(15, 23, 42, 0.22);
+      color: #0f172a;
+    }
+
+    #modalBox.modal-light-theme #modalContentEditor,
+    #modalBox.modal-light-theme #modalMusicInput,
+    #modalBox.modal-light-theme #ameliaRedirectInput {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(15, 23, 42, 0.22);
+      color: #0f172a;
+    }
+
+    .fiche-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      font-weight: 600;
+      word-break: break-all;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .fiche-link:hover {
+      opacity: 0.82;
+      filter: brightness(1.15);
+    }
+
+    #audioBar {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, border-color 0.3s ease;
+    }
+
+    #audioBar.is-hidden {
+      transform: translate(-50%, calc(100% + 28px));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes shakeHorizontal {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake-error {
+      animation: shakeHorizontal 0.36s ease-in-out;
     }
 
     ::-webkit-scrollbar { width: 8px; }
@@ -2105,15 +2175,15 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0 flex-wrap justify-center">
         <button
           id="editModeBtn"
           type="button"
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.12em] border border-white/15 bg-white/[0.04] text-slate-200 hover:bg-white/10 transition"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          <svg id="editLockIcon" class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
           <span id="editModeLabel">Mode Édition</span>
         </button>
@@ -2151,7 +2221,7 @@
     </div>
   </header>
 
-  <!-- Grille des 22 personnages avec marges généreuses pour les effets qui débordent -->
+  <!-- Grille des 22 personnages -->
   <main class="max-w-7xl mx-auto px-8 sm:px-14 py-12">
     <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-12 gap-y-20 sm:gap-x-14 sm:gap-y-24"></div>
     <p id="emptyState" class="hidden text-center text-slate-400 py-16 text-sm">
@@ -2159,15 +2229,72 @@
     </p>
   </main>
 
-  <!-- Input file caché partagé -->
+  <!-- Inputs cachés pour import local -->
   <input type="file" id="hiddenFileInput" accept="image/*" class="hidden">
   <input type="file" id="hiddenAudioInput" accept="audio/*" class="hidden">
+
+  <!-- Modale mot de passe Mode Édition -->
+  <div id="passwordModalBackdrop" class="fixed inset-0 z-[190] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div id="passwordModalBox" class="w-full max-w-md rounded-2xl bg-[#0e1320] border border-white/15 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          <h3 class="font-display text-lg font-bold text-white tracking-wide">Accès Mode Édition</h3>
+        </div>
+        <button id="closePasswordModalBtn" type="button" aria-label="Fermer" class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center text-xs transition">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Entre le mot de passe pour déverrouiller la modification des fiches, des musiques et des photos.
+      </p>
+
+      <form id="passwordForm" class="space-y-3">
+        <div class="relative">
+          <input
+            id="editPasswordInput"
+            type="password"
+            autocomplete="off"
+            placeholder="Mot de passe..."
+            class="w-full rounded-xl bg-[#070a12] border border-white/15 pl-4 pr-11 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/70"
+          >
+          <button
+            id="togglePasswordVisBtn"
+            type="button"
+            aria-label="Afficher ou masquer le mot de passe"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1.5 py-1"
+          >
+            👁
+          </button>
+        </div>
+
+        <p id="passwordErrorMsg" class="hidden text-xs text-red-400 font-medium">
+          Mot de passe incorrect. Réessaie.
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="cancelPasswordBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-white/15 text-slate-300 transition">
+            Annuler
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition">
+            Déverrouiller
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Modale de fiche personnage -->
   <div id="modalBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6">
     <article id="modalBox" class="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#0c101b] border border-white/15 shadow-2xl">
       <!-- En-tête sticky -->
-      <div class="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-[#0c101b]/95 backdrop-blur-md border-b border-white/10">
+      <div id="modalHeader" class="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-[#0c101b]/95 backdrop-blur-md border-b border-white/10">
         <div class="min-w-0">
           <div class="flex items-center gap-2.5 flex-wrap mb-1">
             <span id="modalBadge" class="inline-block text-[10px] uppercase tracking-[0.16em] font-bold px-2.5 py-0.5 rounded-full border"></span>
@@ -2188,24 +2315,28 @@
       </div>
 
       <!-- Corps de la modale -->
-      <div class="p-6 sm:p-8 space-y-6">
-        <!-- Portrait et changement manuel -->
-        <div class="relative rounded-xl overflow-hidden border border-white/10 bg-[#070a12] h-72 sm:h-80 flex items-center justify-center">
-          <img id="modalPortrait" src="" alt="" class="w-full h-full object-cover">
-          <div id="modalPortraitFallback" class="hidden flex-col items-center justify-center gap-3 text-slate-400">
+      <div class="p-6 sm:p-8 pb-24 space-y-6">
+        <!-- Portrait en pleine valeur (non recadré + clic plein écran) -->
+        <div id="modalPortraitWrap" class="modal-section-card relative rounded-xl overflow-hidden border border-white/10 bg-[#070a12] min-h-[16rem] flex items-center justify-center p-2 sm:p-3">
+          <img id="modalPortrait" src="" alt="" title="Cliquer pour afficher en plein écran" class="w-full h-auto max-h-[75vh] object-contain rounded-lg cursor-zoom-in transition-transform duration-300 hover:scale-[1.01]">
+          <div id="modalPortraitFallback" class="hidden flex-col items-center justify-center gap-3 py-16 text-slate-400">
             <span id="modalPortraitInitial" class="font-display text-5xl font-bold"></span>
             <span class="text-xs">Aucune image chargée</span>
           </div>
+          <button id="modalFullscreenBtn" type="button" title="Afficher l'image en plein écran" class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-black/75 hover:bg-black/95 border border-white/25 text-white backdrop-blur-md transition inline-flex items-center gap-1.5">
+            <span>⛶</span>
+            <span>Plein écran</span>
+          </button>
           <button id="modalChangePhotoBtn" type="button" class="hidden absolute bottom-3 right-3 px-3.5 py-2 rounded-full text-xs font-semibold bg-black/75 hover:bg-black/95 border border-white/25 text-white backdrop-blur-md transition">
             Changer la photo
           </button>
         </div>
 
         <!-- Éditeur de musique (visible en Mode Édition) -->
-        <div id="modalMusicEditorBox" class="hidden rounded-xl bg-white/[0.025] border border-white/[0.08] p-4 sm:p-5 space-y-3">
+        <div id="modalMusicEditorBox" class="modal-section-card hidden rounded-xl bg-white/[0.025] border border-white/[0.08] p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h3 class="text-xs uppercase tracking-[0.18em] text-slate-400 font-semibold">Musique du personnage (sauvegardée dans fiches.js)</h3>
-            <span class="text-[11px] text-slate-400">Ex : <code class="text-cyan-300">fear.mp3</code> ou lien direct</span>
+            <h3 class="modal-section-title text-xs uppercase tracking-[0.18em] text-slate-400 font-semibold">Musique du personnage (sauvegardée dans fiches.js)</h3>
+            <span class="text-[11px] opacity-75">Ex : <code class="text-cyan-300">fear.mp3</code> ou lien direct</span>
           </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <input
@@ -2223,12 +2354,31 @@
               </button>
             </div>
           </div>
+
+          <!-- Lien de redirection personnalisé pour Amelia (Breach Sabaron) -->
+          <div id="ameliaRedirectEditorBox" class="hidden pt-3 border-t border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="modal-section-title text-xs uppercase tracking-[0.16em] text-red-300 font-semibold">Lien de redirection après 5s (Breach Sabaron)</h4>
+              <span class="text-[11px] opacity-75">Laisse vide pour <code class="text-red-300">../breach-sabaron/</code></span>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <input
+                id="ameliaRedirectInput"
+                type="text"
+                placeholder="https://ton-pseudo.github.io/breach-sabaron/"
+                class="flex-1 rounded-lg bg-[#070a12] border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-400/60"
+              >
+              <button id="saveAmeliaRedirectBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-red-500 hover:bg-red-400 text-white transition shrink-0">
+                Enregistrer le lien
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Dossier texte -->
-        <div class="rounded-xl bg-white/[0.025] border border-white/[0.08] p-5 sm:p-6">
+        <div id="modalDossierBox" class="modal-section-card rounded-xl bg-white/[0.025] border border-white/[0.08] p-5 sm:p-6">
           <div class="flex items-center justify-between gap-3 mb-4 flex-wrap">
-            <h3 class="text-xs uppercase tracking-[0.18em] text-slate-400 font-semibold">Fiche du personnage</h3>
+            <h3 class="modal-section-title text-xs uppercase tracking-[0.18em] text-slate-400 font-semibold">Fiche du personnage</h3>
             <div class="flex items-center gap-2">
               <button id="editTextBtn" type="button" class="hidden px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white transition">
                 Modifier le texte
@@ -2247,20 +2397,28 @@
             id="modalContentEditor"
             rows="10"
             class="hidden w-full rounded-xl bg-[#070a12] border border-white/15 p-4 text-sm text-slate-100 leading-relaxed focus:outline-none focus:border-cyan-400/60"
-            placeholder="Colle ou écris ici la fiche complète du personnage..."
+            placeholder="Colle ou écris ici la fiche complète du personnage (les liens https://... seront automatiquement cliquables)..."
           ></textarea>
         </div>
       </div>
     </article>
   </div>
 
+  <!-- Visionneuse plein écran pour le portrait -->
+  <div id="imageLightbox" class="fixed inset-0 z-[220] hidden items-center justify-center bg-black/95 backdrop-blur-xl p-3 sm:p-6 cursor-zoom-out">
+    <button id="closeLightboxBtn" type="button" aria-label="Fermer le plein écran" class="fixed top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-lg flex items-center justify-center transition">
+      ✕
+    </button>
+    <img id="lightboxImg" src="" alt="" class="max-w-[96vw] max-h-[94vh] w-auto h-auto object-contain rounded-xl shadow-2xl">
+  </div>
+
   <!-- Toast discret -->
-  <div id="toastBox" class="fixed top-5 right-5 z-[180] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#101524]/95 border border-white/15 text-slate-100 text-xs sm:text-sm shadow-2xl backdrop-blur-md">
+  <div id="toastBox" class="fixed top-5 right-5 z-[230] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#101524]/95 border border-white/15 text-slate-100 text-xs sm:text-sm shadow-2xl backdrop-blur-md">
     <span id="toastDot" class="w-2 h-2 rounded-full bg-cyan-400"></span>
     <span id="toastText"></span>
   </div>
 
-  <!-- Écran de plantage plein écran d'Amelia -->
+  <!-- Écran d'alerte d'Amelia avec redirection vers Breach Sabaron au bout de 5 secondes -->
   <section id="ameliaCrashScreen" class="amelia-crash-screen" aria-hidden="true">
     <img id="ameliaCrashBg" src="amelia.jpg" alt="Amelia" class="amelia-crash-bg">
     <div class="amelia-crash-noise"></div>
@@ -2269,14 +2427,22 @@
         ERR_SIGNAL_OVERRIDE // 0x000A_AMELIA
       </div>
       <h2 class="amelia-crash-msg">Ce n'est pas encore mon heure</h2>
+      <div class="mt-7 max-w-md mx-auto space-y-2.5">
+        <p id="ameliaCountdownText" class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-red-200/90">
+          Redirection vers Breach Sabaron dans 5s...
+        </p>
+        <div class="w-full h-1.5 rounded-full bg-red-950/80 border border-red-500/30 overflow-hidden">
+          <div id="ameliaCountdownBar" class="h-full w-full bg-red-500 transition-all duration-1000 linear"></div>
+        </div>
+      </div>
     </div>
     <button id="ameliaResetBtn" type="button" class="amelia-reset-signal">
-      [ réinitialiser le signal ]
+      [ annuler / réinitialiser le signal ]
     </button>
   </section>
 
   <!-- Barre audio fixe en bas d'écran -->
-  <div id="audioBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[140] w-[94vw] max-w-2xl rounded-2xl bg-[#0d111d]/94 border border-white/15 backdrop-blur-xl px-4 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.8)] transition-colors">
+  <div id="audioBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[140] w-[94vw] max-w-2xl rounded-2xl bg-[#0d111d]/94 border border-white/15 backdrop-blur-xl px-4 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.8)]">
     <div class="flex items-center gap-3.5">
       <button id="playPauseBtn" type="button" aria-label="Lecture ou pause" class="w-10 h-10 rounded-full bg-white text-slate-950 hover:scale-105 active:scale-95 flex items-center justify-center font-bold text-sm shrink-0 transition">
         ▶
@@ -2306,8 +2472,34 @@
         </svg>
         <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.6" class="w-20 accent-cyan-400 cursor-pointer" aria-label="Volume">
       </div>
+
+      <button
+        id="hideAudioBarBtn"
+        type="button"
+        title="Masquer la barre musique"
+        aria-label="Masquer la barre musique"
+        class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs shrink-0 transition"
+      >
+        ▼
+      </button>
     </div>
   </div>
+
+  <!-- Petite icône flottante pour réafficher la barre musique -->
+  <button
+    id="audioMiniBtn"
+    type="button"
+    title="Afficher le lecteur musique"
+    aria-label="Afficher le lecteur musique"
+    class="hidden fixed bottom-4 right-4 z-[145] w-11 h-11 rounded-full bg-[#0d111d]/92 border border-white/25 text-white shadow-[0_10px_28px_rgba(0,0,0,0.85)] backdrop-blur-xl items-center justify-center hover:scale-110 active:scale-95 transition"
+  >
+    <span id="audioMiniPulse" class="hidden absolute inset-0 rounded-full animate-ping opacity-35 bg-cyan-400"></span>
+    <svg class="w-5 h-5 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
 
   <audio id="bgAudio" loop></audio>
 
@@ -2316,27 +2508,10 @@
       "use strict";
 
       /* =====================================================================
-         1. LISTE EXACTE DES 22 PERSONNAGES (RACINE GITHUB)
+         1. LISTE EXACTE DES 22 PERSONNAGES & MOT DE PASSE ÉDITION
          ===================================================================== */
-      const STORAGE_KEY = "les_fiches_de_sans_portal_v4";
-
-      function cleanRootAssetPath(path, folderPrefix) {
-        if (typeof path !== "string") return "";
-        const trimmed = path.trim();
-        if (!trimmed) return "";
-        if (
-          trimmed.indexOf("data:") === 0 ||
-          trimmed.indexOf("http://") === 0 ||
-          trimmed.indexOf("https://") === 0 ||
-          trimmed.indexOf("blob:") === 0
-        ) {
-          return trimmed;
-        }
-        if (folderPrefix && trimmed.indexOf(folderPrefix) === 0) {
-          return trimmed.slice(folderPrefix.length);
-        }
-        return trimmed;
-      }
+      const STORAGE_KEY = "les_fiches_de_sans_portal_v5";
+      const EDIT_PASSWORD_NORM = "le dramatologue de l'amour";
 
       const CHARACTERS = [
         {
@@ -2601,9 +2776,22 @@
           palette: ["#090203", "#ef4444", "#7f1d1d"],
           musique: "amelia.mp3",
           image: "amelia.jpg",
+          redirectUrl: "",
           contenu: "Ce n'est pas encore mon heure"
         }
       ];
+
+      function cleanRootAssetPath(path, legacyPrefix) {
+        if (!path || typeof path !== "string") return "";
+        const trimmed = path.trim();
+        if (trimmed.indexOf("data:") === 0 || trimmed.indexOf("http://") === 0 || trimmed.indexOf("https://") === 0) {
+          return trimmed;
+        }
+        if (legacyPrefix && trimmed.indexOf(legacyPrefix) === 0) {
+          return trimmed.slice(legacyPrefix.length);
+        }
+        return trimmed;
+      }
 
       function applyExternalFiches() {
         if (!Array.isArray(window.FICHES_DATA)) return;
@@ -2619,12 +2807,15 @@
             if (typeof ext.image === "string" && ext.image.trim()) {
               target.image = cleanRootAssetPath(ext.image, "images/");
             }
+            if (typeof ext.redirectUrl === "string" && ext.redirectUrl.trim()) {
+              target.redirectUrl = ext.redirectUrl.trim();
+            }
           }
         });
       }
 
       /* =====================================================================
-         2. PERSISTANCE LOCALE & DÉTECTION AUTOMATIQUE DES IMAGES À LA RACINE
+         2. PERSISTANCE LOCALE (PHOTOS, TEXTES ET MUSIQUES)
          ===================================================================== */
       let savedData = {};
       const localAudioBlobs = {};
@@ -2666,32 +2857,32 @@
         return cleanRootAssetPath(perso.musique, "musiques/");
       }
 
-      function attachSmartImage(imgEl, perso, onAllFailed, onLoaded) {
+      // Charge automatiquement l'image en testant .jpg, .png, .webp, .jpeg à la racine de GitHub
+      function attachSmartImage(imgEl, perso, onAllFailed) {
         const primary = getCharImage(perso);
-        const cap = perso.id.charAt(0).toUpperCase() + perso.id.slice(1);
-        const candidates = [];
-        [
+        const capId = perso.id.charAt(0).toUpperCase() + perso.id.slice(1);
+        const rawList = [
           primary,
           perso.id + ".jpg",
           perso.id + ".png",
           perso.id + ".webp",
           perso.id + ".jpeg",
-          cap + ".jpg",
-          cap + ".png"
-        ].forEach(function (src) {
+          capId + ".jpg",
+          capId + ".png"
+        ];
+        const candidates = [];
+        rawList.forEach(function (src) {
           if (src && candidates.indexOf(src) === -1) candidates.push(src);
         });
 
         let idx = 0;
-        imgEl.onload = function () {
-          if (typeof onLoaded === "function") onLoaded();
-        };
         imgEl.onerror = function () {
           idx += 1;
           if (idx < candidates.length) {
             imgEl.src = candidates[idx];
-          } else if (typeof onAllFailed === "function") {
-            onAllFailed();
+          } else {
+            imgEl.onerror = null;
+            if (typeof onAllFailed === "function") onAllFailed();
           }
         };
         imgEl.src = candidates[0];
@@ -2705,6 +2896,7 @@
       const searchInput = document.getElementById("searchInput");
       const clearSearch = document.getElementById("clearSearch");
       const editModeBtn = document.getElementById("editModeBtn");
+      const editLockIcon = document.getElementById("editLockIcon");
       const editModeLabel = document.getElementById("editModeLabel");
       const exportFichesBtn = document.getElementById("exportFichesBtn");
       const resetDataBtn = document.getElementById("resetDataBtn");
@@ -2714,25 +2906,46 @@
       const hiddenFileInput = document.getElementById("hiddenFileInput");
       const hiddenAudioInput = document.getElementById("hiddenAudioInput");
 
+      const passwordModalBackdrop = document.getElementById("passwordModalBackdrop");
+      const passwordModalBox = document.getElementById("passwordModalBox");
+      const closePasswordModalBtn = document.getElementById("closePasswordModalBtn");
+      const cancelPasswordBtn = document.getElementById("cancelPasswordBtn");
+      const passwordForm = document.getElementById("passwordForm");
+      const editPasswordInput = document.getElementById("editPasswordInput");
+      const togglePasswordVisBtn = document.getElementById("togglePasswordVisBtn");
+      const passwordErrorMsg = document.getElementById("passwordErrorMsg");
+
       const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalBox = document.getElementById("modalBox");
+      const modalHeader = document.getElementById("modalHeader");
       const modalBadge = document.getElementById("modalBadge");
       const modalPalette = document.getElementById("modalPalette");
       const modalTitle = document.getElementById("modalTitle");
       const modalPlayMusicBtn = document.getElementById("modalPlayMusicBtn");
       const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalPortraitWrap = document.getElementById("modalPortraitWrap");
       const modalPortrait = document.getElementById("modalPortrait");
       const modalPortraitFallback = document.getElementById("modalPortraitFallback");
       const modalPortraitInitial = document.getElementById("modalPortraitInitial");
+      const modalFullscreenBtn = document.getElementById("modalFullscreenBtn");
       const modalChangePhotoBtn = document.getElementById("modalChangePhotoBtn");
       const modalMusicEditorBox = document.getElementById("modalMusicEditorBox");
       const modalMusicInput = document.getElementById("modalMusicInput");
       const modalPickAudioBtn = document.getElementById("modalPickAudioBtn");
       const saveMusicBtn = document.getElementById("saveMusicBtn");
+      const ameliaRedirectEditorBox = document.getElementById("ameliaRedirectEditorBox");
+      const ameliaRedirectInput = document.getElementById("ameliaRedirectInput");
+      const saveAmeliaRedirectBtn = document.getElementById("saveAmeliaRedirectBtn");
+      const modalDossierBox = document.getElementById("modalDossierBox");
       const modalContentView = document.getElementById("modalContentView");
       const modalContentEditor = document.getElementById("modalContentEditor");
       const editTextBtn = document.getElementById("editTextBtn");
       const saveTextBtn = document.getElementById("saveTextBtn");
       const cancelTextBtn = document.getElementById("cancelTextBtn");
+
+      const imageLightbox = document.getElementById("imageLightbox");
+      const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+      const lightboxImg = document.getElementById("lightboxImg");
 
       const toastBox = document.getElementById("toastBox");
       const toastDot = document.getElementById("toastDot");
@@ -2740,10 +2953,15 @@
 
       const ameliaCrashScreen = document.getElementById("ameliaCrashScreen");
       const ameliaCrashBg = document.getElementById("ameliaCrashBg");
+      const ameliaCountdownText = document.getElementById("ameliaCountdownText");
+      const ameliaCountdownBar = document.getElementById("ameliaCountdownBar");
       const ameliaResetBtn = document.getElementById("ameliaResetBtn");
 
       const audio = document.getElementById("bgAudio");
       const audioBar = document.getElementById("audioBar");
+      const hideAudioBarBtn = document.getElementById("hideAudioBarBtn");
+      const audioMiniBtn = document.getElementById("audioMiniBtn");
+      const audioMiniPulse = document.getElementById("audioMiniPulse");
       const playPauseBtn = document.getElementById("playPauseBtn");
       const audioTitle = document.getElementById("audioTitle");
       const audioStatus = document.getElementById("audioStatus");
@@ -2757,6 +2975,7 @@
       let resetArmed = false;
       let resetTimer = null;
       let toastTimer = null;
+      let ameliaRedirectTimer = null;
       let activeCharacter = null;
       let pendingUploadCharId = null;
       let remoteFichesState = "loading";
@@ -2765,7 +2984,7 @@
       audio.volume = parseFloat(volumeSlider.value);
 
       /* =====================================================================
-         4. NOTIFICATIONS (TOAST) & COMPRESSION D'IMAGES
+         4. NOTIFICATIONS, COULEURS DE PALETTE & LIENS CLIQUABLES
          ===================================================================== */
       function showToast(message, color) {
         toastText.textContent = message;
@@ -2777,6 +2996,115 @@
           toastBox.classList.add("hidden");
           toastBox.classList.remove("flex");
         }, 3600);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderRichFicheText(containerEl, rawText, linkColor) {
+        const text = String(rawText || "");
+        const urlRegex = /((?:https?:\/\/|www\.)[^\s<>"']+)/gi;
+        let lastIndex = 0;
+        let html = "";
+        let match;
+
+        while ((match = urlRegex.exec(text)) !== null) {
+          html += escapeHtml(text.slice(lastIndex, match.index));
+
+          let fullUrl = match[0];
+          let trailing = "";
+          while (/[.,;:!?)\]]$/.test(fullUrl)) {
+            trailing = fullUrl.slice(-1) + trailing;
+            fullUrl = fullUrl.slice(0, -1);
+          }
+
+          const href = fullUrl.toLowerCase().indexOf("www.") === 0 ? "https://" + fullUrl : fullUrl;
+          html +=
+            '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer" class="fiche-link" style="color:' + escapeHtml(linkColor || "#38bdf8") + ';">' +
+            escapeHtml(fullUrl) +
+            "</a>" +
+            escapeHtml(trailing);
+
+          lastIndex = match.index + match[0].length;
+        }
+
+        html += escapeHtml(text.slice(lastIndex));
+        containerEl.innerHTML = html;
+      }
+
+      function hexToRgba(hex, alpha) {
+        if (!hex || typeof hex !== "string") return "rgba(15, 23, 42, " + alpha + ")";
+        let clean = hex.replace("#", "").trim();
+        if (clean.length === 3) {
+          clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+        }
+        const num = parseInt(clean, 16);
+        if (isNaN(num)) return "rgba(15, 23, 42, " + alpha + ")";
+        const r = (num >> 16) & 255;
+        const g = (num >> 8) & 255;
+        const b = num & 255;
+        return "rgba(" + r + ", " + g + ", " + b + ", " + alpha + ")";
+      }
+
+      function isLightHex(hex) {
+        if (!hex || typeof hex !== "string") return false;
+        let clean = hex.replace("#", "").trim();
+        if (clean.length === 3) {
+          clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+        }
+        const num = parseInt(clean, 16);
+        if (isNaN(num)) return false;
+        const r = (num >> 16) & 255;
+        const g = (num >> 8) & 255;
+        const b = num & 255;
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return luminance > 0.62;
+      }
+
+      function applyModalPaletteTheme(perso) {
+        const pal = Array.isArray(perso.palette) && perso.palette.length > 0
+          ? perso.palette
+          : ["#0c101b", perso.accent || "#38bdf8", "#07090f"];
+        const c0 = pal[0];
+        const c1 = pal[1] || perso.accent || "#38bdf8";
+        const c2 = pal[2] || pal[0];
+        const c3 = pal[3] || c1;
+        const lightMode = isLightHex(c0);
+
+        modalBox.classList.toggle("modal-light-theme", lightMode);
+
+        modalBox.style.background =
+          "radial-gradient(circle at 12% 10%, " + hexToRgba(c1, 0.28) + ", transparent 46%), " +
+          "radial-gradient(circle at 88% 86%, " + hexToRgba(c3, 0.24) + ", transparent 48%), " +
+          "linear-gradient(155deg, " + c0 + " 0%, " + c2 + " 100%)";
+        modalBox.style.borderColor = hexToRgba(c1, 0.68);
+        modalBox.style.boxShadow =
+          "0 26px 70px rgba(0, 0, 0, 0.88), 0 0 38px " + hexToRgba(c1, 0.34);
+
+        modalHeader.style.background = hexToRgba(c0, 0.92);
+        modalHeader.style.borderBottomColor = hexToRgba(c1, 0.35);
+
+        const sectionCards = [modalPortraitWrap, modalMusicEditorBox, modalDossierBox];
+        sectionCards.forEach(function (cardEl) {
+          if (!cardEl) return;
+          if (lightMode) {
+            cardEl.style.background =
+              "linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, " + hexToRgba(c2, 0.55) + " 100%)";
+            cardEl.style.borderColor = hexToRgba(c1, 0.65);
+            cardEl.style.boxShadow = "inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 24px " + hexToRgba(c1, 0.16);
+          } else {
+            cardEl.style.background =
+              "linear-gradient(145deg, " + hexToRgba(c0, 0.76) + " 0%, " + hexToRgba(c2, 0.86) + " 65%, " + hexToRgba(c3, 0.22) + " 100%)";
+            cardEl.style.borderColor = hexToRgba(c1, 0.42);
+            cardEl.style.boxShadow = "inset 0 1px 0 " + hexToRgba(c1, 0.22) + ", 0 10px 26px rgba(0, 0, 0, 0.45)";
+          }
+        });
       }
 
       function compressImageDataUrl(dataUrl, maxDim, quality, callback) {
@@ -2811,7 +3139,7 @@
       }
 
       /* =====================================================================
-         5. LECTEUR AUDIO & BARRE DE PROGRESSION
+         5. LECTEUR AUDIO & BARRE RÉTRACTABLE
          ===================================================================== */
       function formatTime(sec) {
         if (!isFinite(sec) || sec < 0) return "0:00";
@@ -2823,7 +3151,22 @@
       function updateAudioUI(isPlaying) {
         playPauseBtn.textContent = isPlaying ? "❚❚" : "▶";
         eqBars.classList.toggle("playing", isPlaying);
+        audioMiniPulse.classList.toggle("hidden", !isPlaying);
       }
+
+      function setAudioBarHidden(hidden) {
+        audioBar.classList.toggle("is-hidden", hidden);
+        audioMiniBtn.classList.toggle("hidden", !hidden);
+        audioMiniBtn.classList.toggle("inline-flex", hidden);
+      }
+
+      hideAudioBarBtn.addEventListener("click", function () {
+        setAudioBarHidden(true);
+      });
+
+      audioMiniBtn.addEventListener("click", function () {
+        setAudioBarHidden(false);
+      });
 
       function playTrack(perso) {
         const primarySrc = localAudioBlobs[perso.id] || getCharMusic(perso);
@@ -2845,34 +3188,36 @@
         audioBar.style.borderColor = perso.accent;
         audioBar.style.setProperty("--audio-accent", perso.accent);
         audioProgressFill.style.backgroundColor = perso.accent;
+        audioMiniBtn.style.borderColor = perso.accent;
+        audioMiniBtn.style.color = perso.accent;
+        audioMiniPulse.style.backgroundColor = perso.accent;
 
-        function tryPlayCandidate(index) {
-          if (index >= candidates.length) {
-            updateAudioUI(false);
-            audioStatus.textContent = "Musique introuvable (" + getCharMusic(perso) + ")";
-            return;
-          }
-          attemptIdx = index;
-          const src = candidates[index];
+        function tryLoadAudio(src) {
           audio.setAttribute("data-src", src);
           audio.src = src;
           audio.load();
-
           const playPromise = audio.play();
           if (playPromise && typeof playPromise.then === "function") {
             playPromise.then(function () {
               updateAudioUI(true);
+              audioStatus.textContent = "Thème musical — " + perso.badge;
             }).catch(function () {
-              tryPlayCandidate(attemptIdx + 1);
+              updateAudioUI(false);
             });
           }
         }
 
         audio.onerror = function () {
-          tryPlayCandidate(attemptIdx + 1);
+          attemptIdx += 1;
+          if (attemptIdx < candidates.length) {
+            tryLoadAudio(candidates[attemptIdx]);
+          } else {
+            updateAudioUI(false);
+            audioStatus.textContent = "Musique introuvable : " + primarySrc;
+          }
         };
 
-        tryPlayCandidate(0);
+        tryLoadAudio(candidates[0]);
       }
 
       playPauseBtn.addEventListener("click", function () {
@@ -2930,7 +3275,7 @@
           fichesRemoteStatus.textContent = "fiches.js chargé depuis le site (" + remotePhotoCount + " photo(s) dedans)";
           fichesRemoteStatus.className = remotePhotoCount > 0 ? "text-emerald-300 font-medium" : "text-amber-300 font-medium";
         } else if (remoteFichesState === "error") {
-          fichesRemoteStatus.textContent = "fiches.js absent (images chargées depuis la racine GitHub)";
+          fichesRemoteStatus.textContent = "Aucun fiches.js externe (utilisation des fichiers GitHub)";
           fichesRemoteStatus.className = "text-slate-300 font-medium";
         } else {
           fichesRemoteStatus.textContent = "Chargement de fiches.js...";
@@ -3203,7 +3548,6 @@
                   </linearGradient>
                 </defs>
 
-                <!-- Tentacule Haut-Gauche -->
                 <g class="ashira-arm left-top">
                   <g class="ashira-arm-sway">
                     <path d="M108 136 C74 128 46 96 22 46" stroke="url(#ashiraDarkSteel)" stroke-width="18" stroke-linecap="round"/>
@@ -3221,7 +3565,6 @@
                   </g>
                 </g>
 
-                <!-- Tentacule Bas-Gauche -->
                 <g class="ashira-arm left-bot">
                   <g class="ashira-arm-sway">
                     <path d="M108 322 C74 330 46 362 22 412" stroke="url(#ashiraDarkSteel)" stroke-width="18" stroke-linecap="round"/>
@@ -3239,7 +3582,6 @@
                   </g>
                 </g>
 
-                <!-- Tentacule Haut-Droit -->
                 <g class="ashira-arm right-top">
                   <g class="ashira-arm-sway">
                     <path d="M404 136 C438 128 466 96 490 46" stroke="url(#ashiraDarkSteel)" stroke-width="18" stroke-linecap="round"/>
@@ -3257,7 +3599,6 @@
                   </g>
                 </g>
 
-                <!-- Tentacule Bas-Droit -->
                 <g class="ashira-arm right-bot">
                   <g class="ashira-arm-sway">
                     <path d="M404 322 C438 330 466 362 490 412" stroke="url(#ashiraDarkSteel)" stroke-width="18" stroke-linecap="round"/>
@@ -3302,7 +3643,6 @@
                   </filter>
                 </defs>
 
-                <!-- Masse d'encre organique noire qui grouille sur les 4 bords façon manga -->
                 <g class="sam-ink-mass">
                   <path d="M-8 16 C32 -10 104 16 158 6 C110 24 68 50 48 98 C34 134 32 186 44 242 C24 226 10 202 4 176 C-2 124 4 64 -8 16 Z" fill="#050407"/>
                   <path d="M398 16 C362 56 346 116 352 182 C358 242 376 296 352 362 C336 404 306 432 262 454 C298 408 320 358 328 298 C334 236 322 168 342 104 C354 64 374 36 398 16 Z" fill="#050407"/>
@@ -3322,7 +3662,6 @@
                   <path d="M24 388 C94 432 180 444 260 434" stroke-width="1.4" stroke="#3b131e"/>
                 </g>
 
-                <!-- Grand œil gauche en amande verticale -->
                 <g transform="translate(34, 144) rotate(-8)">
                   <g class="sam-eye-lid" style="--edelay:0.06s;">
                     <path d="M-25 0 C-15 -52 17 -58 25 0 C17 58 -15 52 -25 0 Z" fill="url(#samSclera)" stroke="#070408" stroke-width="4.4"/>
@@ -3337,7 +3676,6 @@
                   </g>
                 </g>
 
-                <!-- Grand œil droit en amande allongée -->
                 <g transform="translate(356, 214) rotate(11)">
                   <g class="sam-eye-lid" style="--edelay:0.12s;">
                     <path d="M-29 0 C-17 -62 19 -68 29 0 C19 68 -17 62 -29 0 Z" fill="url(#samSclera)" stroke="#070408" stroke-width="4.8"/>
@@ -3351,7 +3689,6 @@
                   </g>
                 </g>
 
-                <!-- Troisième œil tapi dans l'ombre en haut à droite -->
                 <g transform="translate(284, 24) rotate(-6)">
                   <g class="sam-eye-lid" style="--edelay:0.18s;">
                     <path d="M-30 0 C-15 -16 15 -16 30 0 C15 16 -15 16 -30 0 Z" fill="url(#samSclera)" stroke="#070408" stroke-width="3.2"/>
@@ -3364,7 +3701,6 @@
                   </g>
                 </g>
 
-                <!-- Quatrième œil plus petit embusqué en bas à gauche -->
                 <g transform="translate(36, 308) rotate(24)">
                   <g class="sam-eye-lid" style="--edelay:0.22s;">
                     <path d="M-22 0 C-11 -13 11 -13 22 0 C11 13 -11 13 -22 0 Z" fill="url(#samSclera)" stroke="#070408" stroke-width="3"/>
@@ -3375,14 +3711,12 @@
                   </g>
                 </g>
 
-                <!-- Mâchoire inférieure gauche -->
                 <g class="sam-maw-inner">
                   <path d="M24 342 C64 406 142 444 232 446 C166 426 98 392 48 332 Z" fill="#881337" stroke="#070408" stroke-width="3.2"/>
                   <path d="M38 346 L54 360 L46 374 L68 374 L60 390 L86 388 L80 404 L108 400 L104 418 L134 412 L132 430 L164 422 L166 438 L196 428 L202 442 L228 438" fill="#f8fafc" stroke="#18080c" stroke-width="1.7" stroke-linejoin="round"/>
                   <path d="M56 362 L50 372 M80 388 L76 398 M106 402 L104 412 M134 414 L133 424 M164 422 L166 432" stroke="#18080c" stroke-width="1.2"/>
                 </g>
 
-                <!-- Mâchoire droite -->
                 <g class="sam-maw-inner m2">
                   <path d="M366 318 C348 378 308 424 252 446 C296 414 330 370 348 314 Z" fill="#9f1239" stroke="#070408" stroke-width="3.2"/>
                   <path d="M354 324 L338 340 L346 354 L326 362 L332 378 L310 382 L314 400 L290 402 L292 420 L266 422 L258 438" fill="#f8fafc" stroke="#18080c" stroke-width="1.7" stroke-linejoin="round"/>
@@ -3987,6 +4321,10 @@
           + '<button type="button" class="upload-placeholder-btn">Ajouter une photo</button>';
         fallback.querySelector("button").addEventListener("click", function (e) {
           e.stopPropagation();
+          if (!isEditMode) {
+            openPasswordModal();
+            return;
+          }
           triggerPhotoUpload(perso.id);
         });
 
@@ -4053,7 +4391,6 @@
           card.style.setProperty("--accent", perso.accent);
           card.style.setProperty("--glow", perso.glow);
 
-          // Cas spécial Mark : dédoublement interactif
           if (perso.id === "mark") {
             const stage = document.createElement("div");
             stage.className = "mark-stage";
@@ -4128,10 +4465,8 @@
             return;
           }
 
-          // Effet externe
           card.innerHTML = buildOuterVfx(perso.id);
 
-          // Conteneur interne arrondi
           const inner = document.createElement("div");
           inner.className = "card-inner";
 
@@ -4149,6 +4484,10 @@
             + '<button type="button" class="upload-placeholder-btn">Ajouter une photo</button>';
           fallback.querySelector("button").addEventListener("click", function (e) {
             e.stopPropagation();
+            if (!isEditMode) {
+              openPasswordModal();
+              return;
+            }
             triggerPhotoUpload(perso.id);
           });
 
@@ -4192,7 +4531,8 @@
             attachSmartImage(img, perso, function () {
               img.style.display = "none";
               fallback.classList.remove("hidden");
-            }, syncFearEye);
+            });
+            img.onload = syncFearEye;
 
             zoomWrap.appendChild(img);
             zoomWrap.appendChild(eyeGlow);
@@ -4305,7 +4645,7 @@
       }
 
       /* =====================================================================
-         11. MODALE DE FICHE & ÉCRAN DE PLANTAGE D'AMELIA
+         11. MODALE DE FICHE, PLEIN ÉCRAN & REDIRECTION D'AMELIA
          ===================================================================== */
       function updateModalPortrait(perso) {
         modalPortrait.style.display = "block";
@@ -4322,6 +4662,19 @@
         });
       }
 
+      function openImageLightbox(perso) {
+        if (!perso) return;
+        lightboxImg.alt = perso.nom;
+        attachSmartImage(lightboxImg, perso);
+        imageLightbox.classList.remove("hidden");
+        imageLightbox.classList.add("flex");
+      }
+
+      function closeImageLightbox() {
+        imageLightbox.classList.add("hidden");
+        imageLightbox.classList.remove("flex");
+      }
+
       function setModalTextEditing(editing) {
         modalContentView.classList.toggle("hidden", editing);
         modalContentEditor.classList.toggle("hidden", !editing);
@@ -4334,8 +4687,19 @@
         }
       }
 
+      function getAmeliaRedirectUrl(perso) {
+        if (savedData.amelia && typeof savedData.amelia.redirectUrl === "string" && savedData.amelia.redirectUrl.trim()) {
+          return savedData.amelia.redirectUrl.trim();
+        }
+        if (perso && typeof perso.redirectUrl === "string" && perso.redirectUrl.trim()) {
+          return perso.redirectUrl.trim();
+        }
+        return "../breach-sabaron/";
+      }
+
       function openCharacterModal(perso) {
         activeCharacter = perso;
+        applyModalPaletteTheme(perso);
         modalTitle.textContent = perso.nom;
         modalBadge.textContent = perso.badge;
         modalBadge.style.color = perso.accent;
@@ -4355,7 +4719,16 @@
         modalMusicEditorBox.classList.toggle("hidden", !isEditMode);
         modalMusicInput.value = getCharMusic(perso);
 
-        modalContentView.textContent = getCharText(perso);
+        const isAmeliaEdit = isEditMode && perso.id === "amelia";
+        ameliaRedirectEditorBox.classList.toggle("hidden", !isAmeliaEdit);
+        if (isAmeliaEdit) {
+          ameliaRedirectInput.value = getAmeliaRedirectUrl(perso);
+        }
+
+        const pal = perso.palette || [];
+        const lightTheme = isLightHex(pal[0]);
+        const linkColor = lightTheme ? "#b45309" : (perso.accent || "#38bdf8");
+        renderRichFicheText(modalContentView, getCharText(perso), linkColor);
         setModalTextEditing(false);
 
         modalBackdrop.classList.remove("hidden");
@@ -4371,16 +4744,41 @@
       }
 
       function triggerAmeliaCrash(perso) {
+        clearInterval(ameliaRedirectTimer);
         ameliaCrashBg.style.display = "block";
         attachSmartImage(ameliaCrashBg, perso, function () {
           ameliaCrashBg.style.display = "none";
         });
+
+        let secondsLeft = 5;
+        ameliaCountdownText.textContent = "Redirection vers Breach Sabaron dans " + secondsLeft + "s...";
+        ameliaCountdownBar.style.transition = "none";
+        ameliaCountdownBar.style.width = "100%";
+        void ameliaCountdownBar.offsetWidth;
+        ameliaCountdownBar.style.transition = "width 5s linear";
+        ameliaCountdownBar.style.width = "0%";
+
         ameliaCrashScreen.classList.add("open");
         ameliaCrashScreen.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+
+        const targetUrl = getAmeliaRedirectUrl(perso);
+        ameliaRedirectTimer = setInterval(function () {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            ameliaCountdownText.textContent = "Redirection vers Breach Sabaron dans " + secondsLeft + "s...";
+          } else {
+            clearInterval(ameliaRedirectTimer);
+            ameliaRedirectTimer = null;
+            ameliaCountdownText.textContent = "Connexion à Breach Sabaron...";
+            window.location.href = targetUrl;
+          }
+        }, 1000);
       }
 
       function closeAmeliaCrash() {
+        clearInterval(ameliaRedirectTimer);
+        ameliaRedirectTimer = null;
         ameliaCrashScreen.classList.remove("open");
         ameliaCrashScreen.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
@@ -4394,6 +4792,35 @@
         }
         openCharacterModal(perso);
       }
+
+      modalPortrait.addEventListener("click", function () {
+        if (activeCharacter && modalPortrait.style.display !== "none") {
+          openImageLightbox(activeCharacter);
+        }
+      });
+
+      modalFullscreenBtn.addEventListener("click", function () {
+        if (activeCharacter && modalPortrait.style.display !== "none") {
+          openImageLightbox(activeCharacter);
+        }
+      });
+
+      closeLightboxBtn.addEventListener("click", closeImageLightbox);
+      imageLightbox.addEventListener("click", function (e) {
+        if (e.target === imageLightbox || e.target === lightboxImg) {
+          closeImageLightbox();
+        }
+      });
+
+      saveAmeliaRedirectBtn.addEventListener("click", function () {
+        if (!activeCharacter || activeCharacter.id !== "amelia") return;
+        const url = ameliaRedirectInput.value.trim();
+        if (!savedData.amelia) savedData.amelia = {};
+        savedData.amelia.redirectUrl = url;
+        if (persistData()) {
+          showToast("Lien Breach Sabaron enregistré pour Amelia", "#ef4444");
+        }
+      });
 
       modalPlayMusicBtn.addEventListener("click", function () {
         if (activeCharacter) playTrack(activeCharacter);
@@ -4431,7 +4858,7 @@
 
       saveMusicBtn.addEventListener("click", function () {
         if (!activeCharacter) return;
-        const newMusic = modalMusicInput.value.trim() || activeCharacter.musique;
+        const newMusic = cleanRootAssetPath(modalMusicInput.value.trim(), "musiques/") || activeCharacter.musique;
         if (!savedData[activeCharacter.id]) savedData[activeCharacter.id] = {};
         savedData[activeCharacter.id].musique = newMusic;
         if (persistData()) {
@@ -4455,7 +4882,9 @@
         if (!savedData[activeCharacter.id]) savedData[activeCharacter.id] = {};
         savedData[activeCharacter.id].contenu = newText;
         if (persistData()) {
-          modalContentView.textContent = newText;
+          const pal = activeCharacter.palette || [];
+          const linkColor = isLightHex(pal[0]) ? "#b45309" : (activeCharacter.accent || "#38bdf8");
+          renderRichFicheText(modalContentView, newText, linkColor);
           setModalTextEditing(false);
           showToast("Fiche de " + activeCharacter.nom + " enregistrée", activeCharacter.accent);
         }
@@ -4467,30 +4896,43 @@
       });
       ameliaResetBtn.addEventListener("click", closeAmeliaCrash);
 
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          if (!modalBackdrop.classList.contains("hidden")) closeCharacterModal();
-          if (ameliaCrashScreen.classList.contains("open")) closeAmeliaCrash();
-        }
-      });
-
       /* =====================================================================
-         12. RECHERCHE, MODE ÉDITION ET RÉINITIALISATION
+         12. RECHERCHE, MOT DE PASSE MODE ÉDITION & EXPORT FICHES.JS
          ===================================================================== */
-      searchInput.addEventListener("input", renderCards);
-      clearSearch.addEventListener("click", function () {
-        searchInput.value = "";
-        renderCards();
-        searchInput.focus();
-      });
+      function openPasswordModal() {
+        editPasswordInput.value = "";
+        editPasswordInput.type = "password";
+        passwordErrorMsg.classList.add("hidden");
+        passwordModalBackdrop.classList.remove("hidden");
+        passwordModalBackdrop.classList.add("flex");
+        setTimeout(function () {
+          editPasswordInput.focus();
+        }, 40);
+      }
 
-      editModeBtn.addEventListener("click", function () {
-        isEditMode = !isEditMode;
+      function closePasswordModal() {
+        passwordModalBackdrop.classList.add("hidden");
+        passwordModalBackdrop.classList.remove("flex");
+        passwordErrorMsg.classList.add("hidden");
+      }
+
+      function setEditModeActive(active) {
+        isEditMode = active;
         document.body.classList.toggle("edit-mode", isEditMode);
         editModeLabel.textContent = isEditMode ? "Quitter Édition" : "Mode Édition";
         editModeBtn.classList.toggle("border-cyan-400/60", isEditMode);
         editModeBtn.classList.toggle("bg-cyan-500/15", isEditMode);
         editModeBtn.classList.toggle("text-cyan-200", isEditMode);
+
+        if (isEditMode) {
+          editLockIcon.classList.remove("text-amber-300");
+          editLockIcon.classList.add("text-emerald-300");
+          editLockIcon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+        } else {
+          editLockIcon.classList.remove("text-emerald-300");
+          editLockIcon.classList.add("text-amber-300");
+          editLockIcon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+        }
 
         resetDataBtn.classList.toggle("hidden", !isEditMode);
         resetDataBtn.classList.toggle("inline-flex", isEditMode);
@@ -4502,13 +4944,83 @@
         editStatusBar.classList.toggle("flex", isEditMode);
         if (isEditMode) updateEditStatusBar();
 
+        if (activeCharacter) {
+          modalChangePhotoBtn.classList.toggle("hidden", !isEditMode);
+          modalMusicEditorBox.classList.toggle("hidden", !isEditMode);
+          const isAmeliaEdit = isEditMode && activeCharacter.id === "amelia";
+          ameliaRedirectEditorBox.classList.toggle("hidden", !isAmeliaEdit);
+          setModalTextEditing(false);
+        }
+
         resetArmed = false;
         resetDataBtn.textContent = "Réinitialiser";
+      }
+
+      passwordForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const entered = editPasswordInput.value
+          .trim()
+          .toLowerCase()
+          .replace(/[\u2018\u2019\u02BC]/g, "'");
+
+        if (entered === EDIT_PASSWORD_NORM) {
+          closePasswordModal();
+          setEditModeActive(true);
+          showToast("Mode Édition déverrouillé !", "#10b981");
+        } else {
+          passwordErrorMsg.classList.remove("hidden");
+          passwordModalBox.classList.remove("shake-error");
+          void passwordModalBox.offsetWidth;
+          passwordModalBox.classList.add("shake-error");
+          editPasswordInput.select();
+        }
+      });
+
+      togglePasswordVisBtn.addEventListener("click", function () {
+        editPasswordInput.type = editPasswordInput.type === "password" ? "text" : "password";
+        editPasswordInput.focus();
+      });
+
+      closePasswordModalBtn.addEventListener("click", closePasswordModal);
+      cancelPasswordBtn.addEventListener("click", closePasswordModal);
+      passwordModalBackdrop.addEventListener("click", function (e) {
+        if (e.target === passwordModalBackdrop) closePasswordModal();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (!passwordModalBackdrop.classList.contains("hidden")) {
+            closePasswordModal();
+            return;
+          }
+          if (!imageLightbox.classList.contains("hidden")) {
+            closeImageLightbox();
+            return;
+          }
+          if (!modalBackdrop.classList.contains("hidden")) closeCharacterModal();
+          if (ameliaCrashScreen.classList.contains("open")) closeAmeliaCrash();
+        }
+      });
+
+      searchInput.addEventListener("input", renderCards);
+      clearSearch.addEventListener("click", function () {
+        searchInput.value = "";
+        renderCards();
+        searchInput.focus();
+      });
+
+      editModeBtn.addEventListener("click", function () {
+        if (!isEditMode) {
+          openPasswordModal();
+        } else {
+          setEditModeActive(false);
+          showToast("Mode Édition verrouillé", "#94a3b8");
+        }
       });
 
       exportFichesBtn.addEventListener("click", function () {
         const exportPayload = CHARACTERS.map(function (perso) {
-          return {
+          const item = {
             id: perso.id,
             nom: perso.nom,
             badge: perso.badge,
@@ -4517,6 +5029,10 @@
             image: getCharImage(perso),
             contenu: getCharText(perso)
           };
+          if (perso.id === "amelia") {
+            item.redirectUrl = getAmeliaRedirectUrl(perso);
+          }
+          return item;
         });
 
         const photoCount = exportPayload.filter(function (p) {
@@ -4569,7 +5085,7 @@
       // Affichage immédiat des 22 cartes
       renderCards();
 
-      // Chargement anti-cache de fiches.js (avec secours sur fish.js si besoin)
+      // Chargement anti-cache de fiches.js
       function loadExternalFiches(fileName, fallbackFileName) {
         const s = document.createElement("script");
         s.src = fileName + "?v=" + Date.now();
