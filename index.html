@@ -2146,6 +2146,13 @@
         </button>
       </div>
     </div>
+
+    <!-- Barre de diagnostic visible uniquement en Mode Édition -->
+    <div id="editStatusBar" class="hidden max-w-2xl mx-auto mt-3 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-300 flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <span id="fichesRemoteStatus">Vérification de fiches.js...</span>
+      <span class="text-white/20">•</span>
+      <span id="fichesLocalStatus">Mémoire locale : 0 photo</span>
+    </div>
   </header>
 
   <!-- Grille des 22 personnages avec marges généreuses pour les effets qui débordent -->
@@ -2653,6 +2660,9 @@
       const editModeLabel = document.getElementById("editModeLabel");
       const exportFichesBtn = document.getElementById("exportFichesBtn");
       const resetDataBtn = document.getElementById("resetDataBtn");
+      const editStatusBar = document.getElementById("editStatusBar");
+      const fichesRemoteStatus = document.getElementById("fichesRemoteStatus");
+      const fichesLocalStatus = document.getElementById("fichesLocalStatus");
       const hiddenFileInput = document.getElementById("hiddenFileInput");
       const hiddenAudioInput = document.getElementById("hiddenAudioInput");
 
@@ -2701,143 +2711,26 @@
       let toastTimer = null;
       let activeCharacter = null;
       let pendingUploadCharId = null;
+      let remoteFichesState = "loading";
+      let remotePhotoCount = 0;
 
       audio.volume = parseFloat(volumeSlider.value);
 
-      /* =====================================================================
-         4. NOTIFICATIONS TOAST
-         ===================================================================== */
-      function showToast(message, color) {
-        toastText.textContent = message;
-        toastDot.style.backgroundColor = color || "#00f0ff";
-        toastBox.classList.remove("hidden");
-        toastBox.classList.add("flex");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastBox.classList.add("hidden");
-          toastBox.classList.remove("flex");
-        }, 3000);
-      }
+      function updateEditStatusBar() {
+        const localPhotos = Object.keys(savedData).filter(function (id) {
+          return savedData[id] && typeof savedData[id].image === "string" && savedData[id].image.indexOf("data:image/") === 0;
+        }).length;
+        fichesLocalStatus.textContent = "Sur cet appareil : " + localPhotos + " photo(s)";
 
-      /* =====================================================================
-         5. LECTEUR AUDIO AVEC BARRE DE PROGRESSION
-         ===================================================================== */
-      function formatSeconds(sec) {
-        if (!sec || !isFinite(sec)) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return m + ":" + (s < 10 ? "0" + s : s);
-      }
-
-      function setAudioVisual(isPlaying, accent) {
-        if (accent) {
-          audioBar.style.setProperty("--audio-accent", accent);
-          audioBar.style.borderColor = accent;
-          audioProgressFill.style.backgroundColor = accent;
-        }
-        playPauseBtn.textContent = isPlaying ? "❚❚" : "▶";
-        eqBars.classList.toggle("playing", isPlaying);
-      }
-
-      function playTrack(perso) {
-        if (!perso) return;
-        const musicPath = getCharMusic(perso);
-        if (!musicPath) return;
-        const playableSrc = localAudioBlobs[perso.id] || musicPath;
-        audioTitle.textContent = perso.nom + " — " + musicPath;
-        if (audio.getAttribute("data-src") !== playableSrc) {
-          audio.src = playableSrc;
-          audio.setAttribute("data-src", playableSrc);
-          audioProgressFill.style.width = "0%";
-          audioTime.textContent = "0:00 / 0:00";
-        }
-        audio.play().then(function () {
-          audioStatus.textContent = localAudioBlobs[perso.id] ? "Lecture du fichier local" : "Lecture en cours";
-          setAudioVisual(true, perso.accent);
-        }).catch(function () {
-          audioStatus.textContent = "Fichier " + musicPath + " non trouvé en aperçu local";
-          setAudioVisual(false, perso.accent);
-        });
-      }
-
-      audio.addEventListener("timeupdate", function () {
-        const cur = audio.currentTime || 0;
-        const dur = audio.duration || 0;
-        audioTime.textContent = formatSeconds(cur) + " / " + formatSeconds(dur);
-        const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
-        audioProgressFill.style.width = pct + "%";
-      });
-
-      audio.addEventListener("error", function () {
-        if (audio.getAttribute("data-src")) {
-          audioStatus.textContent = "Fichier audio absent localement (prêt pour GitHub)";
-          setAudioVisual(false);
-        }
-      });
-
-      audioProgressTrack.addEventListener("click", function (e) {
-        if (!audio.duration || !isFinite(audio.duration)) return;
-        const rect = audioProgressTrack.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        audio.currentTime = ratio * audio.duration;
-      });
-
-      playPauseBtn.addEventListener("click", function () {
-        if (!audio.getAttribute("data-src")) {
-          showToast("Clique sur une fiche pour lancer sa musique", "#38bdf8");
-          return;
-        }
-        if (audio.paused) {
-          audio.play().then(function () {
-            audioStatus.textContent = "Lecture en cours";
-            setAudioVisual(true);
-          }).catch(function () {
-            audioStatus.textContent = "Ajoute le fichier MP3 dans le dossier musiques/";
-            setAudioVisual(false);
-          });
+        if (remoteFichesState === "loaded") {
+          fichesRemoteStatus.textContent = "fiches.js chargé depuis le site (" + remotePhotoCount + " photo(s) dedans)";
+          fichesRemoteStatus.className = remotePhotoCount > 0 ? "text-emerald-300 font-medium" : "text-amber-300 font-medium";
+        } else if (remoteFichesState === "error") {
+          fichesRemoteStatus.textContent = "fiches.js introuvable sur le site (vérifie le nom exact sur GitHub)";
+          fichesRemoteStatus.className = "text-red-300 font-medium";
         } else {
-          audio.pause();
-          audioStatus.textContent = "En pause";
-          setAudioVisual(false);
-        }
-      });
-
-      volumeSlider.addEventListener("input", function () {
-        audio.volume = parseFloat(volumeSlider.value);
-      });
-
-      /* =====================================================================
-         6. UPLOAD MANUEL DE PHOTO (COMPRESSION LÉGÈRE -> LOCALSTORAGE & FICHES.JS)
-         ===================================================================== */
-      function compressImageDataUrl(rawDataUrl, maxSize, quality, callback) {
-        try {
-          const img = new Image();
-          img.onload = function () {
-            try {
-              let w = img.naturalWidth || img.width;
-              let h = img.naturalHeight || img.height;
-              if (w > maxSize || h > maxSize) {
-                const ratio = Math.min(maxSize / w, maxSize / h);
-                w = Math.round(w * ratio);
-                h = Math.round(h * ratio);
-              }
-              const canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, w, h);
-              const compressed = canvas.toDataURL("image/jpeg", quality);
-              callback(compressed && compressed.length < rawDataUrl.length ? compressed : rawDataUrl);
-            } catch (err) {
-              callback(rawDataUrl);
-            }
-          };
-          img.onerror = function () {
-            callback(rawDataUrl);
-          };
-          img.src = rawDataUrl;
-        } catch (err) {
-          callback(rawDataUrl);
+          fichesRemoteStatus.textContent = "Chargement de fiches.js...";
+          fichesRemoteStatus.className = "text-slate-300";
         }
       }
 
@@ -2865,6 +2758,7 @@
 
             if (persistData()) {
               renderCards();
+              updateEditStatusBar();
               if (activeCharacter && activeCharacter.id === perso.id) {
                 updateModalPortrait(perso);
               }
@@ -4452,6 +4346,10 @@
         exportFichesBtn.classList.toggle("hidden", !isEditMode);
         exportFichesBtn.classList.toggle("inline-flex", isEditMode);
 
+        editStatusBar.classList.toggle("hidden", !isEditMode);
+        editStatusBar.classList.toggle("flex", isEditMode);
+        if (isEditMode) updateEditStatusBar();
+
         resetArmed = false;
         resetDataBtn.textContent = "Réinitialiser";
       });
@@ -4488,7 +4386,7 @@
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
           showToast("fiches.js téléchargé (" + photoCount + " photo(s) incluse(s)) !", "#10b981");
         } catch (err) {
           showToast("Impossible de lancer le téléchargement dans cet aperçu", "#ef4444");
@@ -4513,6 +4411,7 @@
         resetArmed = false;
         resetDataBtn.textContent = "Réinitialiser";
         renderCards();
+        updateEditStatusBar();
         showToast("Photos et textes locaux réinitialisés", "#ef4444");
       });
 
@@ -4523,8 +4422,21 @@
       const fichesScript = document.createElement("script");
       fichesScript.src = "fiches.js?v=" + Date.now();
       fichesScript.onload = function () {
+        if (Array.isArray(window.FICHES_DATA)) {
+          remoteFichesState = "loaded";
+          remotePhotoCount = window.FICHES_DATA.filter(function (p) {
+            return typeof p.image === "string" && p.image.indexOf("data:image/") === 0;
+          }).length;
+        } else {
+          remoteFichesState = "error";
+        }
         applyExternalFiches();
         renderCards();
+        updateEditStatusBar();
+      };
+      fichesScript.onerror = function () {
+        remoteFichesState = "error";
+        updateEditStatusBar();
       };
       document.head.appendChild(fichesScript);
     })();
