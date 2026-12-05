@@ -674,103 +674,59 @@
 
     .fear-eye-glow {
       position: absolute;
-      left: 69.5%;
-      top: 34.5%;
-      width: 34px;
-      height: 34px;
-      transform: translate(-50%, -50%) scale(0.5);
+      left: 39.5%;
+      top: 41.5%;
+      width: 78px;
+      height: 78px;
+      transform: translate(-34%, -72%) scale(0.5);
       opacity: 0;
       pointer-events: none;
       z-index: 4;
-      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      mix-blend-mode: screen;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .char-card[data-id="fear"]:hover .fear-eye-glow,
     .char-card[data-id="fear"].touch-active .fear-eye-glow {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
+      transform: translate(-34%, -72%) scale(1);
     }
 
-    .fear-eye-core {
-      position: absolute;
-      inset: 8px;
-      border-radius: 999px;
-      background: radial-gradient(circle, #ffffff 0%, #00f0ff 42%, rgba(0, 240, 255, 0) 76%);
-      box-shadow: 0 0 22px #00f0ff, 0 0 42px rgba(0, 240, 255, 0.9);
-      animation: fearEyePulse 1.5s ease-in-out infinite alternate;
+    .fear-flame-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 10px #00f0ff) drop-shadow(0 0 22px rgba(0, 240, 255, 0.85));
     }
 
-    .fear-eye-flare-h {
-      position: absolute;
-      left: -26px;
-      right: -26px;
-      top: 50%;
-      height: 2px;
-      transform: translateY(-50%);
-      background: linear-gradient(90deg, transparent, #00f0ff, #ffffff, #00f0ff, transparent);
-      filter: blur(0.4px);
+    .fear-flame-trail {
+      transform-box: fill-box;
+      transform-origin: 26% 74%;
+      animation: fearFlameFlicker 1.15s ease-in-out infinite alternate;
     }
 
-    .fear-eye-flare-v {
-      position: absolute;
-      top: -16px;
-      bottom: -16px;
-      left: 50%;
-      width: 2px;
-      transform: translateX(-50%);
-      background: linear-gradient(180deg, transparent, #00f0ff, #ffffff, #00f0ff, transparent);
-      filter: blur(0.4px);
+    .fear-flame-trail-outer {
+      transform-box: fill-box;
+      transform-origin: 26% 74%;
+      animation: fearFlameFlickerOuter 1.45s ease-in-out infinite alternate;
     }
 
-    .fear-venom-wrap {
-      position: absolute;
-      left: 2px;
-      right: 2px;
-      top: calc(100% - 14px);
-      height: 92px;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(-18px) scaleY(0.25);
-      transform-origin: top center;
-      transition: opacity 0.28s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    .fear-flame-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: fearEyePulse 1.3s ease-in-out infinite alternate;
     }
 
-    .char-card[data-id="fear"]:hover .fear-venom-wrap,
-    .char-card[data-id="fear"].touch-active .fear-venom-wrap {
-      opacity: 1;
-      transform: translateY(0) scaleY(1);
+    @keyframes fearFlameFlicker {
+      0% { transform: rotate(-4deg) scaleY(0.94) skewX(-3deg); }
+      50% { transform: rotate(2deg) scaleY(1.06) skewX(3deg); }
+      100% { transform: rotate(5deg) scaleY(1.12) skewX(-2deg); }
     }
 
-    .venom-tendril {
-      transform-origin: top center;
-      animation: venomStretch 2.6s ease-in-out infinite alternate;
-    }
-
-    .venom-tendril.slow {
-      animation-duration: 3.3s;
-      animation-delay: -0.9s;
-    }
-
-    .venom-drop {
-      opacity: 0;
-    }
-
-    .char-card[data-id="fear"]:hover .venom-drop,
-    .char-card[data-id="fear"].touch-active .venom-drop {
-      animation: venomDropFall 1.9s ease-in infinite;
-    }
-
-    .char-card[data-id="fear"]:hover .venom-drop.d2,
-    .char-card[data-id="fear"].touch-active .venom-drop.d2 {
-      animation-delay: 0.65s;
-      animation-duration: 2.2s;
-    }
-
-    .char-card[data-id="fear"]:hover .venom-drop.d3,
-    .char-card[data-id="fear"].touch-active .venom-drop.d3 {
-      animation-delay: 1.2s;
-      animation-duration: 1.75s;
+    @keyframes fearFlameFlickerOuter {
+      0% { transform: rotate(3deg) scale(0.95) skewX(4deg); opacity: 0.42; }
+      50% { transform: rotate(-3deg) scale(1.08) skewX(-4deg); opacity: 0.65; }
+      100% { transform: rotate(-6deg) scale(1.14) skewX(3deg); opacity: 0.35; }
     }
 
     @keyframes fearEyePulse {
@@ -5979,10 +5935,36 @@
 
             const eyeGlow = document.createElement("div");
             eyeGlow.className = "fear-eye-glow";
-            eyeGlow.innerHTML =
-              '<div class="fear-eye-flare-h"></div>'
-              + '<div class="fear-eye-flare-v"></div>'
-              + '<div class="fear-eye-core"></div>';
+            eyeGlow.innerHTML = `
+              <svg class="fear-flame-svg" viewBox="0 0 100 100" fill="none">
+                <defs>
+                  <linearGradient id="fearFlameGrad" x1="26%" y1="76%" x2="72%" y2="8%">
+                    <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.98"/>
+                    <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.82"/>
+                    <stop offset="85%" stop-color="#0284c7" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+                  </linearGradient>
+                  <filter id="fearFlameBlur" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="2.2"/>
+                  </filter>
+                </defs>
+
+                <!-- Aura fumée cyan ondulante -->
+                <path class="fear-flame-trail-outer" d="M22 62 C36 56 54 50 64 34 C72 20 62 8 56 2 C72 8 86 24 78 44 C70 62 48 76 34 86 Z" fill="url(#fearFlameGrad)" filter="url(#fearFlameBlur)"/>
+
+                <!-- Traînée principale de flamme cyan -->
+                <path class="fear-flame-trail" d="M21 63 C38 58 56 48 62 32 C66 20 58 10 53 4 C65 10 73 24 68 40 C62 56 46 72 33 84 Z" fill="url(#fearFlameGrad)"/>
+
+                <!-- Anneau lumineux autour de l'iris -->
+                <g class="fear-flame-ring">
+                  <circle cx="26" cy="74" r="14.5" fill="#00f0ff" fill-opacity="0.35" filter="url(#fearFlameBlur)"/>
+                  <circle cx="26" cy="74" r="11.5" fill="#00f0ff"/>
+                  <circle cx="26" cy="74" r="9.5" fill="#67e8f9" fill-opacity="0.65"/>
+                  <!-- Pupille sombre au centre -->
+                  <circle cx="26" cy="74" r="5.2" fill="#030712"/>
+                </g>
+              </svg>
+            `;
 
             const syncFearEye = function () {
               const nw = img.naturalWidth;
@@ -5997,6 +5979,7 @@
               const offsetX = (cw - renderedW) * 0.5;
               const offsetY = (ch - renderedH) * 0.2;
 
+              // Positionné pile sur l'iris cyan visible de Fear
               const eyeX = offsetX + 0.395 * renderedW;
               const eyeY = offsetY + 0.415 * renderedH;
 
