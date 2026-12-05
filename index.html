@@ -25,158 +25,18 @@
     }
 
     /* =====================================================================
-       11. ERAGON SOULBASH : CHAÎNE NÉBULAIRE D'ANDROMÈDE (POINTE & SPHÈRE)
+       AMBIANCE VIVANTE DE FOND (AURORE RESPIRANTE & PARTICULES FLOTTANTES)
        ===================================================================== */
-    .char-card[data-id="eragon"] .card-inner {
-      background:
-        radial-gradient(circle at 50% 24%, rgba(212, 175, 55, 0.24), transparent 54%),
-        radial-gradient(circle at 50% 84%, rgba(244, 63, 94, 0.26), transparent 56%),
-        linear-gradient(160deg, #171019 0%, #0c080e 60%, #050306 100%);
-      border-color: rgba(212, 175, 55, 0.42);
-    }
-
-    .char-card[data-id="eragon"]:hover .card-inner,
-    .char-card[data-id="eragon"].touch-active .card-inner {
-      border-color: #fbbf24;
-      box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.96),
-        0 0 38px rgba(212, 175, 55, 0.65),
-        0 0 22px rgba(244, 63, 94, 0.35),
-        inset 0 0 30px rgba(127, 29, 29, 0.42);
-    }
-
-    .char-card[data-id="eragon"]:hover,
-    .char-card[data-id="eragon"].touch-active {
-      animation: eragonNebulaSurge 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.12s forwards;
-    }
-
-    .eragon-chains-wrap {
-      position: absolute;
-      inset: -42px -54px;
-      z-index: 12;
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
       pointer-events: none;
-      opacity: 0;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.92));
-      transition: opacity 0.18s ease;
-    }
-
-    @media (max-width: 639px) {
-      .eragon-chains-wrap {
-        inset: -26px -22px;
-      }
-    }
-
-    .char-card[data-id="eragon"]:hover .eragon-chains-wrap,
-    .char-card[data-id="eragon"].touch-active .eragon-chains-wrap {
-      opacity: 1;
-    }
-
-    .andromeda-chain-attack {
-      transform-origin: 48px 340px;
-      transform: scale(0.45) rotate(-14deg);
-      opacity: 0;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-    }
-
-    .andromeda-chain-defense {
-      transform-origin: 356px 110px;
-      transform: scale(0.45) rotate(14deg);
-      opacity: 0;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, opacity 0.2s ease 0.06s;
-    }
-
-    .char-card[data-id="eragon"]:hover .andromeda-chain-attack,
-    .char-card[data-id="eragon"]:hover .andromeda-chain-defense,
-    .char-card[data-id="eragon"].touch-active .andromeda-chain-attack,
-    .char-card[data-id="eragon"].touch-active .andromeda-chain-defense {
-      transform: scale(1) rotate(0deg);
-      opacity: 1;
-    }
-
-    .andromeda-chain-float-a {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .andromeda-chain-float-b {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .char-card[data-id="eragon"]:hover .andromeda-chain-float-a,
-    .char-card[data-id="eragon"].touch-active .andromeda-chain-float-a {
-      animation: andromedaSnakeA 2.8s ease-in-out 0.36s infinite alternate;
-    }
-
-    .char-card[data-id="eragon"]:hover .andromeda-chain-float-b,
-    .char-card[data-id="eragon"].touch-active .andromeda-chain-float-b {
-      animation: andromedaSnakeB 3.2s ease-in-out 0.42s infinite alternate;
-    }
-
-    .andromeda-cosmos-trail {
-      stroke-dasharray: 180 620;
-      stroke-dashoffset: 800;
-      opacity: 0;
-    }
-
-    .char-card[data-id="eragon"]:hover .andromeda-cosmos-trail,
-    .char-card[data-id="eragon"].touch-active .andromeda-cosmos-trail {
-      opacity: 0.95;
-      animation: andromedaCosmosPulse 1.6s linear infinite;
-    }
-
-    .andromeda-cosmos-trail.t2 {
-      animation-delay: -0.8s;
-      animation-duration: 1.9s;
-    }
-
-    .andromeda-tip-glow {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .char-card[data-id="eragon"]:hover .andromeda-tip-glow,
-    .char-card[data-id="eragon"].touch-active .andromeda-tip-glow {
-      animation: andromedaTipPulse 1.4s ease-in-out infinite alternate;
-    }
-
-    .eragon-spark {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .char-card[data-id="eragon"]:hover .eragon-spark,
-    .char-card[data-id="eragon"].touch-active .eragon-spark {
-      animation: eragonSparkFly 0.85s ease-out var(--sdelay, 0.16s) infinite;
-    }
-
-    @keyframes eragonNebulaSurge {
-      0% { transform: translate(0, -7px) rotate(0deg); }
-      25% { transform: translate(-4px, -4px) rotate(-1deg); }
-      55% { transform: translate(4px, -10px) rotate(1deg); }
-      100% { transform: translate(0, -7px) rotate(0deg); }
-    }
-    @keyframes andromedaSnakeA {
-      0% { transform: translate(0, 0) rotate(-1.5deg); }
-      100% { transform: translate(4px, -5px) rotate(1.8deg); }
-    }
-    @keyframes andromedaSnakeB {
-      0% { transform: translate(0, 0) rotate(1.5deg); }
-      100% { transform: translate(-4px, 4px) rotate(-1.8deg); }
-    }
-    @keyframes andromedaCosmosPulse {
-      0% { stroke-dashoffset: 800; }
-      100% { stroke-dashoffset: 0; }
-    }
-    @keyframes andromedaTipPulse {
-      0% { filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.5)); }
-      100% { filter: drop-shadow(0 0 11px rgba(254, 240, 138, 1)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.75)); }
-    }
-    @keyframes eragonSparkFly {
-      0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
-      22% { opacity: 1; }
-      100% { opacity: 0; transform: translate(var(--sx, 36px), var(--sy, -32px)) scale(1.2); }
+      background:
+        radial-gradient(circle at 15% 18%, rgba(30, 58, 138, 0.22), transparent 44%),
+        radial-gradient(circle at 85% 24%, rgba(153, 27, 27, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 82%, rgba(15, 23, 42, 0.55), transparent 58%),
+        #07090f;
     }
 
     .ambient-aurora {
@@ -240,6 +100,10 @@
       background-size: 24px 24px;
     }
 
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
     .hero-title {
       background: linear-gradient(180deg, #ffffff 0%, #dbeafe 55%, #94a3b8 100%);
       -webkit-background-clip: text;
@@ -251,201 +115,6 @@
     @keyframes heroBreath {
       0% { filter: drop-shadow(0 6px 22px rgba(56, 189, 248, 0.16)); }
       100% { filter: drop-shadow(0 8px 30px rgba(148, 163, 184, 0.34)); }
-    }
-
-    /* =====================================================================
-       6. ASHIRA : 4 TENTACULES MÉTALLIQUES ROUGES ET DORÉS ARTICULÉS
-       ===================================================================== */
-    .char-card[data-id="ashira"] .card-inner {
-      background:
-        radial-gradient(circle at 50% 24%, rgba(220, 38, 38, 0.28), transparent 54%),
-        linear-gradient(160deg, #1a0709 0%, #0c0506 60%, #050203 100%);
-      border-color: rgba(245, 158, 11, 0.36);
-    }
-
-    .ashira-tentacles-wrap {
-      position: absolute;
-      inset: -34px -86px;
-      z-index: 1;
-      pointer-events: none;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.78));
-    }
-
-    @media (max-width: 639px) {
-      .ashira-tentacles-wrap {
-        inset: -24px -38px;
-      }
-    }
-
-    .ashira-arm {
-      opacity: 0;
-      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-    }
-
-    .ashira-arm.left-top { transform: translate(82px, 38px) scale(0.68); }
-    .ashira-arm.left-bot { transform: translate(82px, -38px) scale(0.68); }
-    .ashira-arm.right-top { transform: translate(-82px, 38px) scale(0.68); }
-    .ashira-arm.right-bot { transform: translate(-82px, -38px) scale(0.68); }
-
-    .char-card[data-id="ashira"]:hover .ashira-arm,
-    .char-card[data-id="ashira"].touch-active .ashira-arm {
-      opacity: 1;
-      transform: translate(0, 0) scale(1);
-    }
-
-    .ashira-arm-sway {
-      transform-box: fill-box;
-    }
-    .ashira-arm.left-top .ashira-arm-sway { transform-origin: right bottom; }
-    .ashira-arm.left-bot .ashira-arm-sway { transform-origin: right top; }
-    .ashira-arm.right-top .ashira-arm-sway { transform-origin: left bottom; }
-    .ashira-arm.right-bot .ashira-arm-sway { transform-origin: left top; }
-
-    .char-card[data-id="ashira"]:hover .ashira-arm.left-top .ashira-arm-sway,
-    .char-card[data-id="ashira"].touch-active .ashira-arm.left-top .ashira-arm-sway {
-      animation: ashiraSwayL 2.8s ease-in-out 0.35s infinite alternate;
-    }
-    .char-card[data-id="ashira"]:hover .ashira-arm.left-bot .ashira-arm-sway,
-    .char-card[data-id="ashira"].touch-active .ashira-arm.left-bot .ashira-arm-sway {
-      animation: ashiraSwayL 3.2s ease-in-out 0.5s infinite alternate-reverse;
-    }
-    .char-card[data-id="ashira"]:hover .ashira-arm.right-top .ashira-arm-sway,
-    .char-card[data-id="ashira"].touch-active .ashira-arm.right-top .ashira-arm-sway {
-      animation: ashiraSwayR 2.9s ease-in-out 0.4s infinite alternate;
-    }
-    .char-card[data-id="ashira"]:hover .ashira-arm.right-bot .ashira-arm-sway,
-    .char-card[data-id="ashira"].touch-active .ashira-arm.right-bot .ashira-arm-sway {
-      animation: ashiraSwayR 3.4s ease-in-out 0.55s infinite alternate-reverse;
-    }
-
-    .ashira-claw-tip {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .char-card[data-id="ashira"]:hover .ashira-claw-tip,
-    .char-card[data-id="ashira"].touch-active .ashira-claw-tip {
-      animation: ashiraClawPulse 1.8s ease-in-out infinite alternate;
-    }
-
-    @keyframes ashiraSwayL {
-      0% { transform: rotate(-4.5deg) translate(0, 0); }
-      50% { transform: rotate(3deg) translate(-3px, -4px); }
-      100% { transform: rotate(5.5deg) translate(2px, 3px); }
-    }
-    @keyframes ashiraSwayR {
-      0% { transform: rotate(4.5deg) translate(0, 0); }
-      50% { transform: rotate(-3deg) translate(3px, -4px); }
-      100% { transform: rotate(-5.5deg) translate(-2px, 3px); }
-    }
-    @keyframes ashiraClawPulse {
-      0% { filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.3)); }
-      100% { filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.95)); }
-    }
-
-    /* =====================================================================
-       7. EDEN : DÔME DE FUMÉE NOIRE PUIS PARTERRE DE FLEURS EN BAS
-       ===================================================================== */
-    .char-card[data-id="eden"] .card-inner {
-      background:
-        radial-gradient(circle at 50% 82%, rgba(249, 168, 212, 0.2), transparent 55%),
-        linear-gradient(165deg, #110d14 0%, #09080c 60%, #040406 100%);
-      border-color: rgba(249, 168, 212, 0.3);
-    }
-
-    .char-card[data-id="eden"]:hover .card-info,
-    .char-card[data-id="eden"].touch-active .card-info {
-      transform: translateY(-96px);
-    }
-
-    .eden-fx-wrap {
-      position: absolute;
-      inset: 0;
-      z-index: 6;
-      pointer-events: none;
-      overflow: hidden;
-      border-radius: inherit;
-    }
-
-    .eden-smoke-dome {
-      position: absolute;
-      inset: -14%;
-      background:
-        radial-gradient(circle at 32% 45%, rgba(6, 4, 10, 0.98) 0%, transparent 52%),
-        radial-gradient(circle at 70% 56%, rgba(4, 3, 8, 0.98) 0%, transparent 54%),
-        radial-gradient(circle at 50% 54%, rgba(3, 3, 6, 0.99) 0%, rgba(7, 5, 11, 0.95) 56%, rgba(12, 8, 16, 0.78) 100%);
-      opacity: 0;
-      transform: scale(0.62);
-    }
-
-    .char-card[data-id="eden"]:hover .eden-smoke-dome,
-    .char-card[data-id="eden"].touch-active .eden-smoke-dome {
-      animation: edenSmokeEnvelope 1.4s ease-in-out forwards;
-    }
-
-    .eden-garden-svg {
-      opacity: 0;
-      transform: translateY(42px);
-      transition: opacity 0.28s ease, transform 0.36s ease;
-    }
-
-    .char-card[data-id="eden"]:hover .eden-garden-svg,
-    .char-card[data-id="eden"].touch-active .eden-garden-svg {
-      animation: edenGardenRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
-    }
-
-    .eden-bloom-inner {
-      transform-box: fill-box;
-      transform-origin: center;
-      transform: scale(0) rotate(-18deg);
-      opacity: 0;
-    }
-
-    .char-card[data-id="eden"]:hover .eden-bloom-inner,
-    .char-card[data-id="eden"].touch-active .eden-bloom-inner {
-      animation: edenBloomPop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0.9s) forwards;
-    }
-
-    .eden-sway-stem {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-    }
-
-    .char-card[data-id="eden"]:hover .eden-sway-stem,
-    .char-card[data-id="eden"].touch-active .eden-sway-stem {
-      animation: edenGentleSway 3.4s ease-in-out var(--sdel, 0s) infinite alternate;
-    }
-
-    .eden-petal {
-      opacity: 0;
-    }
-
-    .char-card[data-id="eden"]:hover .eden-petal,
-    .char-card[data-id="eden"].touch-active .eden-petal {
-      animation: edenPetalFloat 3.1s ease-out var(--pdelay, 1.15s) infinite;
-    }
-
-    @keyframes edenSmokeEnvelope {
-      0% { opacity: 0; transform: scale(0.62); }
-      26% { opacity: 0.98; transform: scale(1.04); }
-      60% { opacity: 0.94; transform: scale(1.08); }
-      100% { opacity: 0; transform: scale(1.26); }
-    }
-    @keyframes edenGardenRise {
-      0% { opacity: 0; transform: translateY(42px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes edenBloomPop {
-      0% { transform: scale(0) rotate(-18deg); opacity: 0; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
-    }
-    @keyframes edenGentleSway {
-      0% { transform: rotate(-2.2deg); }
-      100% { transform: rotate(2.2deg); }
-    }
-    @keyframes edenPetalFloat {
-      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-      20% { opacity: 0.92; }
-      100% { transform: translate(var(--px, 16px), -145px) rotate(160deg); opacity: 0; }
     }
 
     /* =====================================================================
@@ -632,7 +301,7 @@
     }
 
     /* =====================================================================
-       1. FEAR : BLEU MARINE, ŒIL CYAN LUMINEUX & COULÉE VENOM
+       1. FEAR : BLEU MARINE, ŒIL ENFLAMMÉ CYAN FAÇON SANS & COULÉE VENOM
        ===================================================================== */
     .char-card[data-id="fear"] .card-inner {
       background:
@@ -727,6 +396,57 @@
       0% { transform: rotate(3deg) scale(0.95) skewX(4deg); opacity: 0.42; }
       50% { transform: rotate(-3deg) scale(1.08) skewX(-4deg); opacity: 0.65; }
       100% { transform: rotate(-6deg) scale(1.14) skewX(3deg); opacity: 0.35; }
+    }
+
+    .fear-venom-wrap {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: calc(100% - 14px);
+      height: 92px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-18px) scaleY(0.25);
+      transform-origin: top center;
+      transition: opacity 0.28s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .char-card[data-id="fear"]:hover .fear-venom-wrap,
+    .char-card[data-id="fear"].touch-active .fear-venom-wrap {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+
+    .venom-tendril {
+      transform-origin: top center;
+      animation: venomStretch 2.6s ease-in-out infinite alternate;
+    }
+
+    .venom-tendril.slow {
+      animation-duration: 3.3s;
+      animation-delay: -0.9s;
+    }
+
+    .venom-drop {
+      opacity: 0;
+    }
+
+    .char-card[data-id="fear"]:hover .venom-drop,
+    .char-card[data-id="fear"].touch-active .venom-drop {
+      animation: venomDropFall 1.9s ease-in infinite;
+    }
+
+    .char-card[data-id="fear"]:hover .venom-drop.d2,
+    .char-card[data-id="fear"].touch-active .venom-drop.d2 {
+      animation-delay: 0.65s;
+      animation-duration: 2.2s;
+    }
+
+    .char-card[data-id="fear"]:hover .venom-drop.d3,
+    .char-card[data-id="fear"].touch-active .venom-drop.d3 {
+      animation-delay: 1.2s;
+      animation-duration: 1.75s;
     }
 
     @keyframes fearEyePulse {
@@ -1056,6 +776,201 @@
     }
 
     /* =====================================================================
+       6. ASHIRA : 4 TENTACULES MÉTALLIQUES ROUGES ET DORÉS ARTICULÉS
+       ===================================================================== */
+    .char-card[data-id="ashira"] .card-inner {
+      background:
+        radial-gradient(circle at 50% 24%, rgba(220, 38, 38, 0.28), transparent 54%),
+        linear-gradient(160deg, #1a0709 0%, #0c0506 60%, #050203 100%);
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+
+    .ashira-tentacles-wrap {
+      position: absolute;
+      inset: -34px -86px;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.78));
+    }
+
+    @media (max-width: 639px) {
+      .ashira-tentacles-wrap {
+        inset: -24px -38px;
+      }
+    }
+
+    .ashira-arm {
+      opacity: 0;
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .ashira-arm.left-top { transform: translate(82px, 38px) scale(0.68); }
+    .ashira-arm.left-bot { transform: translate(82px, -38px) scale(0.68); }
+    .ashira-arm.right-top { transform: translate(-82px, 38px) scale(0.68); }
+    .ashira-arm.right-bot { transform: translate(-82px, -38px) scale(0.68); }
+
+    .char-card[data-id="ashira"]:hover .ashira-arm,
+    .char-card[data-id="ashira"].touch-active .ashira-arm {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    .ashira-arm-sway {
+      transform-box: fill-box;
+    }
+    .ashira-arm.left-top .ashira-arm-sway { transform-origin: right bottom; }
+    .ashira-arm.left-bot .ashira-arm-sway { transform-origin: right top; }
+    .ashira-arm.right-top .ashira-arm-sway { transform-origin: left bottom; }
+    .ashira-arm.right-bot .ashira-arm-sway { transform-origin: left top; }
+
+    .char-card[data-id="ashira"]:hover .ashira-arm.left-top .ashira-arm-sway,
+    .char-card[data-id="ashira"].touch-active .ashira-arm.left-top .ashira-arm-sway {
+      animation: ashiraSwayL 2.8s ease-in-out 0.35s infinite alternate;
+    }
+    .char-card[data-id="ashira"]:hover .ashira-arm.left-bot .ashira-arm-sway,
+    .char-card[data-id="ashira"].touch-active .ashira-arm.left-bot .ashira-arm-sway {
+      animation: ashiraSwayL 3.2s ease-in-out 0.5s infinite alternate-reverse;
+    }
+    .char-card[data-id="ashira"]:hover .ashira-arm.right-top .ashira-arm-sway,
+    .char-card[data-id="ashira"].touch-active .ashira-arm.right-top .ashira-arm-sway {
+      animation: ashiraSwayR 2.9s ease-in-out 0.4s infinite alternate;
+    }
+    .char-card[data-id="ashira"]:hover .ashira-arm.right-bot .ashira-arm-sway,
+    .char-card[data-id="ashira"].touch-active .ashira-arm.right-bot .ashira-arm-sway {
+      animation: ashiraSwayR 3.4s ease-in-out 0.55s infinite alternate-reverse;
+    }
+
+    .ashira-claw-tip {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .char-card[data-id="ashira"]:hover .ashira-claw-tip,
+    .char-card[data-id="ashira"].touch-active .ashira-claw-tip {
+      animation: ashiraClawPulse 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes ashiraSwayL {
+      0% { transform: rotate(-4.5deg) translate(0, 0); }
+      50% { transform: rotate(3deg) translate(-3px, -4px); }
+      100% { transform: rotate(5.5deg) translate(2px, 3px); }
+    }
+    @keyframes ashiraSwayR {
+      0% { transform: rotate(4.5deg) translate(0, 0); }
+      50% { transform: rotate(-3deg) translate(3px, -4px); }
+      100% { transform: rotate(-5.5deg) translate(-2px, 3px); }
+    }
+    @keyframes ashiraClawPulse {
+      0% { filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.3)); }
+      100% { filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.95)); }
+    }
+
+    /* =====================================================================
+       7. EDEN : DÔME DE FUMÉE NOIRE PUIS PARTERRE DE FLEURS EN BAS
+       ===================================================================== */
+    .char-card[data-id="eden"] .card-inner {
+      background:
+        radial-gradient(circle at 50% 82%, rgba(249, 168, 212, 0.2), transparent 55%),
+        linear-gradient(165deg, #110d14 0%, #09080c 60%, #040406 100%);
+      border-color: rgba(249, 168, 212, 0.3);
+    }
+
+    .char-card[data-id="eden"]:hover .card-info,
+    .char-card[data-id="eden"].touch-active .card-info {
+      transform: translateY(-96px);
+    }
+
+    .eden-fx-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .eden-smoke-dome {
+      position: absolute;
+      inset: -14%;
+      background:
+        radial-gradient(circle at 32% 45%, rgba(6, 4, 10, 0.98) 0%, transparent 52%),
+        radial-gradient(circle at 70% 56%, rgba(4, 3, 8, 0.98) 0%, transparent 54%),
+        radial-gradient(circle at 50% 54%, rgba(3, 3, 6, 0.99) 0%, rgba(7, 5, 11, 0.95) 56%, rgba(12, 8, 16, 0.78) 100%);
+      opacity: 0;
+      transform: scale(0.62);
+    }
+
+    .char-card[data-id="eden"]:hover .eden-smoke-dome,
+    .char-card[data-id="eden"].touch-active .eden-smoke-dome {
+      animation: edenSmokeEnvelope 1.4s ease-in-out forwards;
+    }
+
+    .eden-garden-svg {
+      opacity: 0;
+      transform: translateY(42px);
+      transition: opacity 0.28s ease, transform 0.36s ease;
+    }
+
+    .char-card[data-id="eden"]:hover .eden-garden-svg,
+    .char-card[data-id="eden"].touch-active .eden-garden-svg {
+      animation: edenGardenRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+    }
+
+    .eden-bloom-inner {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0) rotate(-18deg);
+      opacity: 0;
+    }
+
+    .char-card[data-id="eden"]:hover .eden-bloom-inner,
+    .char-card[data-id="eden"].touch-active .eden-bloom-inner {
+      animation: edenBloomPop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0.9s) forwards;
+    }
+
+    .eden-sway-stem {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+
+    .char-card[data-id="eden"]:hover .eden-sway-stem,
+    .char-card[data-id="eden"].touch-active .eden-sway-stem {
+      animation: edenGentleSway 3.4s ease-in-out var(--sdel, 0s) infinite alternate;
+    }
+
+    .eden-petal {
+      opacity: 0;
+    }
+
+    .char-card[data-id="eden"]:hover .eden-petal,
+    .char-card[data-id="eden"].touch-active .eden-petal {
+      animation: edenPetalFloat 3.1s ease-out var(--pdelay, 1.15s) infinite;
+    }
+
+    @keyframes edenSmokeEnvelope {
+      0% { opacity: 0; transform: scale(0.62); }
+      26% { opacity: 0.98; transform: scale(1.04); }
+      60% { opacity: 0.94; transform: scale(1.08); }
+      100% { opacity: 0; transform: scale(1.26); }
+    }
+    @keyframes edenGardenRise {
+      0% { opacity: 0; transform: translateY(42px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes edenBloomPop {
+      0% { transform: scale(0) rotate(-18deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes edenGentleSway {
+      0% { transform: rotate(-2.2deg); }
+      100% { transform: rotate(2.2deg); }
+    }
+    @keyframes edenPetalFloat {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.92; }
+      100% { transform: translate(var(--px, 16px), -145px) rotate(160deg); opacity: 0; }
+    }
+
+    /* =====================================================================
        8. KAELYN ERSTEIN : VISEUR TACTIQUE & IMPACTS DE BALLES
        ===================================================================== */
     .char-card[data-id="kaelyn"] .card-inner {
@@ -1373,43 +1288,44 @@
     }
 
     /* =====================================================================
-       11. ERAGON SOULBASH : CHAÎNES FORGÉES EN FER SOMBRE & OR ANTIQUE
+       11. ERAGON SOULBASH : CHAÎNE NÉBULAIRE D'ANDROMÈDE (POINTE & SPHÈRE)
        ===================================================================== */
     .char-card[data-id="eragon"] .card-inner {
       background:
         radial-gradient(circle at 50% 24%, rgba(212, 175, 55, 0.24), transparent 54%),
-        radial-gradient(circle at 50% 84%, rgba(127, 29, 29, 0.3), transparent 56%),
+        radial-gradient(circle at 50% 84%, rgba(244, 63, 94, 0.26), transparent 56%),
         linear-gradient(160deg, #171019 0%, #0c080e 60%, #050306 100%);
       border-color: rgba(212, 175, 55, 0.42);
     }
 
     .char-card[data-id="eragon"]:hover .card-inner,
     .char-card[data-id="eragon"].touch-active .card-inner {
-      border-color: #f59e0b;
+      border-color: #fbbf24;
       box-shadow:
         0 28px 60px rgba(0, 0, 0, 0.96),
-        0 0 38px rgba(212, 175, 55, 0.62),
-        inset 0 0 30px rgba(127, 29, 29, 0.45);
+        0 0 38px rgba(212, 175, 55, 0.65),
+        0 0 22px rgba(244, 63, 94, 0.35),
+        inset 0 0 30px rgba(127, 29, 29, 0.42);
     }
 
     .char-card[data-id="eragon"]:hover,
     .char-card[data-id="eragon"].touch-active {
-      animation: eragonClankShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.16s forwards;
+      animation: eragonNebulaSurge 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.12s forwards;
     }
 
     .eragon-chains-wrap {
       position: absolute;
-      inset: -24px -26px;
+      inset: -42px -54px;
       z-index: 12;
       pointer-events: none;
       opacity: 0;
       filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.92));
-      transition: opacity 0.16s ease;
+      transition: opacity 0.18s ease;
     }
 
     @media (max-width: 639px) {
       .eragon-chains-wrap {
-        inset: -16px -14px;
+        inset: -26px -22px;
       }
     }
 
@@ -1418,41 +1334,69 @@
       opacity: 1;
     }
 
-    .eragon-chain-1 {
-      transform: translate(-64px, -64px) scale(1.16);
+    .andromeda-chain-attack {
+      transform-origin: 48px 340px;
+      transform: scale(0.45) rotate(-14deg);
       opacity: 0;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
-    }
-    .eragon-chain-2 {
-      transform: translate(64px, -64px) scale(1.16);
-      opacity: 0;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.07s, opacity 0.16s ease 0.07s;
-    }
-    .eragon-chain-3 {
-      transform: translateY(52px) scaleX(1.15);
-      opacity: 0;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.13s, opacity 0.16s ease 0.13s;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    .char-card[data-id="eragon"]:hover .eragon-chain-1,
-    .char-card[data-id="eragon"]:hover .eragon-chain-2,
-    .char-card[data-id="eragon"]:hover .eragon-chain-3,
-    .char-card[data-id="eragon"].touch-active .eragon-chain-1,
-    .char-card[data-id="eragon"].touch-active .eragon-chain-2,
-    .char-card[data-id="eragon"].touch-active .eragon-chain-3 {
-      transform: translate(0, 0) scale(1);
+    .andromeda-chain-defense {
+      transform-origin: 356px 110px;
+      transform: scale(0.45) rotate(14deg);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, opacity 0.2s ease 0.06s;
+    }
+
+    .char-card[data-id="eragon"]:hover .andromeda-chain-attack,
+    .char-card[data-id="eragon"]:hover .andromeda-chain-defense,
+    .char-card[data-id="eragon"].touch-active .andromeda-chain-attack,
+    .char-card[data-id="eragon"].touch-active .andromeda-chain-defense {
+      transform: scale(1) rotate(0deg);
       opacity: 1;
     }
 
-    .eragon-impact-ring {
-      opacity: 0;
+    .andromeda-chain-float-a,
+    .andromeda-chain-float-b {
       transform-box: fill-box;
       transform-origin: center;
     }
 
-    .char-card[data-id="eragon"]:hover .eragon-impact-ring,
-    .char-card[data-id="eragon"].touch-active .eragon-impact-ring {
-      animation: eragonImpactRing 0.55s ease-out 0.16s forwards;
+    .char-card[data-id="eragon"]:hover .andromeda-chain-float-a,
+    .char-card[data-id="eragon"].touch-active .andromeda-chain-float-a {
+      animation: andromedaSnakeA 2.8s ease-in-out 0.36s infinite alternate;
+    }
+
+    .char-card[data-id="eragon"]:hover .andromeda-chain-float-b,
+    .char-card[data-id="eragon"].touch-active .andromeda-chain-float-b {
+      animation: andromedaSnakeB 3.2s ease-in-out 0.42s infinite alternate;
+    }
+
+    .andromeda-cosmos-trail {
+      stroke-dasharray: 180 620;
+      stroke-dashoffset: 800;
+      opacity: 0;
+    }
+
+    .char-card[data-id="eragon"]:hover .andromeda-cosmos-trail,
+    .char-card[data-id="eragon"].touch-active .andromeda-cosmos-trail {
+      opacity: 0.95;
+      animation: andromedaCosmosPulse 1.6s linear infinite;
+    }
+
+    .andromeda-cosmos-trail.t2 {
+      animation-delay: -0.8s;
+      animation-duration: 1.9s;
+    }
+
+    .andromeda-tip-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .char-card[data-id="eragon"]:hover .andromeda-tip-glow,
+    .char-card[data-id="eragon"].touch-active .andromeda-tip-glow {
+      animation: andromedaTipPulse 1.4s ease-in-out infinite alternate;
     }
 
     .eragon-spark {
@@ -1463,24 +1407,35 @@
 
     .char-card[data-id="eragon"]:hover .eragon-spark,
     .char-card[data-id="eragon"].touch-active .eragon-spark {
-      animation: eragonSparkFly 0.65s ease-out var(--sdelay, 0.18s) forwards;
+      animation: eragonSparkFly 0.85s ease-out var(--sdelay, 0.16s) infinite;
     }
 
-    @keyframes eragonClankShake {
+    @keyframes eragonNebulaSurge {
       0% { transform: translate(0, -7px) rotate(0deg); }
-      20% { transform: translate(-6px, -2px) rotate(-1.5deg); }
-      45% { transform: translate(6px, -11px) rotate(1.4deg); }
-      72% { transform: translate(-3px, -5px) rotate(-0.6deg); }
+      25% { transform: translate(-4px, -4px) rotate(-1deg); }
+      55% { transform: translate(4px, -10px) rotate(1deg); }
       100% { transform: translate(0, -7px) rotate(0deg); }
     }
-    @keyframes eragonImpactRing {
-      0% { opacity: 0.95; transform: scale(0.35); }
-      100% { opacity: 0; transform: scale(1.9); }
+    @keyframes andromedaSnakeA {
+      0% { transform: translate(0, 0) rotate(-1.5deg); }
+      100% { transform: translate(4px, -5px) rotate(1.8deg); }
+    }
+    @keyframes andromedaSnakeB {
+      0% { transform: translate(0, 0) rotate(1.5deg); }
+      100% { transform: translate(-4px, 4px) rotate(-1.8deg); }
+    }
+    @keyframes andromedaCosmosPulse {
+      0% { stroke-dashoffset: 800; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes andromedaTipPulse {
+      0% { filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.5)); }
+      100% { filter: drop-shadow(0 0 11px rgba(254, 240, 138, 1)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.75)); }
     }
     @keyframes eragonSparkFly {
       0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
-      20% { opacity: 1; }
-      100% { opacity: 0; transform: translate(var(--sx, 48px), var(--sy, -38px)) scale(1.25); }
+      22% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--sx, 36px), var(--sy, -32px)) scale(1.2); }
     }
 
     /* =====================================================================
@@ -2477,7 +2432,6 @@
       transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    /* Mode sombre haute lisibilité (par défaut pour les 21 thèmes sombres/colorés) */
     #modalBox:not(.modal-light-theme) #modalTitle {
       color: #ffffff;
     }
@@ -2490,7 +2444,6 @@
       color: #cbd5e1;
     }
 
-    /* Mode clair haute lisibilité (uniquement pour Sol) */
     #modalBox.modal-light-theme #modalTitle {
       color: #451a03;
     }
@@ -2536,14 +2489,13 @@
     }
 
     /* =====================================================================
-       TYPOGRAPHIES & ÉCRITURES THÉMATIQUES DES 22 PERSONNAGES
+       TYPOGRAPHIES & ÉCRITURES THÉMATIQUES DES 22 PERSONNAGES (TITRES)
        ===================================================================== */
     .card-title,
     #modalTitle {
       transition: color 0.28s ease, text-shadow 0.28s ease, letter-spacing 0.28s ease;
     }
 
-    /* 1. FEAR : Cyber-symbiote néon cyan liquide */
     .char-card[data-id="fear"] .card-title,
     #modalBox[data-char="fear"] #modalTitle {
       font-family: 'Orbitron', sans-serif;
@@ -2558,7 +2510,6 @@
       100% { text-shadow: 0 2px 6px rgba(2, 6, 23, 0.95), 0 0 20px rgba(0, 240, 255, 1), 0 6px 12px rgba(0, 240, 255, 0.45); }
     }
 
-    /* 2. MILLENIA : Métal oxydé, bronze & liseré turquoise */
     .char-card[data-id="millenia"] .card-title,
     #modalBox[data-char="millenia"] #modalTitle {
       font-family: 'Syne', sans-serif;
@@ -2569,7 +2520,6 @@
       text-shadow: 0 2px 3px #1c0a04, 0 0 12px rgba(217, 119, 6, 0.8), 1px -1px 8px rgba(94, 234, 212, 0.4);
     }
 
-    /* 3. DARTHEUS PATER : Impérial écarlate sabre-laser */
     .char-card[data-id="dartheus"] .card-title,
     #modalBox[data-char="dartheus"] #modalTitle {
       font-family: 'Cinzel', serif;
@@ -2580,7 +2530,6 @@
       text-shadow: 0 0 8px #fff1f2, 0 0 16px #e11d48, 0 0 28px rgba(190, 18, 60, 0.9);
     }
 
-    /* 4. ADRIAN : Crocs glaciaux & givre bleu électrique */
     .char-card[data-id="adrian"] .card-title,
     #modalBox[data-char="adrian"] #modalTitle {
       font-family: 'Rajdhani', sans-serif;
@@ -2591,7 +2540,6 @@
       text-shadow: 0 2px 4px #020617, 0 0 14px rgba(56, 189, 248, 0.95), 0 0 24px rgba(125, 211, 252, 0.55);
     }
 
-    /* 5. XÉNOMORPHE XX121 : Écriture qui fond et suinte l'acide vert fluo */
     .char-card[data-id="xenomorphe"] .card-title,
     #modalBox[data-char="xenomorphe"] #modalTitle {
       font-family: 'Nosifer', cursive;
@@ -2614,7 +2562,6 @@
       100% { transform: scaleY(1.06) translateY(1px); text-shadow: 0 2px 3px #050804, 0 6px 14px #bef264, 0 11px 22px rgba(132, 204, 22, 0.95); }
     }
 
-    /* 6. ASHIRA : Acier forgé cramoisi & reflets d'or */
     .char-card[data-id="ashira"] .card-title,
     #modalBox[data-char="ashira"] #modalTitle {
       font-family: 'Cinzel Decorative', serif;
@@ -2624,7 +2571,6 @@
       text-shadow: 0 2px 4px #140406, 0 0 14px rgba(220, 38, 38, 0.9), 0 0 22px rgba(245, 158, 11, 0.6);
     }
 
-    /* 7. EDEN : Calligraphie florale romantique rose sakura */
     .char-card[data-id="eden"] .card-title,
     #modalBox[data-char="eden"] #modalTitle {
       font-family: 'Cormorant Garamond', serif;
@@ -2638,7 +2584,6 @@
       font-size: 1.48rem;
     }
 
-    /* 8. KAELYN ERSTEIN : Affichage tactique HUD militaire-scientifique */
     .char-card[data-id="kaelyn"] .card-title,
     #modalBox[data-char="kaelyn"] #modalTitle {
       font-family: 'Share Tech Mono', monospace;
@@ -2649,7 +2594,6 @@
       text-shadow: 0 2px 4px #040812, 0 0 14px rgba(16, 185, 129, 0.9);
     }
 
-    /* 9. MARK : Dédoublement chromatique (braise orange & spectre violet) */
     .char-card[data-id="mark"] .card-title,
     #modalBox[data-char="mark"] #modalTitle {
       font-family: 'Syne', sans-serif;
@@ -2664,7 +2608,6 @@
       100% { text-shadow: -4px -1px 9px rgba(249, 115, 22, 1), 4px 1px 9px rgba(168, 85, 247, 1); }
     }
 
-    /* 10. SAM LONE : Encre manga organique & horreur viscérale */
     .char-card[data-id="sam"] .card-title,
     #modalBox[data-char="sam"] #modalTitle {
       font-family: 'Creepster', cursive;
@@ -2677,7 +2620,6 @@
       font-size: 1.42rem;
     }
 
-    /* 11. ERAGON SOULBASH : Gravure royale or antique & acier cosmique */
     .char-card[data-id="eragon"] .card-title,
     #modalBox[data-char="eragon"] #modalTitle {
       font-family: 'Cinzel Decorative', serif;
@@ -2687,7 +2629,6 @@
       text-shadow: 0 2px 4px #09070c, 0 0 14px rgba(212, 175, 55, 0.92), 0 0 26px rgba(127, 29, 29, 0.65);
     }
 
-    /* 12. TRENT VANCE : Code informatique terminal / Matrix */
     .char-card[data-id="trent"] .card-title,
     #modalBox[data-char="trent"] #modalTitle {
       font-family: 'JetBrains Mono', monospace;
@@ -2703,7 +2644,6 @@
       97% { opacity: 1; }
     }
 
-    /* 13. VICTOR DE SANG-PUR : Gothique aristocratique or & pourpre royal */
     .char-card[data-id="victor"] .card-title,
     #modalBox[data-char="victor"] #modalTitle {
       font-family: 'UnifrakturMaguntia', cursive;
@@ -2716,7 +2656,6 @@
       font-size: 1.32rem;
     }
 
-    /* 14. MORRIGAN : Serif mystique clair de lune & brume argentée */
     .char-card[data-id="morrigan"] .card-title,
     #modalBox[data-char="morrigan"] #modalTitle {
       font-family: 'Cinzel', serif;
@@ -2726,7 +2665,6 @@
       text-shadow: 0 2px 6px #040507, 0 0 16px rgba(226, 232, 240, 0.85), 0 0 28px rgba(148, 163, 184, 0.5);
     }
 
-    /* 15. CLARA ALMIN : Pixel-art rétro RPG écarlate façon Chara */
     .char-card[data-id="clara"] .card-title,
     #modalBox[data-char="clara"] #modalTitle {
       font-family: 'Press Start 2P', monospace;
@@ -2744,7 +2682,6 @@
       line-height: 1.45;
     }
 
-    /* 16. BANE : Pochoir industriel massif & toxine Venom vert fluo */
     .char-card[data-id="bane"] .card-title,
     #modalBox[data-char="bane"] #modalTitle {
       font-family: 'Orbitron', sans-serif;
@@ -2755,7 +2692,6 @@
       text-shadow: 0 2px 4px #06080c, 0 0 16px rgba(74, 222, 128, 0.95), 0 0 28px rgba(34, 197, 94, 0.65);
     }
 
-    /* 17. SOL : Typographie céleste dorée (lisible sur carte et modale claire) */
     .char-card[data-id="sol"] .card-title {
       font-family: 'Cinzel Decorative', serif;
       font-weight: 700;
@@ -2771,7 +2707,6 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 16px rgba(251, 191, 36, 0.65);
     }
 
-    /* 18. NAITO AMANO : Visée optique IA prédictive rouge laser */
     .char-card[data-id="naito"] .card-title,
     #modalBox[data-char="naito"] #modalTitle {
       font-family: 'Orbitron', sans-serif;
@@ -2782,7 +2717,6 @@
       text-shadow: 0 2px 4px #050608, 0 0 14px rgba(239, 68, 68, 0.95), 2px 0 8px rgba(239, 68, 68, 0.55);
     }
 
-    /* 19. HUNTERFALL : Griffure brute métallique & arc électrique bleu */
     .char-card[data-id="hunterfall"] .card-title,
     #modalBox[data-char="hunterfall"] #modalTitle {
       font-family: 'Permanent Marker', cursive;
@@ -2792,7 +2726,6 @@
       text-shadow: 0 2px 4px #050608, -2px 1px 10px rgba(217, 119, 6, 0.85), 2px -1px 14px rgba(59, 130, 246, 0.95);
     }
 
-    /* 20. DARCY FREY : Calligraphie de pacte infernal braise & cramoisi */
     .char-card[data-id="darcy"] .card-title,
     #modalBox[data-char="darcy"] #modalTitle {
       font-family: 'Cinzel', serif;
@@ -2802,7 +2735,6 @@
       text-shadow: 0 2px 4px #050203, 0 0 12px rgba(245, 158, 11, 0.95), 0 0 24px rgba(190, 18, 60, 0.9);
     }
 
-    /* 21. JOYCE : Éclat solaire doré chaleureux */
     .char-card[data-id="joyce"] .card-title,
     #modalBox[data-char="joyce"] #modalTitle {
       font-family: 'Cormorant Garamond', serif;
@@ -2816,7 +2748,6 @@
       font-size: 1.48rem;
     }
 
-    /* 22. AMELIA : Signal corrompu en glitch rouge continu */
     .char-card[data-id="amelia"] .card-title,
     #modalBox[data-char="amelia"] #modalTitle {
       font-family: 'Share Tech Mono', monospace;
@@ -2840,7 +2771,6 @@
       transition: color 0.28s ease, font-family 0.25s ease, letter-spacing 0.25s ease;
     }
 
-    /* 1. FEAR : Tech futuriste cyan fluide et net */
     #modalBox[data-char="fear"] #modalContentView {
       font-family: 'Exo 2', sans-serif;
       font-weight: 500;
@@ -2851,7 +2781,6 @@
       text-shadow: 0 0 12px rgba(0, 240, 255, 0.16);
     }
 
-    /* 2. MILLENIA : Géométrique structuré aux reflets ambrés */
     #modalBox[data-char="millenia"] #modalContentView {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 500;
@@ -2862,7 +2791,6 @@
       text-shadow: 0 1px 2px rgba(28, 10, 4, 0.85);
     }
 
-    /* 3. DARTHEUS PATER : Prose noble impériale avec lueur écarlate */
     #modalBox[data-char="dartheus"] #modalContentView {
       font-family: 'Crimson Pro', Georgia, serif;
       font-weight: 500;
@@ -2873,7 +2801,6 @@
       text-shadow: 0 0 14px rgba(225, 29, 72, 0.22);
     }
 
-    /* 4. ADRIAN : Angulaire incisif bleu glacial */
     #modalBox[data-char="adrian"] #modalContentView {
       font-family: 'Rajdhani', sans-serif;
       font-weight: 600;
@@ -2884,7 +2811,6 @@
       text-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
     }
 
-    /* 5. XÉNOMORPHE XX121 : Écriture organique biomécanique qui suinte l'acide vert */
     #modalBox[data-char="xenomorphe"] #modalContentView {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 600;
@@ -2900,7 +2826,6 @@
       100% { text-shadow: 0 4px 11px rgba(190, 242, 100, 0.56), 0 8px 18px rgba(132, 204, 22, 0.32); }
     }
 
-    /* 6. ASHIRA : Écriture raffinée aux reflets d'or et d'acier cramoisi */
     #modalBox[data-char="ashira"] #modalContentView {
       font-family: 'Crimson Pro', Georgia, serif;
       font-weight: 500;
@@ -2911,7 +2836,6 @@
       text-shadow: 0 0 14px rgba(220, 38, 38, 0.24);
     }
 
-    /* 7. EDEN : Calligraphie littéraire douce et florale */
     #modalBox[data-char="eden"] #modalContentView {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
@@ -2922,7 +2846,6 @@
       text-shadow: 0 0 14px rgba(249, 168, 212, 0.25);
     }
 
-    /* 8. KAELYN ERSTEIN : Rapport scientifique & tactique émeraude */
     #modalBox[data-char="kaelyn"] #modalContentView {
       font-family: 'Share Tech Mono', monospace;
       font-weight: 400;
@@ -2933,7 +2856,6 @@
       text-shadow: 0 0 10px rgba(16, 185, 129, 0.22);
     }
 
-    /* 9. MARK : Texte avec léger dédoublement chromatique braise / spectre */
     #modalBox[data-char="mark"] #modalContentView {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 500;
@@ -2944,7 +2866,6 @@
       text-shadow: -0.9px 0 3px rgba(249, 115, 22, 0.38), 0.9px 0 3px rgba(168, 85, 247, 0.38);
     }
 
-    /* 10. SAM LONE : Prose sombre encrée avec lueur viscérale rouge */
     #modalBox[data-char="sam"] #modalContentView {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 500;
@@ -2955,7 +2876,6 @@
       text-shadow: 0 2px 4px rgba(5, 4, 7, 0.9), 0 0 12px rgba(220, 38, 38, 0.28);
     }
 
-    /* 11. ERAGON SOULBASH : Chronique épique gravée à l'or antique */
     #modalBox[data-char="eragon"] #modalContentView {
       font-family: 'Crimson Pro', Georgia, serif;
       font-weight: 500;
@@ -2966,7 +2886,6 @@
       text-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
     }
 
-    /* 12. TRENT VANCE : Console de code informatique vert Matrix */
     #modalBox[data-char="trent"] #modalContentView {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 400;
@@ -2977,7 +2896,6 @@
       text-shadow: 0 0 10px rgba(34, 197, 94, 0.26);
     }
 
-    /* 13. VICTOR DE SANG-PUR : Écriture aristocratique gothique-littéraire */
     #modalBox[data-char="victor"] #modalContentView {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
@@ -2988,7 +2906,6 @@
       text-shadow: 0 0 14px rgba(185, 28, 28, 0.32);
     }
 
-    /* 14. MORRIGAN : Prose mystique clair de lune */
     #modalBox[data-char="morrigan"] #modalContentView {
       font-family: 'Crimson Pro', Georgia, serif;
       font-weight: 500;
@@ -2999,7 +2916,6 @@
       text-shadow: 0 0 14px rgba(226, 232, 240, 0.22);
     }
 
-    /* 15. CLARA ALMIN : Style terminal rétro-RPG pixelisé lisible */
     #modalBox[data-char="clara"] #modalContentView {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 500;
@@ -3010,7 +2926,6 @@
       text-shadow: 1.5px 1.5px 0 rgba(69, 10, 10, 0.85), 0 0 10px rgba(239, 68, 68, 0.28);
     }
 
-    /* 16. BANE : Typographie technique massive aux reflets Venom */
     #modalBox[data-char="bane"] #modalContentView {
       font-family: 'Exo 2', sans-serif;
       font-weight: 600;
@@ -3021,7 +2936,6 @@
       text-shadow: 0 0 12px rgba(74, 222, 128, 0.24);
     }
 
-    /* 17. SOL : Calligraphie céleste lumineuse sur parchemin clair */
     #modalBox[data-char="sol"] #modalContentView {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 700;
@@ -3032,7 +2946,6 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    /* 18. NAITO AMANO : Dossier analytique IA prédictive */
     #modalBox[data-char="naito"] #modalContentView {
       font-family: 'Exo 2', sans-serif;
       font-weight: 500;
@@ -3043,7 +2956,6 @@
       text-shadow: 0 0 12px rgba(239, 68, 68, 0.22);
     }
 
-    /* 19. HUNTERFALL : Écriture nerveuse et électrique */
     #modalBox[data-char="hunterfall"] #modalContentView {
       font-family: 'Rajdhani', sans-serif;
       font-weight: 600;
@@ -3054,7 +2966,6 @@
       text-shadow: 0 0 12px rgba(59, 130, 246, 0.26);
     }
 
-    /* 20. DARCY FREY : Écriture de pacte ancien aux reflets de braise */
     #modalBox[data-char="darcy"] #modalContentView {
       font-family: 'Crimson Pro', Georgia, serif;
       font-weight: 500;
@@ -3065,7 +2976,6 @@
       text-shadow: 0 0 12px rgba(245, 158, 11, 0.24);
     }
 
-    /* 21. JOYCE : Prose lumineuse et chaleureuse */
     #modalBox[data-char="joyce"] #modalContentView {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
@@ -3076,7 +2986,6 @@
       text-shadow: 0 0 14px rgba(251, 191, 36, 0.26);
     }
 
-    /* 22. AMELIA : Transmission corrompue en mode édition */
     #modalBox[data-char="amelia"] #modalContentView {
       font-family: 'Share Tech Mono', monospace;
       font-weight: 400;
@@ -3399,7 +3308,7 @@
           ></textarea>
         </div>
 
-        <!-- Barre de navigation rapide en bas de fiche (très pratique à une main sur téléphone) -->
+        <!-- Barre de navigation rapide en bas de fiche -->
         <div class="flex items-center justify-between gap-2 pt-1">
           <button id="bottomPrevCharBtn" type="button" class="modal-nav-btn flex-1 py-3 px-4 rounded-xl bg-white/[0.06] hover:bg-white/12 border border-white/12 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 transition">
             <span>←</span>
@@ -3678,7 +3587,7 @@
           id: "eragon",
           nom: "Eragon Soulbash",
           badge: "Fiche RP",
-          sousTitre: "Chaînes forgées",
+          sousTitre: "Chaînes nébulaires",
           accent: "#d4af37",
           glow: "rgba(212, 175, 55, 0.5)",
           palette: ["#0b080c", "#d4af37", "#7f1d1d"],
@@ -4985,19 +4894,16 @@
                   </filter>
                 </defs>
 
-                <!-- Chaîne d'Attaque sinueuse (en bas à gauche -> serpente vers la pointe triangulaire en haut à droite) -->
+                <!-- Chaîne d'Attaque sinueuse (pointe triangulaire façon Chaîne d'Andromède) -->
                 <g class="andromeda-chain-attack">
                   <g class="andromeda-chain-float-a">
                     <path class="andromeda-cosmos-trail" d="M34 356 C-24 274 112 244 196 204 C288 162 244 84 382 42" stroke="#f43f5e" stroke-width="8" stroke-linecap="round" filter="url(#andromedaCosmosGlow)"/>
                     <path class="andromeda-cosmos-trail" d="M34 356 C-24 274 112 244 196 204 C288 162 244 84 382 42" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
                     ${buildAndromedaCurvedChainSvg(attackSegments, 34)}
 
-                    <!-- Embout d'attaque : Pointe triangulaire acérée façon Chaîne d'Andromède -->
                     <g class="andromeda-tip-glow" transform="translate(382, 42) rotate(-17)">
-                      <!-- Collier de jonction doré -->
                       <rect x="-6" y="-7" width="11" height="14" rx="3" fill="url(#andromedaGold)" stroke="#090d16" stroke-width="1.6"/>
                       <circle cx="-1" cy="0" r="2.2" fill="#ffffff"/>
-                      <!-- Lame triangulaire à 3 facettes -->
                       <polygon points="4,-12 48,0 4,12 10,0" fill="url(#andromedaSpikeGrad)" stroke="#090d16" stroke-width="1.8" stroke-linejoin="round"/>
                       <polygon points="4,-12 48,0 10,0" fill="#ffffff" fill-opacity="0.72"/>
                       <line x1="8" y1="0" x2="46" y2="0" stroke="url(#andromedaGold)" stroke-width="1.6" stroke-linecap="round"/>
@@ -5005,14 +4911,13 @@
                   </g>
                 </g>
 
-                <!-- Chaîne de Défense sinueuse (en haut à droite -> serpente vers la sphère lourde en bas à gauche) -->
+                <!-- Chaîne de Défense sinueuse (sphère métallique polie façon Chaîne d'Andromède) -->
                 <g class="andromeda-chain-defense">
                   <g class="andromeda-chain-float-b">
                     <path class="andromeda-cosmos-trail t2" d="M374 132 C432 222 286 266 206 304 C118 344 146 418 38 434" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" filter="url(#andromedaCosmosGlow)"/>
                     <path class="andromeda-cosmos-trail t2" d="M374 132 C432 222 286 266 206 304 C118 344 146 418 38 434" stroke="#fda4af" stroke-width="3" stroke-linecap="round"/>
                     ${buildAndromedaCurvedChainSvg(defenseSegments, 34)}
 
-                    <!-- Embout de défense : Sphère métallique polie façon Chaîne d'Andromède -->
                     <g class="andromeda-tip-glow" transform="translate(34, 434) rotate(172)">
                       <rect x="-18" y="-6.5" width="11" height="13" rx="3" fill="url(#andromedaGold)" stroke="#090d16" stroke-width="1.6"/>
                       <circle cx="4" cy="0" r="15.5" fill="url(#andromedaSphereGrad)" stroke="#090d16" stroke-width="2"/>
@@ -5022,7 +4927,6 @@
                   </g>
                 </g>
 
-                <!-- Étincelles cosmiques dorées et rosées autour de la pointe et de la sphère -->
                 <polygon class="eragon-spark" style="--sx:28px; --sy:-24px; --sdelay:0.16s;" points="418,32 420.5,38 427,40 420.5,42 418,48 415.5,42 409,40 415.5,38" fill="#fef08a"/>
                 <polygon class="eragon-spark" style="--sx:22px; --sy:28px; --sdelay:0.44s;" points="402,54 404,58.5 409,60 404,61.5 402,66 400,61.5 395,60 400,58.5" fill="#fda4af"/>
                 <polygon class="eragon-spark" style="--sx:-26px; --sy:24px; --sdelay:0.24s;" points="22,428 24.5,434 31,436 24.5,438 22,444 19.5,438 13,436 19.5,434" fill="#fef9c3"/>
