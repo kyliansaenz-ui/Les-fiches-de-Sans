@@ -2489,6 +2489,274 @@
     }
 
     /* =====================================================================
+       MISE EN PAGE STRUCTURÉE DES DOSSIERS RP (#modalContentView)
+       ===================================================================== */
+    .dossier-root {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .dossier-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.65rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    #modalBox.modal-light-theme .dossier-toc {
+      background: rgba(180, 83, 9, 0.07);
+      border-color: rgba(180, 83, 9, 0.24);
+    }
+
+    .dossier-toc-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--fiche-accent-border, rgba(56, 189, 248, 0.35));
+      background: var(--fiche-accent-soft, rgba(56, 189, 248, 0.1));
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .dossier-toc-btn:hover {
+      transform: translateY(-1px);
+      background: var(--fiche-accent-mid, rgba(56, 189, 248, 0.22));
+    }
+
+    .dossier-id-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .dossier-id-card {
+      padding: 0.7rem 0.85rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--fiche-accent, #38bdf8);
+    }
+
+    #modalBox.modal-light-theme .dossier-id-card {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(180, 83, 9, 0.25);
+      border-left-color: #b45309;
+    }
+
+    .dossier-id-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.72;
+      margin-bottom: 0.2rem;
+    }
+
+    .dossier-id-val {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .dossier-section {
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    #modalBox.modal-light-theme .dossier-section {
+      background: rgba(255, 255, 255, 0.74);
+      border-color: rgba(180, 83, 9, 0.26);
+    }
+
+    .dossier-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(90deg, var(--fiche-accent-soft, rgba(56, 189, 248, 0.14)), transparent 85%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #modalBox.modal-light-theme .dossier-section-head {
+      border-bottom-color: rgba(180, 83, 9, 0.2);
+    }
+
+    .dossier-section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .dossier-section-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .dossier-section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fiche-accent, #38bdf8);
+    }
+
+    .dossier-section-chevron {
+      font-family: monospace;
+      font-size: 0.85rem;
+      opacity: 0.75;
+      transition: transform 0.22s ease;
+    }
+
+    .dossier-section.is-collapsed .dossier-section-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .dossier-section.is-collapsed .dossier-section-body {
+      display: none;
+    }
+
+    .dossier-section-body {
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .dossier-para {
+      margin: 0;
+    }
+
+    .dossier-quote {
+      padding: 0.8rem 1rem;
+      border-radius: 0.8rem;
+      border-left: 3px solid var(--fiche-accent, #38bdf8);
+      background: var(--fiche-accent-soft, rgba(56, 189, 248, 0.09));
+      font-style: italic;
+    }
+
+    .dossier-dialogue {
+      padding-left: 0.85rem;
+      border-left: 2px solid rgba(255, 255, 255, 0.22);
+      opacity: 0.96;
+    }
+
+    #modalBox.modal-light-theme .dossier-dialogue {
+      border-left-color: rgba(180, 83, 9, 0.38);
+    }
+
+    .dossier-classified {
+      border-radius: 0.85rem;
+      padding: 0.9rem 1rem;
+      background: rgba(3, 6, 14, 0.84);
+      border: 1px solid var(--fiche-accent-border, rgba(239, 68, 68, 0.48));
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    #modalBox.modal-light-theme .dossier-classified {
+      background: rgba(254, 243, 199, 0.92);
+      color: #451a03;
+    }
+
+    .dossier-classified-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.2rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fiche-accent, #f87171);
+    }
+
+    .dossier-phase-card {
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 3px solid var(--fiche-accent, #38bdf8);
+    }
+
+    .dossier-status-line {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.65rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .dossier-cta-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 0.95rem;
+      background: linear-gradient(135deg, var(--fiche-accent-soft, rgba(56, 189, 248, 0.16)), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--fiche-accent-border, rgba(56, 189, 248, 0.5));
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dossier-cta-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .dossier-cta-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--fiche-accent, #38bdf8);
+    }
+
+    .dossier-cta-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .dossier-cta-arrow {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      background: var(--fiche-accent-mid, rgba(56, 189, 248, 0.22));
+      color: var(--fiche-accent, #38bdf8);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
        TYPOGRAPHIES & ÉCRITURES THÉMATIQUES DES 22 PERSONNAGES (TITRES)
        ===================================================================== */
     .card-title,
@@ -3299,7 +3567,7 @@
             </div>
           </div>
 
-          <div id="modalContentView" class="whitespace-pre-wrap text-slate-100 leading-relaxed text-[0.95rem] sm:text-base"></div>
+          <div id="modalContentView" class="text-slate-100 leading-relaxed text-[0.95rem] sm:text-base"></div>
           <textarea
             id="modalContentEditor"
             rows="10"
@@ -3942,7 +4210,7 @@
       audio.volume = parseFloat(volumeSlider.value);
 
       /* =====================================================================
-         4. NOTIFICATIONS, COULEURS DE PALETTE HAUT CONTRASTE & LIENS
+         4. NOTIFICATIONS, COULEURS DE PALETTE HAUT CONTRASTE & DOSSIERS RP
          ===================================================================== */
       function showToast(message, color) {
         toastText.textContent = message;
@@ -3965,15 +4233,25 @@
           .replace(/'/g, "&#39;");
       }
 
-      function renderRichFicheText(containerEl, rawText, linkColor) {
-        const text = String(rawText || "");
+      function formatInlineMarkdownHtml(rawLine, linkColor) {
         const urlRegex = /((?:https?:\/\/|www\.)[^\s<>"']+)/gi;
         let lastIndex = 0;
-        let html = "";
+        let out = "";
         let match;
 
-        while ((match = urlRegex.exec(text)) !== null) {
-          html += escapeHtml(text.slice(lastIndex, match.index));
+        function styleTextChunk(chunk) {
+          let s = escapeHtml(chunk);
+          s = s.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+          s = s.replace(/__\*\*([^*_]+)\*\*__/g, "<u><strong>$1</strong></u>");
+          s = s.replace(/\*\*__([^*_]+)__\*\*/g, "<strong><u>$1</u></strong>");
+          s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          s = s.replace(/__([^_]+)__/g, "<u>$1</u>");
+          s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+          return s;
+        }
+
+        while ((match = urlRegex.exec(rawLine)) !== null) {
+          out += styleTextChunk(rawLine.slice(lastIndex, match.index));
 
           let fullUrl = match[0];
           let trailing = "";
@@ -3983,7 +4261,7 @@
           }
 
           const href = fullUrl.toLowerCase().indexOf("www.") === 0 ? "https://" + fullUrl : fullUrl;
-          html +=
+          out +=
             '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer" class="fiche-link" style="color:' + escapeHtml(linkColor || "#38bdf8") + ';">' +
             escapeHtml(fullUrl) +
             "</a>" +
@@ -3992,8 +4270,351 @@
           lastIndex = match.index + match[0].length;
         }
 
-        html += escapeHtml(text.slice(lastIndex));
+        out += styleTextChunk(rawLine.slice(lastIndex));
+        return out;
+      }
+
+      function getSectionIcon(title) {
+        const t = title.toLowerCase();
+        if (t.indexOf("pouvoir") !== -1 || t.indexOf("capacit") !== -1) return "⚡";
+        if (t.indexOf("faible") !== -1 || t.indexOf("contrainte") !== -1 || t.indexOf("bouclier") !== -1) return "🛡️";
+        if (t.indexOf("arme") !== -1 || t.indexOf("equipement") !== -1 || t.indexOf("équipement") !== -1) return "⚔️";
+        if (t.indexOf("mental") !== -1 || t.indexOf("caract") !== -1) return "🧠";
+        if (t.indexOf("physique") !== -1 || t.indexOf("apparence") !== -1) return "👤";
+        if (t.indexOf("histoire") !== -1 || t.indexOf("historique") !== -1) return "📜";
+        if (t.indexOf("technique") !== -1 || t.indexOf("dossier") !== -1) return "🗂️";
+        return "✦";
+      }
+
+      function isIdentityKey(label) {
+        const l = label.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return /^(ancien nom et prenom|nom \(suppose\)|nom|prenom|surnom actuelle|surnom|age|taille \/ poids|tailles et poids|taille et poids|occupation|race|section|statut)$/.test(l);
+      }
+
+      function normalizeHeaderLabel(rawLine) {
+        let clean = rawLine.trim();
+        clean = clean.replace(/^❒\s*/, "");
+        clean = clean.replace(/^\[([^\]]+)\]:?\s*$/, "$1");
+        clean = clean.replace(/[_*`]+/g, "");
+        clean = clean.replace(/\s*\([^)]*\)\s*/g, " ");
+        clean = clean.replace(/\s*:\s*$/, "").trim();
+        return clean;
+      }
+
+      function detectSectionHeader(rawLine) {
+        const trimmed = rawLine.trim();
+        if (!trimmed) return null;
+
+        // 1. Titres précédés de ❒ (ex: "❒ __**Pouvoirs :**__")
+        if (trimmed.indexOf("❒") === 0) {
+          const afterBox = trimmed.replace(/^❒\s*/, "");
+          const colonIdx = afterBox.indexOf(":");
+          if (colonIdx !== -1) {
+            const rawKey = afterBox.slice(0, colonIdx);
+            const inlineVal = afterBox.slice(colonIdx + 1).replace(/[_*]+/g, "").trim();
+            const label = normalizeHeaderLabel(rawKey);
+            return { label: label, inlineVal: inlineVal, isId: isIdentityKey(label) };
+          }
+          const labelOnly = normalizeHeaderLabel(afterBox);
+          return { label: labelOnly, inlineVal: "", isId: isIdentityKey(labelOnly) };
+        }
+
+        // 2. Titres entre crochets (ex: "[Pouvoir et points faibles]", "[Histoire]")
+        if (/^\[[^\]]{3,48}\]:?$/.test(trimmed) && !/connexion sécurisée|données sensibles/i.test(trimmed)) {
+          const label = normalizeHeaderLabel(trimmed);
+          return { label: label, inlineVal: "", isId: false };
+        }
+
+        // 3. Lignes clés sans ❒ (ex: "Section : Second de la section Scientifique", "Description Mentale :", "Contrainte des boucliers")
+        const cleanNoMd = trimmed.replace(/[_*]+/g, "").trim();
+        if (/^Contrainte des boucliers\s*:?$/i.test(cleanNoMd)) {
+          return { label: "Contrainte des boucliers", inlineVal: "", isId: false };
+        }
+
+        const keyMatch = cleanNoMd.match(/^([A-Za-zÀ-ÿ0-9'’\s\/()-]{2,46})\s*:\s*(.*)$/);
+        if (keyMatch) {
+          const candidateLabel = normalizeHeaderLabel(keyMatch[1]);
+          const inlineVal = (keyMatch[2] || "").trim();
+          const low = candidateLabel.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          if (isIdentityKey(candidateLabel)) {
+            return { label: candidateLabel, inlineVal: inlineVal, isId: true };
+          }
+          if (/^(pouvoirs|capacites|points faibles|armes \/ equipement|arme|armes|description mentale|description physique|autres|autre|histoire|historique de la cible|autres informations)$/.test(low)) {
+            return { label: candidateLabel, inlineVal: inlineVal, isId: false };
+          }
+        }
+
+        return null;
+      }
+
+      function buildCtaButtonHtml(url, persoName) {
+        const href = url.toLowerCase().indexOf("www.") === 0 ? "https://" + url : url;
+        let badge = "Lien Externe";
+        let title = "Ouvrir le lien externe";
+        if (href.indexOf("docs.google.com") !== -1) {
+          badge = "Dossier Google Docs";
+          title = "Consulter le dossier complet de " + (persoName || "ce personnage");
+        } else if (href.indexOf("laube-doree") !== -1) {
+          badge = "Site Officiel RP";
+          title = "Visiter le site de L'Aube Dorée";
+        } else if (href.indexOf("service-public.fr") !== -1) {
+          badge = "Référence Armement";
+          title = "Consulter les catégories d'armes";
+        }
+        return (
+          '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer" class="dossier-cta-card">' +
+            '<div>' +
+              '<div class="dossier-cta-badge">' + escapeHtml(badge) + '</div>' +
+              '<div class="dossier-cta-label">' + escapeHtml(title) + '</div>' +
+            '</div>' +
+            '<div class="dossier-cta-arrow">↗</div>' +
+          '</a>'
+        );
+      }
+
+      function renderRichFicheText(containerEl, rawText, linkColor) {
+        const text = String(rawText || "").replace(/\r\n/g, "\n");
+        const accent = linkColor || "#38bdf8";
+        modalBox.style.setProperty("--fiche-accent", accent);
+        modalBox.style.setProperty("--fiche-accent-soft", hexToRgba(accent, 0.13));
+        modalBox.style.setProperty("--fiche-accent-mid", hexToRgba(accent, 0.24));
+        modalBox.style.setProperty("--fiche-accent-border", hexToRgba(accent, 0.45));
+
+        const persoName = activeCharacter ? activeCharacter.nom : "";
+        const lines = text.split("\n");
+
+        const identityItems = [];
+        const sections = [];
+        let currentSection = null;
+        let pendingIdItem = null;
+        let inBacktickBlock = false;
+        let backtickLines = [];
+        let inSystemLog = false;
+        let systemLogLines = [];
+
+        function ensureSection(title) {
+          if (!currentSection || currentSection.title !== title) {
+            currentSection = {
+              id: "sec-" + sections.length,
+              title: title,
+              blocks: []
+            };
+            sections.push(currentSection);
+          }
+          return currentSection;
+        }
+
+        function flushBackticks() {
+          if (!backtickLines.length) return;
+          const target = currentSection || ensureSection("Rapport Classifié");
+          target.blocks.push({ type: "classified", title: "RAPPORT DE TERRAIN // CLASSIFIÉ", lines: backtickLines.slice() });
+          backtickLines = [];
+        }
+
+        function flushSystemLog() {
+          if (!systemLogLines.length) return;
+          const target = currentSection || ensureSection("Terminal Red Corp");
+          target.blocks.push({ type: "classified", title: "RED CORP // TRANSMISSION SÉCURISÉE", lines: systemLogLines.slice() });
+          systemLogLines = [];
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const rawLine = lines[i];
+          const trimmed = rawLine.trim();
+
+          // Gestion des blocs entre triples accents graves (ex: Victor DE SANG-PUR)
+          if (trimmed.indexOf("```") !== -1) {
+            const parts = rawLine.split("```");
+            for (let p = 0; p < parts.length; p++) {
+              const seg = parts[p].trim();
+              if (seg) {
+                if (inBacktickBlock) {
+                  backtickLines.push(seg);
+                } else {
+                  const sec = currentSection || ensureSection("Dossier RP");
+                  sec.blocks.push({ type: "line", text: seg });
+                }
+              }
+              if (p < parts.length - 1) {
+                if (inBacktickBlock) {
+                  flushBackticks();
+                  inBacktickBlock = false;
+                } else {
+                  inBacktickBlock = true;
+                }
+              }
+            }
+            continue;
+          }
+
+          if (inBacktickBlock) {
+            if (trimmed) backtickLines.push(trimmed);
+            continue;
+          }
+
+          // Détection du bloc terminal de Hunterfall
+          if (!inSystemLog && /^\[Connexion sécurisée établie\]/i.test(trimmed)) {
+            inSystemLog = true;
+            systemLogLines.push(trimmed);
+            continue;
+          }
+          if (inSystemLog) {
+            if (trimmed) systemLogLines.push(trimmed);
+            if (/^Utilisateur notifié\s*:/i.test(trimmed)) {
+              flushSystemLog();
+              inSystemLog = false;
+            }
+            continue;
+          }
+
+          if (!trimmed) continue;
+
+          // Détection d'en-tête de rubrique ou de champ d'identité
+          const header = detectSectionHeader(trimmed);
+          if (header) {
+            pendingIdItem = null;
+            if (header.isId) {
+              const item = { label: header.label, value: header.inlineVal };
+              identityItems.push(item);
+              if (!header.inlineVal) {
+                pendingIdItem = item;
+              }
+            } else {
+              const sec = ensureSection(header.label);
+              if (header.inlineVal) {
+                sec.blocks.push({ type: "line", text: header.inlineVal });
+              }
+            }
+            continue;
+          }
+
+          // Si une clé d'identité attendait sa valeur sur la ligne suivante (ex: "❒ __**Prénom :**__\n\nFear")
+          if (pendingIdItem) {
+            pendingIdItem.value = trimmed.replace(/[_*]+/g, "").trim();
+            pendingIdItem = null;
+            continue;
+          }
+
+          const sec = currentSection || ensureSection("Présentation & Récit");
+          sec.blocks.push({ type: "line", text: trimmed });
+        }
+
+        flushBackticks();
+        flushSystemLog();
+
+        // Assemblage HTML final
+        let html = '<div class="dossier-root">';
+
+        // 1. Sommaire rapide si plusieurs sections existent
+        if (sections.length > 1) {
+          html += '<nav class="dossier-toc" aria-label="Sommaire de la fiche">';
+          sections.forEach(function (sec) {
+            html +=
+              '<button type="button" class="dossier-toc-btn" data-target="' + sec.id + '">' +
+                getSectionIcon(sec.title) + " " + escapeHtml(sec.title) +
+              "</button>";
+          });
+          html += "</nav>";
+        }
+
+        // 2. Grille d'identité en haut si des métadonnées ont été extraites
+        const validIds = identityItems.filter(function (it) { return it.value && it.value !== "/"; });
+        if (validIds.length > 0) {
+          html += '<div class="dossier-id-grid">';
+          validIds.forEach(function (it) {
+            html +=
+              '<div class="dossier-id-card">' +
+                '<div class="dossier-id-label">' + escapeHtml(it.label) + "</div>" +
+                '<div class="dossier-id-val">' + formatInlineMarkdownHtml(it.value, accent) + "</div>" +
+              "</div>";
+          });
+          html += "</div>";
+        }
+
+        // 3. Cartes de sections structurées
+        sections.forEach(function (sec) {
+          if (!sec.blocks.length) return;
+          html += '<section id="' + sec.id + '" class="dossier-section">';
+          html +=
+            '<div class="dossier-section-head">' +
+              '<div class="dossier-section-title-wrap">' +
+                '<span class="dossier-section-icon">' + getSectionIcon(sec.title) + "</span>" +
+                '<h4 class="dossier-section-title">' + escapeHtml(sec.title) + "</h4>" +
+              "</div>" +
+              '<span class="dossier-section-chevron">▾</span>' +
+            "</div>";
+
+          html += '<div class="dossier-section-body">';
+          sec.blocks.forEach(function (blk) {
+            if (blk.type === "classified") {
+              html += '<div class="dossier-classified">';
+              html += '<div class="dossier-classified-bar"><span>' + escapeHtml(blk.title) + "</span><span>●</span></div>";
+              blk.lines.forEach(function (clLine) {
+                const cleanCl = clLine.replace(/^❒\s*/, "");
+                html += "<div>" + formatInlineMarkdownHtml(cleanCl, accent) + "</div>";
+              });
+              html += "</div>";
+              return;
+            }
+
+            const line = blk.text;
+
+            // URL seule sur une ligne -> Gros bouton d'action stylisé
+            if (/^(?:https?:\/\/|www\.)\S+$/i.test(line)) {
+              html += buildCtaButtonHtml(line, persoName);
+              return;
+            }
+
+            // Citation d'accroche entre guillemets
+            if (/^[«“"].+[»”"]$/.test(line) && line.length < 240) {
+              html += '<blockquote class="dossier-quote">' + formatInlineMarkdownHtml(line, accent) + "</blockquote>";
+              return;
+            }
+
+            // Réplique de dialogue RP (-... ou – ...)
+            if (/^[-–—]\s*\S/.test(line)) {
+              html += '<p class="dossier-para dossier-dialogue">' + formatInlineMarkdownHtml(line, accent) + "</p>";
+              return;
+            }
+
+            // Phases / paliers / jauges (💀, 💨, ⏳, 🕰️, Palier X)
+            if (/^(?:💀|🔪|🩸|💨|⏳|🕰️|Palier\s*\d)/i.test(line)) {
+              html += '<div class="dossier-phase-card">' + formatInlineMarkdownHtml(line, accent) + "</div>";
+              return;
+            }
+
+            // Listes tactiques (✔, 🚫, ✅, ❌, ■, 📁, 🧱)
+            if (/^(?:✔|🚫|✅|❌|■|📁|🧱)/.test(line)) {
+              html += '<div class="dossier-status-line">' + formatInlineMarkdownHtml(line, accent) + "</div>";
+              return;
+            }
+
+            html += '<p class="dossier-para">' + formatInlineMarkdownHtml(line, accent) + "</p>";
+          });
+          html += "</div></section>";
+        });
+
+        html += "</div>";
         containerEl.innerHTML = html;
+
+        // Interactions : pliage/dépliage d'une section et navigation rapide par le sommaire
+        containerEl.querySelectorAll(".dossier-section-head").forEach(function (headEl) {
+          headEl.addEventListener("click", function () {
+            const parentSec = headEl.closest(".dossier-section");
+            if (parentSec) parentSec.classList.toggle("is-collapsed");
+          });
+        });
+
+        containerEl.querySelectorAll(".dossier-toc-btn").forEach(function (btnEl) {
+          btnEl.addEventListener("click", function () {
+            const targetId = btnEl.getAttribute("data-target");
+            const targetSec = targetId ? containerEl.querySelector("#" + targetId) : null;
+            if (targetSec) {
+              targetSec.classList.remove("is-collapsed");
+              targetSec.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
       }
 
       function parseHexRgb(hex) {
