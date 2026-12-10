@@ -3618,7 +3618,7 @@
       100% { transform: translateY(480px); opacity: 0; }
     }
     @keyframes mfSway {
-      0% { transform: translateX(calc(var(--amp) * -1px)) rotate(-38deg) rotateY(0deg); }
+      0% { transform: translateX(calc(var(--amp) * -1px)) rotate(-30deg) rotateY(0deg); }
       50% { transform: translateX(0) rotate(6deg) rotateY(80deg); }
       100% { transform: translateX(calc(var(--amp) * 1px)) rotate(42deg) rotateY(10deg); }
     }
@@ -3978,8 +3978,8 @@
 
     /* ---- R3 : T-rex rouge (référence vitrail), animation pilotée en JS ---- */
     .ad3-j, .ad3-head { animation: none !important; transform-box: view-box; transform-origin: 385px 238px; }
-    .ad3-back { filter: drop-shadow(0 0 16px rgba(220, 38, 38, 0.38)); }
-    .ad3-flash { background: radial-gradient(circle, rgba(255, 236, 190, 0.95) 0%, rgba(239, 68, 68, 0.4) 45%, transparent 72%); }
+    .ad3-back, .ad3-front { filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.38)); }
+    .ad3-flash { background: radial-gradient(circle, rgba(224, 247, 255, 0.95) 0%, rgba(56, 189, 248, 0.45) 45%, transparent 72%); }
     .char-card[data-id="adrian"]:hover .ad3-flash, .char-card[data-id="adrian"].touch-active .ad3-flash { animation: none; }
     .char-card[data-id="adrian"].ad-bit .ad3-flash { animation: ad3Flash 0.4s ease-out forwards; }
     .char-card[data-id="adrian"]:hover .ad3-sh, .char-card[data-id="adrian"].touch-active .ad3-sh { animation: none; }
@@ -3994,6 +3994,84 @@
     .char-card[data-id="ashira"]:hover .ash-flame, .char-card[data-id="ashira"].touch-active .ash-flame { animation: ashFlame 0.28s ease-in-out infinite alternate; }
     @keyframes ashFlame { 0% { transform: scale(1, 1); opacity: 0.9; } 100% { transform: scale(1.3, 0.8) skewY(6deg); opacity: 1; } }
 
+
+    /* ---- R5 : crâne de T-rex de profil ; la mâchoire du bas pivote autour de sa charnière ---- */
+    .ad4-wrap { position: absolute; left: -26%; right: -121%; top: -42.3%; bottom: -21.7%; pointer-events: none; opacity: 0; z-index: 14; transform-origin: 20% 56%; overflow: visible; }
+    .ad4-front { filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.4)); }
+    .ad4-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ad4-j, .ad4-head { transform-box: view-box; will-change: transform; }
+    .ad4-j { transform-origin: 650px 346px; }
+    .ad4-head { transform-origin: 700px 346px; }
+    .ad4-up { transform: rotate(7deg); }
+    .ad4-lo { transform: rotate(-30deg); }
+    .char-card[data-id="adrian"]:hover .ad4-wrap, .char-card[data-id="adrian"].touch-active .ad4-wrap { opacity: 1; animation: ad4Rise 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+    .char-card[data-id="adrian"]:hover .ad4-up, .char-card[data-id="adrian"].touch-active .ad4-up { animation: ad4Up 5s linear infinite; }
+    .char-card[data-id="adrian"]:hover .ad4-lo, .char-card[data-id="adrian"].touch-active .ad4-lo { animation: ad4Lo 5s linear infinite; }
+    .char-card[data-id="adrian"]:hover .ad4-head, .char-card[data-id="adrian"].touch-active .ad4-head { animation: ad4Head 5s linear infinite; }
+    @keyframes ad4Rise { 0% { opacity: 0; transform: translateX(60px); } 100% { opacity: 1; transform: translateX(0); } }
+    /* crâne fixe : il se relève un peu pour ouvrir la gueule */
+    @keyframes ad4Up {
+      0%   { transform: rotate(7deg); animation-timing-function: ease-in-out; }
+      5%   { transform: rotate(8.5deg); }
+      8%   { transform: rotate(6.5deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+      12.5% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+      32%  { transform: rotate(0.6deg); animation-timing-function: ease-in-out; }
+      46%  { transform: rotate(7deg); }
+      72%  { transform: rotate(6deg); animation-timing-function: ease-in-out; }
+      100% { transform: rotate(7deg); }
+    }
+    /* mâchoire du bas : rotation autour de la charnière, ouverture lente, fermeture brutale */
+    @keyframes ad4Lo {
+      0%   { transform: rotate(-30deg); animation-timing-function: ease-in-out; }
+      4%   { transform: rotate(-33deg); }
+      7%   { transform: rotate(-29deg); }
+      9.5% { transform: rotate(-32deg); animation-timing-function: cubic-bezier(0.75, 0, 0.95, 0.35); }
+      12.5% { transform: rotate(0deg); animation-timing-function: ease-out; }
+      13.8% { transform: rotate(-4deg); animation-timing-function: ease-in; }
+      15%  { transform: rotate(0deg); }
+      32%  { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+      46%  { transform: rotate(-30deg); }
+      72%  { transform: rotate(-27deg); animation-timing-function: ease-in-out; }
+      100% { transform: rotate(-30deg); }
+    }
+    /* élan vers la fiche avant l'impact, puis secouage de proie */
+    @keyframes ad4Head {
+      0%   { transform: translateX(0) rotate(0deg); animation-timing-function: ease-in; }
+      6%   { transform: translateX(0) rotate(0deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+      12.5% { transform: translateX(-54px) rotate(0deg); }
+      14%  { transform: translateX(-50px) rotate(-3deg); }
+      17%  { transform: translateX(-60px) rotate(3.4deg); }
+      20%  { transform: translateX(-48px) rotate(-2.8deg); }
+      23%  { transform: translateX(-58px) rotate(2.4deg); }
+      26%  { transform: translateX(-52px) rotate(-1.6deg); }
+      29%  { transform: translateX(-54px) rotate(1deg); animation-timing-function: ease-in-out; }
+      46%  { transform: translateX(0) rotate(0deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    /* la fiche avalée disparaît entièrement */
+    .char-card[data-id="adrian"]:hover .card-inner, .char-card[data-id="adrian"].touch-active .card-inner { animation: ad4Hide 5s linear infinite; }
+    @keyframes ad4Hide { 0%, 12.2% { opacity: 1; } 13.2%, 32% { opacity: 0; } 42%, 100% { opacity: 1; } }
+    .ad4-flash { position: absolute; left: 8%; width: 42%; top: 50%; height: 12%; border-radius: 50%; opacity: 0; mix-blend-mode: screen; background: radial-gradient(ellipse, rgba(224, 247, 255, 0.95) 0%, rgba(56, 189, 248, 0.45) 45%, transparent 72%); }
+    .char-card[data-id="adrian"]:hover .ad4-flash, .char-card[data-id="adrian"].touch-active .ad4-flash { animation: ad4Flash 5s linear infinite; }
+    @keyframes ad4Flash { 0%, 11.8% { opacity: 0; transform: scale(0.5); } 13% { opacity: 1; transform: scale(1); } 20% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+    .ad4-debris { position: absolute; inset: 0; }
+    .ad4-sh { position: absolute; opacity: 0; background: linear-gradient(135deg, #7dd3fc 0%, #25456b 22%, #0b1626 100%); }
+    .char-card[data-id="adrian"]:hover .ad4-sh, .char-card[data-id="adrian"].touch-active .ad4-sh { animation: ad4Shard 5s cubic-bezier(0.2, 0.7, 0.4, 1) infinite; }
+    @keyframes ad4Shard {
+      0%, 12.2% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+      12.6% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+      19% { opacity: 1; transform: translate(calc(var(--dx) * 0.8), calc(var(--dy) * 0.9 - 16px)) rotate(calc(var(--r) * 0.6)); }
+      28% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 130px)) rotate(var(--r)); }
+      100% { opacity: 0; }
+    }
+    .char-card[data-id="adrian"]:hover, .char-card[data-id="adrian"].touch-active { animation: ad4Shake 5s linear infinite; }
+    @keyframes ad4Shake {
+      0%, 12.3% { transform: translate(0, 0); }
+      13% { transform: translate(-8px, 5px); } 14% { transform: translate(7px, -4px); } 16% { transform: translate(-5px, 3px); }
+      20% { transform: translate(3px, -2px); } 24% { transform: translate(-2px, 1px); }
+      28%, 100% { transform: translate(0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .ad4-up, .ad4-lo, .ad4-head, .ad4-sh, .ad4-flash { animation: none !important; } }
   </style>
 </head>
 <body class="pb-32 sm:pb-40 selection:bg-indigo-500/30 selection:text-white">
@@ -6412,163 +6490,52 @@
         const d = "M" + (x - b) + " " + y0
           + " C" + (x - b) + " " + (y0 + dir * L * 0.5) + " " + (x - b * 0.3 + lean * 0.8) + " " + (y0 + dir * L * 0.86) + " " + (x + lean) + " " + t
           + " C" + (x + b * 0.45 + lean * 0.6) + " " + (y0 + dir * L * 0.8) + " " + (x + b) + " " + (y0 + dir * L * 0.45) + " " + (x + b) + " " + y0 + " Z";
-        return '<path d="' + d + '" fill="url(#ad3Tooth)" stroke="#3a160e" stroke-width="1.3" stroke-linejoin="round"/>'
+        return '<path d="' + d + '" fill="url(#ad3Tooth)" stroke="#0b2545" stroke-width="1.3" stroke-linejoin="round"/>'
           + '<path d="M' + (x - b * 0.4) + ' ' + (y0 + dir * 4) + ' C' + (x - b * 0.35) + ' ' + (y0 + dir * L * 0.5) + ' ' + (x + lean * 0.5) + ' ' + (y0 + dir * L * 0.8) + ' ' + (x + lean - 0.5) + ' ' + (t - dir * 4) + '" stroke="#fff" stroke-opacity="0.85" stroke-width="1.5" stroke-linecap="round" fill="none"/>'
-          + '<path d="M' + (x + b * 0.15) + ' ' + (y0 + dir * 6) + ' l' + (b * 0.5) + ' ' + (dir * L * 0.18) + ' M' + (x + b * 0.2) + ' ' + (y0 + dir * L * 0.4) + ' l' + (b * 0.45) + ' ' + (dir * L * 0.14) + '" stroke="#8a6f4a" stroke-opacity="0.6" stroke-width="0.8" fill="none"/>';
+          + '<path d="M' + (x + b * 0.15) + ' ' + (y0 + dir * 6) + ' l' + (b * 0.5) + ' ' + (dir * L * 0.18) + ' M' + (x + b * 0.2) + ' ' + (y0 + dir * L * 0.4) + ' l' + (b * 0.45) + ' ' + (dir * L * 0.14) + '" stroke="#6b8fb5" stroke-opacity="0.6" stroke-width="0.8" fill="none"/>';
       }
       function buildAdrianRex() {
-        const GU = 222, GL = 230, rr = vxRand(2718);
-        const upT = [[152, 28, 8], [181, 36, 9.5], [212, 54, 12.5], [246, 64, 14.5], [282, 58, 13.5], [318, 46, 11.5], [352, 34, 9]];
-        const loT = [[160, 22, 6.4], [192, 30, 8], [226, 40, 10], [262, 40, 10.4], [300, 34, 9], [338, 26, 7.4]];
-        const upTeeth = upT.map(function (t) { return adrianTooth(t[0], GU - 10, t[1] + 10, t[2], 1, 5 + t[1] * 0.14); }).join("");
-        const loTeeth = loT.map(function (t) { return adrianTooth(t[0], GL + 10, t[1] + 10, t[2], -1, 5 + t[1] * 0.14); }).join("");
-        const lipPath = function (y, dir, x0, x1, xs, fill) {
-          // lèvre charnue : bord ondulé qui recouvre la racine de chaque dent
-          const th = 8, yb = y + dir * 5;
-          let d = "M" + x0 + " " + yb + " Q" + (x0 - 1) + " " + (y - dir * th) + " " + (x0 + 9) + " " + (y - dir * th) + " L" + (x1 - 18) + " " + (y - dir * th) + " Q" + (x1 + 2) + " " + (y - dir * th) + " " + x1 + " " + yb;
-          const xr = xs.slice().sort(function (m, n) { return n - m; });
-          let cur = x1;
-          xr.forEach(function (tx) {
-            d += " Q" + ((cur + tx) / 2).toFixed(1) + " " + (yb + dir * 6.5) + " " + (tx + 9).toFixed(1) + " " + (yb + dir * 1.5)
-              + " Q" + tx + " " + (yb - dir * 2.5) + " " + (tx - 9).toFixed(1) + " " + (yb + dir * 1.5);
-            cur = tx - 9;
-          });
-          d += " Q" + ((cur + x0) / 2).toFixed(1) + " " + (yb + dir * 6.5) + " " + x0 + " " + yb + " Z";
-          return '<path d="' + d + '" fill="' + fill + '" stroke="#2a0509" stroke-width="1.8" stroke-linejoin="round"/>'
-            + '<path d="M' + (x0 + 6) + ' ' + (y - dir * (th - 3.5)) + ' L' + (x1 - 6) + ' ' + (y - dir * (th - 3.5)) + '" stroke="#f26b4e" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>';
-        };
-        const gumUp = lipPath(GU, 1, 146, 372, upT.map(function (t) { return t[0]; }), "url(#ad3Lip)");
-        const gumLo = lipPath(GL, -1, 148, 360, loT.map(function (t) { return t[0]; }), "url(#ad3LipLo)");
-        const upSkull = "M144 222 C132 214 130 198 140 186 C152 174 172 168 198 160 C226 150 244 136 262 112 C282 90 318 86 358 96 C400 106 428 138 434 180 C438 208 430 236 412 252 L398 258 L380 250 C350 232 300 226 260 224 C220 224 182 223 144 222 Z";
-        const loSkull = "M144 230 C200 231 262 231 338 232 L402 238 C430 248 438 274 432 300 C422 324 392 336 356 332 C300 324 242 314 192 304 C160 298 136 284 132 262 C130 248 136 236 144 230 Z";
-        // écailles façon vitrail : petits arcs sombres, découpés par la forme du crâne
-        const scales = function (x0, x1, y0, y1, st) {
-          let d = "";
-          for (let y = y0, r = 0; y < y1; y += st * 0.8, r++) for (let x = x0 + (r % 2) * st / 2; x < x1; x += st) d += "M" + (x + (rr() - 0.5) * 2).toFixed(1) + " " + (y + (rr() - 0.5) * 2).toFixed(1) + " q" + (st * 0.5).toFixed(1) + " " + (st * 0.45).toFixed(1) + " " + st.toFixed(1) + " 0 ";
-          return d;
-        };
-        const up = '<path d="' + upSkull + '" fill="url(#ad3Sk)" stroke="#2a0509" stroke-width="2.4" stroke-linejoin="round"/>'
-          + '<g clip-path="url(#ad3ClipUp)"><path d="' + scales(130, 440, 90, 230, 15) + '" stroke="#3a070b" stroke-opacity="0.55" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
-          + '<path d="M150 188 C190 180 232 168 252 146 M270 100 C300 92 340 94 372 106 M300 176 C336 190 380 206 414 206 M232 134 C250 150 262 170 262 200 M396 128 C418 150 426 182 420 218" stroke="#2a0509" stroke-opacity="0.8" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
-          + '<path d="M170 176 C210 164 244 148 262 118 C290 98 330 96 360 104" stroke="#f26b4e" stroke-opacity="0.55" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
-          + '<path d="M254 124 C278 100 318 96 352 104 C358 114 352 124 338 124 C312 118 286 124 266 140 Z" fill="#8a1318" stroke="#2a0509" stroke-width="2" stroke-linejoin="round"/>'
-          + '<path d="M216 176 L270 168 L242 214 Z" fill="#3a0509" stroke="#2a0509" stroke-width="1.6" stroke-linejoin="round"/>'
-          + '<ellipse cx="160" cy="190" rx="7.5" ry="4" fill="#1a0205" transform="rotate(-16 160 190)"/><ellipse cx="160" cy="188" rx="9" ry="5.4" fill="none" stroke="#f08a7a" stroke-opacity="0.45" stroke-width="1.2" transform="rotate(-16 160 190)"/>'
-          + '<path d="M286 146 C284 126 324 124 328 146 C330 164 316 174 302 170 C292 168 287 160 286 146 Z" fill="#1a0205" stroke="#2a0509" stroke-width="2"/>'
-          + '<ellipse cx="306" cy="148" rx="9" ry="7.4" fill="url(#ad3Eye)"/><ellipse cx="307" cy="148" rx="2.2" ry="6.6" fill="#1a0a00"/><circle cx="309.5" cy="145" r="1.9" fill="#fff"/>'
-          + '<path d="M284 140 C296 128 318 128 330 140" stroke="#2a0509" stroke-width="3" stroke-linecap="round" fill="none"/>';
-        const lo = '<path d="' + loSkull + '" fill="url(#ad3SkLo)" stroke="#2a0509" stroke-width="2.4" stroke-linejoin="round"/>'
-          + '<g clip-path="url(#ad3ClipLo)"><path d="' + scales(128, 440, 228, 340, 15) + '" stroke="#2a0509" stroke-opacity="0.55" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
-          + '<path d="M150 276 C200 296 270 312 350 320 M300 238 C330 250 372 262 410 270 M200 256 C230 270 260 280 290 286" stroke="#2a0509" stroke-opacity="0.75" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>'
-          + '<path d="M170 231 C220 216 300 214 372 228 L372 238 L170 238 Z" fill="url(#ad3Tongue)" stroke="#3a0716" stroke-width="1"/>';
-        const neck = '<path d="M360 100 C420 70 560 80 620 200 L640 540 L300 540 C330 450 372 390 392 320 L404 250 Z" fill="url(#ad3Neck)" stroke="#2a0509" stroke-width="2.4"/>'
-          + '<g clip-path="url(#ad3ClipNeck)"><path d="' + scales(330, 640, 90, 520, 18) + '" stroke="#2a0509" stroke-opacity="0.5" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>';
+        // crâne de T-rex de profil, version squelette simplifiée ; museau vers la gauche (vers la fiche), charnière à (650,346)
+        const edgeY = function (x) { return 312 + Math.max(0, x - 40) * 0.034; };
+        const upX = [70, 110, 150, 195, 240, 290, 340, 395, 450, 505], upL = [32, 50, 60, 64, 62, 56, 48, 42, 34, 26], upB = [8, 10, 12, 13, 13, 12, 11, 10, 9, 8];
+        const loX = [62, 106, 152, 200, 250, 300], loL = [26, 36, 42, 42, 38, 32], loB = [7, 8.5, 9.5, 9.5, 9, 8];
+        let upTeeth = "", loTeeth = "";
+        upX.forEach(function (x, i) { upTeeth += adrianTooth(x, edgeY(x) - 8, upL[i] + 8, upB[i], 1, 4); });
+        loX.forEach(function (x, i) { loTeeth += adrianTooth(x, 344, loL[i] + 10, loB[i], -1, -3); });
+        const upP = "M20 300 C16 262 44 238 92 232 L300 214 C370 208 420 170 470 150 C520 130 580 138 640 120 C700 100 748 150 740 230 L735 330 L700 352 L650 346 L600 332 L330 322 L150 316 L40 312 Z";
+        const loP = "M650 332 L560 336 L330 336 L150 332 L40 330 C28 332 26 352 40 362 L80 376 L330 392 L520 408 C590 426 650 420 700 392 L722 356 L690 336 Z";
+        const hole = function (d) { return '<path d="' + d + '" fill="#07142d" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/>'; };
+        const up = '<path d="' + upP + '" fill="url(#ad4Sk)" stroke="#0b2545" stroke-width="3.6" stroke-linejoin="round"/>'
+          + hole("M520 200 C520 168 560 156 590 170 C612 182 614 214 598 232 C584 246 560 244 548 236 C532 226 520 216 520 200 Z")
+          + '<ellipse cx="566" cy="198" rx="10" ry="12" fill="url(#ad4Eye)"/><ellipse cx="566" cy="198" rx="2.4" ry="11" fill="#1a0a00"/>'
+          + hole("M356 272 L432 232 C446 240 452 266 446 286 Z")
+          + hole("M672 190 C690 176 716 190 716 222 C714 250 690 256 676 240 C664 226 662 200 672 190 Z")
+          + hole("M70 262 C70 250 100 248 108 260 C110 272 86 276 74 270 Z")
+          + '<ellipse cx="246" cy="262" rx="14" ry="8" fill="#07142d"/>'
+          + '<path d="M100 238 L300 220 C376 212 426 176 474 156" stroke="#ffffff" stroke-opacity="0.75" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+          + '<path d="M40 312 L600 332" stroke="#0b2545" stroke-width="3.4" fill="none"/>';
+        const lo = '<path d="' + loP + '" fill="url(#ad4SkLo)" stroke="#0b2545" stroke-width="3.6" stroke-linejoin="round"/>'
+          + hole("M430 372 C440 360 520 360 540 374 C528 388 450 388 430 372 Z")
+          + '<path d="M60 372 L330 386 L520 402" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3" fill="none" stroke-linecap="round"/>';
         const defs = '<defs>'
-          + '<linearGradient id="ad3Sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0452c"/><stop offset="40%" stop-color="#b3211b"/><stop offset="100%" stop-color="#6e0d12"/></linearGradient>'
-          + '<linearGradient id="ad3SkLo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a31a1a"/><stop offset="100%" stop-color="#520810"/></linearGradient>'
-          + '<linearGradient id="ad3Lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c42a20"/><stop offset="100%" stop-color="#8a1318"/></linearGradient>'
-          + '<linearGradient id="ad3LipLo" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#8a1318"/><stop offset="100%" stop-color="#b3211b"/></linearGradient>'
-          + '<linearGradient id="ad3Neck" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9a1a1a"/><stop offset="100%" stop-color="#3a0509"/></linearGradient>'
-          + '<linearGradient id="ad3Tooth" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fffbef"/><stop offset="55%" stop-color="#f0e4c4"/><stop offset="100%" stop-color="#b8a578"/></linearGradient>'
-          + '<linearGradient id="ad3Tongue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8485f"/><stop offset="100%" stop-color="#7a1429"/></linearGradient>'
-          + '<linearGradient id="ad3Mouth" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a0409"/><stop offset="100%" stop-color="#5a0b16"/></linearGradient>'
-          + '<radialGradient id="ad3Eye" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#fff7b0"/><stop offset="55%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></radialGradient>'
-          + '<clipPath id="ad3ClipUp"><path d="' + upSkull + '"/></clipPath><clipPath id="ad3ClipLo"><path d="' + loSkull + '"/></clipPath>'
-          + '<clipPath id="ad3ClipNeck"><path d="M360 100 C420 70 560 80 620 200 L640 540 L300 540 C330 450 372 390 392 320 L404 250 Z"/></clipPath>'
+          + '<linearGradient id="ad4Sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6f3ff"/><stop offset="55%" stop-color="#b4d4f2"/><stop offset="100%" stop-color="#7ea8d6"/></linearGradient>'
+          + '<linearGradient id="ad4SkLo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d6e9fb"/><stop offset="100%" stop-color="#8db4de"/></linearGradient>'
+          + '<linearGradient id="ad3Tooth" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#8fb0d0"/></linearGradient>'
+          + '<radialGradient id="ad4Eye" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#fff7b0"/><stop offset="55%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></radialGradient>'
           + '</defs>';
-        const back = '<svg viewBox="0 0 440 440" fill="none">' + defs + '<g class="ad3-head">' + neck + '<path class="ad3-wedge" d="M0 0" fill="url(#ad3Mouth)"/><g class="ad3-j up">' + upTeeth + '</g><g class="ad3-j lo">' + loTeeth + '</g><g class="ad3-j lo">' + lo + '</g><g class="ad3-j up">' + up + '</g></g></svg>';
-        const front = '<svg viewBox="0 0 440 440" fill="none"><g class="ad3-head"><g class="ad3-j up">' + gumUp + '</g><g class="ad3-j lo">' + gumLo + '</g></g></svg>';
-        const rnd = vxRand(88), N = adrianNotch();
+        const front = '<svg viewBox="0 0 760 620" preserveAspectRatio="none" fill="none" style="overflow:visible">' + defs
+          + '<g class="ad4-head"><g class="ad4-j ad4-lo">' + loTeeth + lo + '</g><g class="ad4-j ad4-up">' + upTeeth + up + '</g></g></svg>';
+        const rnd = vxRand(88);
         let sh = "";
-        for (let i = 0; i < 18; i++) {
-          const p = N[Math.floor(rnd() * N.length)];
-          const w = 8 + rnd() * 20, h = 7 + rnd() * 18;
+        for (let i = 0; i < 22; i++) {
+          const w = 8 + rnd() * 22, h = 7 + rnd() * 18, dirY = i % 2 ? 1 : -1;
           const tri = [[rnd() * 30, 0], [100, rnd() * 40], [rnd() * 100, 100], [0, 40 + rnd() * 50]];
           const poly = tri.slice(0, 3 + (rnd() > 0.5 ? 1 : 0)).map(function (q) { return q[0].toFixed(0) + "% " + q[1].toFixed(0) + "%"; }).join(",");
-          const upd = p[1] < AD_BITE_CY ? -1 : 1;
-          sh += '<i class="ad3-sh" style="left:' + p[0].toFixed(0) + 'px;top:' + p[1].toFixed(0) + 'px;width:' + w.toFixed(0) + 'px;height:' + h.toFixed(0) + 'px;clip-path:polygon(' + poly + ');--dx:' + (40 + rnd() * 160).toFixed(0) + 'px;--dy:' + (upd * (20 + rnd() * 70) - 10).toFixed(0) + 'px;--r:' + ((rnd() - 0.4) * 700).toFixed(0) + 'deg;--sd:' + (rnd() * 0.07).toFixed(2) + 's"></i>';
+          sh += '<i class="ad4-sh" style="left:' + (10 + rnd() * 40).toFixed(0) + '%;top:' + (48 + rnd() * 12).toFixed(0) + '%;width:' + w.toFixed(0) + 'px;height:' + h.toFixed(0) + 'px;clip-path:polygon(' + poly + ');--dx:' + ((rnd() - 0.6) * 300).toFixed(0) + 'px;--dy:' + (dirY * (30 + rnd() * 120)).toFixed(0) + 'px;--r:' + ((rnd() - 0.4) * 800).toFixed(0) + 'deg"></i>';
         }
-        return '<div class="ad3-wrap ad3-back" aria-hidden="true">' + back + '</div>'
-          + '<div class="ad3-wrap ad3-front" aria-hidden="true">' + front
-          + '<div class="ad3-flash"></div><div class="ad3-debris">' + sh + '</div></div>';
+        return '<div class="ad4-wrap ad4-front" aria-hidden="true">' + front + '<div class="ad4-flash"></div><div class="ad4-debris">' + sh + '</div></div>';
       }
 
-      /* Morsure pilotée image par image : approche, gueule grande ouverte, fermeture éclair, secousses */
-      (function initAdrianBite() {
-        const N = adrianNotch();
-        const ptsFor = function (push) {
-          const R = function (nx) { return "calc(100% + " + (nx - AD_BITE_CX + push).toFixed(1) + "px)"; };
-          const Y = function (ny) { return "calc(50% + " + (ny - AD_BITE_CY).toFixed(1) + "px)"; };
-          const pts = ["-60px -60px", "calc(100% + 60px) -60px", "calc(100% + 60px) " + Y(N[0][1])];
-          N.forEach(function (p) { pts.push(R(Math.min(p[0], AD_BITE_CX + 70)) + " " + Y(p[1])); });
-          pts.push("calc(100% + 60px) " + Y(N[N.length - 1][1]), "calc(100% + 60px) calc(100% + 60px)", "-60px calc(100% + 60px)");
-          return "polygon(" + pts.join(",") + ")";
-        };
-        const open = ptsFor(200);
-        const st = document.createElement("style");
-        st.textContent = ".char-card[data-id=\"adrian\"] .card-inner{clip-path:" + open + ";}"
-          + ".char-card[data-id=\"adrian\"]:hover .card-inner,.char-card[data-id=\"adrian\"].touch-active .card-inner{animation:none !important;}";
-        document.head.appendChild(st);
-        let card = null, inner = null, heads, ups, los, wedge, active = false, t0 = 0, minDx = 999, bit = false;
-        function bind() {
-          card = document.querySelector('.char-card[data-id="adrian"]');
-          if (!card) return;
-          inner = card.querySelector(".card-inner");
-          heads = card.querySelectorAll(".ad3-head"); ups = card.querySelectorAll(".ad3-j.up"); los = card.querySelectorAll(".ad3-j.lo");
-          wedge = card.querySelector(".ad3-wedge");
-        }
-        const rot = function (x, y, deg) {
-          const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - 385, dy = y - 238;
-          return (385 + dx * c - dy * s).toFixed(1) + " " + (238 + dx * s + dy * c).toFixed(1);
-        };
-        function pose(t) {
-          const GM = 36;
-          let dx, hr = 0, G;
-          if (t < 0.32) { const e = 1 - Math.pow(1 - t / 0.32, 3); dx = 120 + 110 * (1 - e); G = GM * e; }
-          else if (t < 0.4) { const k = Math.sin((t - 0.32) / 0.08 * Math.PI); dx = 120; G = GM + 1.4 * k * Math.sin((t - 0.32) * 120); hr = -1.6 * k; }
-          else if (t < 0.56) { const p = (t - 0.4) / 0.16; G = GM * (1 - p * p * p); dx = 120 - 126 * (1 - Math.pow(1 - p, 2.2)); hr = 1.2 * p; }
-          else {
-            const u = t - 0.56, dec = Math.exp(-u * 3.4);
-            dx = -6 + 24 * (1 - Math.exp(-u * 7)) + 8 * Math.sin(u * 34) * dec;
-            hr = 5 * Math.sin(u * 30) * dec + 1.2 * Math.exp(-u * 8);
-            G = 0.6 + 1.4 * Math.sin(u * 34) * dec;
-            if (u > 1.2) { dx = 18 + 1.5 * Math.sin(t * 2.2); hr = 0.4 * Math.sin(t * 1.7); G = 0.7 + 0.4 * Math.sin(t * 2.6); }
-          }
-          return { dx: dx, hr: hr, G: Math.max(0, G) };
-        }
-        function apply(t) {
-          const P = pose(t), tu = P.G * 0.28, tl = -P.G * 0.72;
-          const hT = "translate(" + P.dx.toFixed(1) + "px,0) rotate(" + P.hr.toFixed(2) + "deg)";
-          for (let i = 0; i < heads.length; i++) heads[i].style.transform = hT;
-          for (let i = 0; i < ups.length; i++) ups[i].style.transform = "rotate(" + tu.toFixed(2) + "deg)";
-          for (let i = 0; i < los.length; i++) los[i].style.transform = "rotate(" + tl.toFixed(2) + "deg)";
-          if (wedge) wedge.setAttribute("d", "M" + rot(146, 223, tu) + " L" + rot(392, 238, tu) + " L" + rot(392, 238, tl) + " L" + rot(146, 229, tl) + " Z");
-          if (P.dx < minDx) minDx = P.dx;
-          if (t < 1.8) inner.style.clipPath = ptsFor(Math.min(200, Math.max(-6, minDx) + 8));
-          if (!bit && t >= 0.53) { bit = true; card.classList.add("ad-bit"); }
-        }
-        function reset() {
-          active = false; bit = false; minDx = 999;
-          if (!card) return;
-          card.classList.remove("ad-bit");
-          inner.style.clipPath = "";
-          apply0();
-        }
-        function apply0() {
-          for (let i = 0; i < heads.length; i++) heads[i].style.transform = "translate(230px,0)";
-          for (let i = 0; i < ups.length; i++) ups[i].style.transform = "rotate(10deg)";
-          for (let i = 0; i < los.length; i++) los[i].style.transform = "rotate(-26deg)";
-        }
-        function frame(ts) {
-          requestAnimationFrame(frame);
-          if (!card || !card.isConnected) { bind(); if (!card) return; apply0(); }
-          const on = card.matches(":hover") || card.classList.contains("touch-active");
-          if (!on) { if (active) reset(); return; }
-          if (!active) { active = true; t0 = ts; }
-          apply((ts - t0) / 1000);
-        }
-        requestAnimationFrame(frame);
-      })();
 
       /* ---------- Ashira : tentacule métallique ondulante (morphing SMIL de courbes) ---------- */
       function buildAshiraTentacle(cfg, cls) {
