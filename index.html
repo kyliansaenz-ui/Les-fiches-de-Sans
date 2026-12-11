@@ -4072,6 +4072,82 @@
       28%, 100% { transform: translate(0, 0); }
     }
     @media (prefers-reduced-motion: reduce) { .ad4-up, .ad4-lo, .ad4-head, .ad4-sh, .ad4-flash { animation: none !important; } }
+
+    /* ---- R7 : fond noir + petites étoiles (léger : calques box-shadow, animation d'opacité seule) ---- */
+    .ambient-bg { background: radial-gradient(ellipse 90% 70% at 50% 35%, #070a12 0%, #02030a 60%, #000 100%); }
+    .ambient-bg::before, .ambient-bg::after { display: none; }
+    .ambient-aurora { display: none; }
+    .portal-mote { display: none; }
+    #seaCanvas { display: none; }
+    .star-layer { position: absolute; left: 0; top: 0; border-radius: 50%; background: transparent; animation: starTwinkle var(--sd, 5s) ease-in-out infinite alternate; }
+    @keyframes starTwinkle { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+    .shoot-star { position: absolute; width: 90px; height: 1px; opacity: 0; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.9)); transform: rotate(var(--sa, 24deg)); animation: shootStar 1.1s ease-out forwards; }
+    @keyframes shootStar { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 100% { opacity: 0; translate: 260px 120px; } }
+    @media (prefers-reduced-motion: reduce) { .star-layer { animation: none; } .shoot-star { display: none; } }
+
+    /* ---- R7 : décor intérieur des fiches + sections départagées ---- */
+    #modalDecor, #modalFx { position: sticky; top: 0; height: 0; pointer-events: none; }
+    #modalDecor { z-index: -1; }
+    #modalFx { z-index: 6; }
+    #modalDecor .md-in, #modalFx .md-in { position: absolute; left: 0; top: 0; width: 100%; height: 100dvh; overflow: hidden; }
+    @media (min-width: 640px) { #modalDecor .md-in, #modalFx .md-in { height: 88vh; } }
+    #modalDecor .md-bg { position: absolute; inset: 0; opacity: 0.9; }
+    #modalFx .md-parts { position: absolute; inset: 0; opacity: 0.85; }
+    .md-p { position: absolute; line-height: 1; white-space: nowrap; opacity: 0; will-change: transform, opacity; user-select: none; }
+    .md-p.md-up { bottom: -6%; animation: mdUp var(--d, 9s) linear var(--dl, 0s) infinite; }
+    .md-p.md-down { top: -8%; animation: mdDown var(--d, 9s) linear var(--dl, 0s) infinite; }
+    .md-p.md-float { animation: mdFloat var(--d, 7s) ease-in-out var(--dl, 0s) infinite; }
+    .md-p.md-dot { border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .md-p.md-drop { width: 5px; height: 9px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: currentColor; }
+    .md-p.md-ring { border: 1.5px solid currentColor; border-radius: 50%; }
+    .md-p.md-feather { width: 5px; height: 22px; border-radius: 50%; background: linear-gradient(180deg, currentColor, transparent); }
+    .md-p.md-conf { width: 6px; height: 11px; background: currentColor; }
+    .md-p.md-smoke { border-radius: 50%; background: currentColor; filter: blur(14px); }
+    .md-p.md-ash { width: 4px; height: 4px; background: currentColor; transform: rotate(40deg); }
+    @keyframes mdUp { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: var(--o, 0.7); } 85% { opacity: var(--o, 0.7); } 100% { opacity: 0; transform: translate(var(--dx, 20px), -100vh); } }
+    @keyframes mdDown { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 10% { opacity: var(--o, 0.7); } 88% { opacity: var(--o, 0.7); } 100% { opacity: 0; transform: translate(var(--dx, 20px), 105vh) rotate(var(--rot, 120deg)); } }
+    @keyframes mdFloat { 0%, 100% { opacity: 0; transform: translate(0, 0) scale(0.8); } 30%, 70% { opacity: var(--o, 0.6); transform: translate(var(--dx, 10px), -14px) scale(1); } 50% { opacity: calc(var(--o, 0.6) * 0.45); } }
+    #modalBox.modal-light-theme #modalDecor, #modalBox.modal-light-theme #modalFx { opacity: 0.6; }
+    @media (prefers-reduced-motion: reduce) { .md-p { animation: none !important; opacity: 0.3; } }
+
+    /* chapitres */
+    .dossier-root { gap: 1.35rem; }
+    .dossier-chapter { display: flex; align-items: center; gap: 0.9rem; margin: 0.5rem 0 -0.35rem; font-family: 'Cinzel', Georgia, serif; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.34em; text-transform: uppercase; color: var(--fiche-accent, #38bdf8); opacity: 0.95; }
+    .dossier-chapter::before, .dossier-chapter::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--fiche-accent, #38bdf8)); opacity: 0.55; }
+    .dossier-chapter::after { transform: scaleX(-1); }
+    .dossier-chapter > span::before, .dossier-chapter > span::after { content: var(--md-glyph, "✦"); margin: 0 0.6em; opacity: 0.8; letter-spacing: 0; }
+    .dossier-chapter-story { margin-top: 1.3rem; font-size: 0.8rem; }
+
+    /* sections : couleur propre à chaque rubrique, mélangée à l'accent du personnage */
+    .dossier-section { position: relative; --kc: var(--fiche-accent, #38bdf8); border-left: 3px solid var(--kc); border-radius: 0.35rem 1rem 1rem 0.35rem; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 0 0 1px color-mix(in srgb, var(--kc) 10%, transparent); }
+    .dossier-section.k-pouvoirs { --kc: color-mix(in srgb, var(--fiche-accent, #38bdf8) 55%, #f59e0b); }
+    .dossier-section.k-faiblesses { --kc: color-mix(in srgb, var(--fiche-accent, #38bdf8) 35%, #ef4444); }
+    .dossier-section.k-armes { --kc: color-mix(in srgb, var(--fiche-accent, #38bdf8) 40%, #94a3b8); }
+    .dossier-section.k-mental { --kc: color-mix(in srgb, var(--fiche-accent, #38bdf8) 45%, #a78bfa); }
+    .dossier-section.k-physique { --kc: color-mix(in srgb, var(--fiche-accent, #38bdf8) 45%, #34d399); }
+    .dossier-section.k-histoire { --kc: color-mix(in srgb, var(--fiche-accent, #38bdf8) 40%, #fde68a); }
+    .dossier-section-head { background: linear-gradient(90deg, color-mix(in srgb, var(--kc) 24%, transparent), transparent 88%); border-bottom-color: color-mix(in srgb, var(--kc) 28%, transparent); }
+    .dossier-section-title { color: var(--kc); }
+    .dossier-section-num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.7rem; height: 1.7rem; padding: 0 0.3rem; border-radius: 0.45rem; font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 800; color: var(--kc); border: 1px solid color-mix(in srgb, var(--kc) 55%, transparent); background: color-mix(in srgb, var(--kc) 14%, transparent); }
+    .dossier-section::after { content: var(--md-glyph, "✦"); position: absolute; right: 0.9rem; bottom: -0.6rem; font-size: 5.2rem; line-height: 1; color: var(--kc); opacity: 0.06; pointer-events: none; }
+    .dossier-section-body { position: relative; z-index: 1; }
+
+    /* cartes de pouvoirs / règles */
+    .dossier-power { padding: 0.7rem 0.9rem 0.8rem; border-radius: 0.8rem; border: 1px solid color-mix(in srgb, var(--kc) 32%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--kc) 11%, transparent), rgba(255, 255, 255, 0.015)); }
+    .dossier-power-name { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.28rem; font-family: 'Cinzel', Georgia, serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--kc); }
+    .dossier-power-name::before { content: ""; width: 0.5rem; height: 0.5rem; transform: rotate(45deg); background: var(--kc); box-shadow: 0 0 10px var(--kc); flex-shrink: 0; }
+    .dossier-power-text { line-height: 1.6; }
+
+    /* histoire : bloc « récit » distinct, rail de chronique + lettrine */
+    .dossier-section.k-histoire { background: linear-gradient(180deg, color-mix(in srgb, var(--kc) 9%, rgba(0, 0, 0, 0.18)), rgba(0, 0, 0, 0.1)); border-left-width: 4px; border-style: solid; border-color: color-mix(in srgb, var(--kc) 28%, transparent); border-left-color: var(--kc); box-shadow: 0 14px 38px rgba(0, 0, 0, 0.38), 0 0 40px color-mix(in srgb, var(--kc) 10%, transparent); }
+    .dossier-section.k-histoire .dossier-section-title { font-size: 1.02rem; letter-spacing: 0.14em; }
+    .dossier-section.k-histoire .dossier-section-body { padding: 1.2rem 1.25rem 1.3rem 1.6rem; gap: 0.95rem; font-family: Georgia, 'Times New Roman', serif; line-height: 1.8; }
+    .dossier-section.k-histoire .dossier-section-body::before { content: ""; position: absolute; left: 0.65rem; top: 1.3rem; bottom: 1.3rem; width: 0; border-left: 2px dotted color-mix(in srgb, var(--kc) 50%, transparent); }
+    .dossier-section.k-histoire .dossier-para { position: relative; }
+    .dossier-section.k-histoire .dossier-para::before { content: ""; position: absolute; left: -1.14rem; top: 0.72em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--kc); box-shadow: 0 0 10px var(--kc); }
+    .dossier-section.k-histoire .dossier-section-body > .dossier-para:first-child::first-letter { float: left; font-family: 'Cinzel', Georgia, serif; font-size: 3rem; line-height: 0.85; padding: 0.15rem 0.5rem 0 0; color: var(--kc); text-shadow: 0 0 14px color-mix(in srgb, var(--kc) 60%, transparent); }
+    #modalBox.modal-light-theme .dossier-section.k-histoire { background: linear-gradient(180deg, rgba(254, 243, 199, 0.7), rgba(255, 255, 255, 0.6)); }
+    #modalBox.modal-light-theme .dossier-power { background: rgba(255, 255, 255, 0.6); }
   </style>
 </head>
 <body class="pb-32 sm:pb-40 selection:bg-indigo-500/30 selection:text-white">
@@ -4242,7 +4318,9 @@
 
   <!-- Modale de fiche personnage (plein écran fluide sur mobile, centrée sur PC) -->
   <div id="modalBackdrop" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-md p-0 sm:p-6">
-    <article id="modalBox" class="relative w-full h-[100dvh] sm:h-auto sm:max-w-4xl sm:max-h-[88vh] overflow-y-auto rounded-none sm:rounded-2xl bg-[#0c101b] border-0 sm:border border-white/15 shadow-2xl">
+    <article id="modalBox" class="relative isolate w-full h-[100dvh] sm:h-auto sm:max-w-4xl sm:max-h-[88vh] overflow-y-auto rounded-none sm:rounded-2xl bg-[#0c101b] border-0 sm:border border-white/15 shadow-2xl">
+      <div id="modalDecor" aria-hidden="true"><div class="md-in"><div class="md-bg"></div></div></div>
+      <div id="modalFx" aria-hidden="true"><div class="md-in"><div class="md-parts"></div></div></div>
       <!-- En-tête sticky optimisé mobile & PC -->
       <div id="modalHeader" class="sticky top-0 z-20 flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 bg-[#0c101b]/95 backdrop-blur-md border-b border-white/10">
         <div class="min-w-0 flex-1">
@@ -4652,9 +4730,50 @@
       })();
 
       /* =====================================================================
+         0b'. CIEL ÉTOILÉ : fond noir, petites étoiles scintillantes, étoile filante rare
+         ===================================================================== */
+      (function initStarfield() {
+        const host = document.getElementById("ambientParticles");
+        if (!host) return;
+        const small = window.innerWidth < 640;
+        const rnd = Math.random;
+        const cols = ["#ffffff", "#ffffff", "#cfe3ff", "#fff2d6"];
+        const layers = [{ n: small ? 70 : 130, px: 1, d: 6.5 }, { n: small ? 26 : 48, px: 1.6, d: 4.2 }, { n: small ? 8 : 16, px: 2.4, d: 3 }];
+        layers.forEach(function (L, li) {
+          const el = document.createElement("i");
+          el.className = "star-layer";
+          el.style.width = L.px + "px"; el.style.height = L.px + "px";
+          el.style.setProperty("--sd", L.d + "s");
+          el.style.animationDelay = (-rnd() * L.d).toFixed(1) + "s";
+          const sh = [];
+          for (let i = 0; i < L.n; i++) {
+            const c = cols[(rnd() * cols.length) | 0];
+            sh.push((rnd() * 100).toFixed(1) + "vw " + (rnd() * 100).toFixed(1) + "vh " + (li === 2 ? "1px " : "0 ") + c);
+          }
+          el.style.boxShadow = sh.join(",");
+          host.appendChild(el);
+        });
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        function shoot() {
+          if (!document.hidden) {
+            const st = document.createElement("i");
+            st.className = "shoot-star";
+            st.style.left = (rnd() * 70).toFixed(0) + "%"; st.style.top = (rnd() * 40).toFixed(0) + "%";
+            st.style.setProperty("--sa", (18 + rnd() * 16).toFixed(0) + "deg");
+            host.appendChild(st);
+            setTimeout(function () { st.remove(); }, 1300);
+          }
+          setTimeout(shoot, 9000 + rnd() * 14000);
+        }
+        setTimeout(shoot, 4000);
+      })();
+
+      /* =====================================================================
          0b. FOND MARIN SOMBRE : abysses, poissons qui fuient le curseur, baudroies, méduses, requin lointain
          ===================================================================== */
       (function initSeaLife() {
+        return; /* fond marin remplacé par le ciel étoilé (initStarfield) */
         const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const cv = document.createElement("canvas");
         cv.id = "seaCanvas";
@@ -5724,6 +5843,24 @@
         return "✦";
       }
 
+      function getSectionKind(title) {
+        const t = title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (t.indexOf("histoire") !== -1 || t.indexOf("historique") !== -1) return "histoire";
+        if (t.indexOf("pouvoir") !== -1 || t.indexOf("capacit") !== -1) return "pouvoirs";
+        if (t.indexOf("faible") !== -1 || t.indexOf("contrainte") !== -1 || t.indexOf("limite") !== -1) return "faiblesses";
+        if (t.indexOf("arme") !== -1 || t.indexOf("equipement") !== -1) return "armes";
+        if (t.indexOf("mental") !== -1 || t.indexOf("caract") !== -1) return "mental";
+        if (t.indexOf("physique") !== -1 || t.indexOf("apparence") !== -1) return "physique";
+        return "autre";
+      }
+
+      function toRoman(n) {
+        const m = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+        let r = "";
+        m.forEach(function (q) { while (n >= q[0]) { r += q[1]; n -= q[0]; } });
+        return r;
+      }
+
       function isIdentityKey(label) {
         const l = label.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         return /^(ancien nom et prenom|nom \(suppose\)|nom|prenom|surnom actuelle|surnom|age|taille \/ poids|tailles et poids|taille et poids|occupation|race|section|statut)$/.test(l);
@@ -5970,12 +6107,21 @@
         }
 
         // 3. Cartes de sections structurées
-        sections.forEach(function (sec) {
-          if (!sec.blocks.length) return;
-          html += '<section id="' + sec.id + '" class="dossier-section">';
+        const shown = sections.filter(function (x) { return x.blocks.length; });
+        const histSec = shown.filter(function (x) { return getSectionKind(x.title) === "histoire"; })[0];
+        const histPos = histSec ? shown.indexOf(histSec) : -1;
+        shown.forEach(function (sec, si) {
+          const kind = getSectionKind(sec.title);
+          if (histSec) {
+            if (si === 0 && histPos > 0) html += '<div class="dossier-chapter"><span>Le dossier</span></div>';
+            if (si === histPos) html += '<div class="dossier-chapter dossier-chapter-story"><span>Le récit</span></div>';
+            if (si === histPos + 1) html += '<div class="dossier-chapter"><span>Annexes</span></div>';
+          }
+          html += '<section id="' + sec.id + '" class="dossier-section k-' + kind + '" data-kind="' + kind + '">';
           html +=
             '<div class="dossier-section-head">' +
               '<div class="dossier-section-title-wrap">' +
+                '<span class="dossier-section-num">' + toRoman(si + 1) + "</span>" +
                 '<span class="dossier-section-icon">' + getSectionIcon(sec.title) + "</span>" +
                 '<h4 class="dossier-section-title">' + escapeHtml(sec.title) + "</h4>" +
               "</div>" +
@@ -5996,6 +6142,7 @@
             }
 
             const line = blk.text;
+            if (/^\(?\s*\d+\s*(?:ou|à|a|-)\s*\d+\s*lignes?\s*(?:minimum|min\.?)?\s*\)?\s*\.?$/i.test(line)) return;
 
             // URL seule sur une ligne -> Gros bouton d'action stylisé
             if (/^(?:https?:\/\/|www\.)\S+$/i.test(line)) {
@@ -6027,6 +6174,13 @@
               return;
             }
 
+            if (kind === "pouvoirs" || kind === "faiblesses" || kind === "armes" || kind === "autre") {
+              const pm = line.match(/^([^:.!?«"“\-–—][^:.!?]{1,42}?)\s*:\s+(\S[\s\S]*)$/);
+              if (pm && !/^(?:https?|www)/i.test(pm[1])) {
+                html += '<div class="dossier-power"><div class="dossier-power-name">' + formatInlineMarkdownHtml(pm[1], accent) + '</div><div class="dossier-power-text">' + formatInlineMarkdownHtml(pm[2], accent) + "</div></div>";
+                return;
+              }
+            }
             html += '<p class="dossier-para">' + formatInlineMarkdownHtml(line, accent) + "</p>";
           });
           html += "</div></section>";
@@ -8592,10 +8746,106 @@
         };
       }
 
+      /* =====================================================================
+         DÉCOR INTÉRIEUR DES FICHES : un thème par personnage (fond + particules)
+         t: up (monte) / down (tombe) / float (flotte et clignote) ; sh: forme CSS ; g: glyphes ; c: couleurs ; s: taille ; d: durée
+         ===================================================================== */
+      const MD_THEMES = {
+        fear: { glyph: "◉", bg: "radial-gradient(ellipse 70% 50% at 15% 105%, rgba(0,240,255,.16), transparent 60%), radial-gradient(ellipse 50% 40% at 95% 0%, rgba(0,100,150,.18), transparent 60%)",
+          p: [{ t: "up", n: 12, sh: "dot", c: ["#22d3ee", "#67e8f9"], s: [2, 4], d: [8, 14] }, { t: "float", n: 7, g: ["◉"], c: ["#22d3ee"], s: [14, 22], d: [4, 8], o: 0.55 }] },
+        millenia: { glyph: "⚔", bg: "radial-gradient(ellipse 80% 45% at 50% 110%, rgba(234,88,12,.28), transparent 65%), repeating-linear-gradient(60deg, rgba(251,146,60,.035) 0 2px, transparent 2px 22px)",
+          p: [{ t: "up", n: 20, sh: "dot", c: ["#fb923c", "#f97316", "#fcd34d"], s: [2, 5], d: [5, 10] }] },
+        dartheus: { glyph: "⌖", bg: "repeating-linear-gradient(0deg, rgba(225,29,72,.06) 0 1px, transparent 1px 4px), linear-gradient(90deg, rgba(225,29,72,.05) 1px, transparent 1px) 0 0/46px 46px, radial-gradient(ellipse 60% 40% at 90% 100%, rgba(225,29,72,.2), transparent 65%)",
+          p: [{ t: "float", n: 10, g: ["01", "10", "▮", "▪", "//"], c: ["#fb7185", "#e11d48"], s: [11, 16], d: [5, 9], o: 0.5 }, { t: "up", n: 8, sh: "dot", c: ["#fb7185", "#fde68a"], s: [2, 3], d: [3, 6] }] },
+        adrian: { glyph: "❄", bg: "radial-gradient(ellipse 80% 40% at 50% -8%, rgba(125,211,252,.22), transparent 65%), radial-gradient(ellipse 60% 40% at 0% 100%, rgba(56,189,248,.14), transparent 60%)",
+          p: [{ t: "down", n: 24, g: ["❄", "❅", "·", "❆"], c: ["#e0f2fe", "#bae6fd", "#7dd3fc"], s: [8, 18], d: [8, 15], o: 0.75 }] },
+        xenomorphe: { glyph: "☣", bg: "repeating-linear-gradient(90deg, rgba(132,204,22,.055) 0 2px, transparent 2px 20px), radial-gradient(ellipse 70% 40% at 50% 0%, rgba(101,163,13,.2), transparent 65%)",
+          p: [{ t: "down", n: 13, sh: "drop", c: ["#84cc16", "#a3e635"], s: [1, 1], d: [4, 8], o: 0.8 }, { t: "up", n: 6, sh: "ring", c: ["#a3e635"], s: [6, 12], d: [8, 13], o: 0.45 }] },
+        ashira: { glyph: "☠", bg: "radial-gradient(ellipse 70% 45% at 85% 105%, rgba(220,38,38,.3), transparent 62%), radial-gradient(ellipse 50% 35% at 5% 0%, rgba(245,158,11,.12), transparent 60%)",
+          p: [{ t: "up", n: 16, sh: "dot", c: ["#f59e0b", "#dc2626", "#fbbf24"], s: [2, 4], d: [6, 11] }, { t: "float", n: 4, g: ["☠", "✦"], c: ["#f5e6c8"], s: [14, 20], d: [6, 10], o: 0.25 }] },
+        eden: { glyph: "❀", bg: "radial-gradient(ellipse 70% 40% at 15% 0%, rgba(244,114,182,.2), transparent 60%), radial-gradient(ellipse 60% 45% at 90% 100%, rgba(74,222,128,.16), transparent 62%)",
+          p: [{ t: "down", n: 18, g: ["❀", "✿", "❁", "✾"], c: ["#f9a8d4", "#fbcfe8", "#86efac", "#fda4af"], s: [10, 20], d: [9, 16], o: 0.75 }] },
+        kaelyn: { glyph: "⌖", bg: "linear-gradient(90deg, rgba(16,185,129,.06) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(0deg, rgba(16,185,129,.06) 1px, transparent 1px) 0 0/40px 40px, radial-gradient(ellipse 60% 40% at 50% 100%, rgba(16,185,129,.2), transparent 65%)",
+          p: [{ t: "float", n: 9, g: ["+", "⌖", "◦"], c: ["#34d399", "#6ee7b7"], s: [14, 24], d: [5, 9], o: 0.5 }, { t: "up", n: 6, sh: "dot", c: ["#6ee7b7"], s: [2, 3], d: [6, 10] }] },
+        mark: { glyph: "?", bg: "radial-gradient(ellipse 60% 45% at 20% 100%, rgba(249,115,22,.22), transparent 62%), radial-gradient(ellipse 55% 40% at 85% 0%, rgba(168,85,247,.2), transparent 60%)",
+          p: [{ t: "up", n: 7, sh: "smoke", c: ["#a855f7", "#f97316", "#6b21a8"], s: [30, 60], d: [10, 16], o: 0.22 }, { t: "float", n: 8, g: ["?", "¿", "?!"], c: ["#fdba74", "#d8b4fe"], s: [16, 30], d: [5, 9], o: 0.5 }] },
+        sam: { glyph: "◉", bg: "radial-gradient(ellipse 70% 50% at 50% 110%, rgba(127,29,29,.5), transparent 62%), radial-gradient(ellipse 60% 40% at 0% 0%, rgba(220,38,38,.14), transparent 60%)",
+          p: [{ t: "float", n: 12, g: ["◉", "◍", "⊙"], c: ["#ef4444", "#dc2626"], s: [12, 26], d: [3, 7], o: 0.7 }, { t: "down", n: 7, sh: "drop", c: ["#050507", "#7f1d1d"], s: [1, 1], d: [5, 9], o: 0.9 }] },
+        eragon: { glyph: "⛓", bg: "repeating-linear-gradient(45deg, rgba(212,175,55,.045) 0 2px, transparent 2px 16px), repeating-linear-gradient(-45deg, rgba(212,175,55,.035) 0 2px, transparent 2px 16px), radial-gradient(ellipse 70% 40% at 50% 100%, rgba(180,83,9,.22), transparent 65%)",
+          p: [{ t: "up", n: 16, sh: "dot", c: ["#fcd34d", "#d4af37", "#fde68a"], s: [1.5, 3.5], d: [8, 14], o: 0.75 }, { t: "float", n: 5, g: ["⛓", "∞", "◊"], c: ["#d4af37"], s: [16, 24], d: [6, 10], o: 0.3 }] },
+        trent: { glyph: "{ }", bg: "repeating-linear-gradient(0deg, rgba(34,197,94,.05) 0 1px, transparent 1px 3px), radial-gradient(ellipse 70% 40% at 50% 0%, rgba(6,182,212,.14), transparent 60%)",
+          p: [{ t: "down", n: 26, g: ["0", "1", "ｦ", "ﾊ", "ﾐ", "ﾘ", "7", "Z"], c: ["#22c55e", "#4ade80", "#06b6d4"], s: [11, 15], d: [4, 8], o: 0.6 }] },
+        victor: { glyph: "✠", bg: "radial-gradient(ellipse 70% 40% at 50% -6%, rgba(153,27,27,.4), transparent 62%), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(120,20,40,.3), transparent 60%)",
+          p: [{ t: "float", n: 8, g: ["🦇"], c: ["#7f1d1d"], s: [14, 26], d: [6, 11], o: 0.5 }, { t: "down", n: 9, sh: "drop", c: ["#b91c1c", "#ef4444"], s: [1, 1], d: [6, 11], o: 0.8 }] },
+        morrigan: { glyph: "⚜", bg: "radial-gradient(ellipse 70% 45% at 50% 0%, rgba(148,163,184,.18), transparent 62%), radial-gradient(ellipse 60% 40% at 0% 100%, rgba(15,23,42,.6), transparent 60%)",
+          p: [{ t: "down", n: 14, sh: "feather", c: ["#e2e8f0", "#94a3b8", "#475569"], s: [1, 1], d: [9, 16], o: 0.55 }, { t: "float", n: 4, g: ["⚜"], c: ["#cbd5e1"], s: [18, 28], d: [7, 11], o: 0.2 }] },
+        clara: { glyph: "◎", bg: "repeating-linear-gradient(0deg, rgba(239,68,68,.045) 0 1px, transparent 1px 5px), radial-gradient(ellipse 60% 45% at 80% 100%, rgba(239,68,68,.22), transparent 62%)",
+          p: [{ t: "float", n: 8, g: ["◎", "◉", "⊙"], c: ["#ef4444", "#fca5a5"], s: [12, 24], d: [4, 8], o: 0.6 }, { t: "up", n: 8, sh: "dot", c: ["#f87171"], s: [2, 3], d: [5, 9] }] },
+        bane: { glyph: "✚", bg: "radial-gradient(ellipse 70% 45% at 50% 105%, rgba(74,222,128,.2), transparent 62%), radial-gradient(ellipse 50% 35% at 0% 0%, rgba(55,65,81,.5), transparent 60%)",
+          p: [{ t: "up", n: 12, sh: "ring", c: ["#4ade80", "#86efac"], s: [6, 16], d: [7, 13], o: 0.5 }, { t: "float", n: 5, g: ["✚", "☣"], c: ["#4ade80"], s: [14, 22], d: [6, 10], o: 0.3 }] },
+        sol: { glyph: "☀", bg: "conic-gradient(from 200deg at 88% -6%, rgba(251,191,36,.34), transparent 10%, rgba(251,191,36,.22) 20%, transparent 30%, rgba(251,191,36,.18) 40%, transparent 52%), radial-gradient(ellipse 60% 40% at 10% 100%, rgba(186,230,253,.3), transparent 60%)",
+          p: [{ t: "down", n: 10, sh: "feather", c: ["#fde68a", "#fbbf24", "#fff"], s: [1, 1], d: [9, 15], o: 0.7 }, { t: "up", n: 12, g: ["✦", "✧", "·"], c: ["#f59e0b", "#fbbf24"], s: [10, 18], d: [7, 12], o: 0.7 }] },
+        naito: { glyph: ">_", bg: "repeating-linear-gradient(0deg, rgba(148,163,184,.06) 0 1px, transparent 1px 4px), radial-gradient(ellipse 60% 40% at 90% 100%, rgba(239,68,68,.16), transparent 62%)",
+          p: [{ t: "float", n: 10, g: [">_", "//", "0x", "::", "[ ]", "ERR"], c: ["#94a3b8", "#f87171"], s: [11, 15], d: [5, 9], o: 0.5 }] },
+        hunterfall: { glyph: "⚡", bg: "radial-gradient(ellipse 60% 40% at 15% 0%, rgba(59,130,246,.22), transparent 62%), radial-gradient(ellipse 70% 40% at 85% 105%, rgba(180,83,9,.3), transparent 62%)",
+          p: [{ t: "float", n: 6, g: ["⚡", "ϟ"], c: ["#fbbf24", "#60a5fa"], s: [18, 30], d: [2.5, 5], o: 0.7 }, { t: "up", n: 12, sh: "dot", c: ["#f59e0b", "#93c5fd"], s: [2, 3.5], d: [4, 8] }] },
+        darcy: { glyph: "🔥", bg: "radial-gradient(ellipse 80% 45% at 50% 108%, rgba(220,38,38,.3), transparent 62%), radial-gradient(ellipse 50% 40% at 0% 0%, rgba(120,53,15,.25), transparent 60%)",
+          p: [{ t: "up", n: 16, sh: "dot", c: ["#f97316", "#ef4444", "#fbbf24"], s: [2, 4], d: [5, 10] }, { t: "down", n: 9, sh: "ash", c: ["#9ca3af", "#6b7280"], s: [1, 1], d: [8, 14], o: 0.5 }] },
+        joyce: { glyph: "✦", bg: "radial-gradient(ellipse 60% 40% at 20% 0%, rgba(251,191,36,.28), transparent 62%), radial-gradient(ellipse 60% 40% at 90% 100%, rgba(253,224,71,.22), transparent 60%)",
+          p: [{ t: "down", n: 24, sh: "conf", c: ["#f59e0b", "#ef4444", "#3b82f6", "#10b981", "#ec4899"], s: [1, 1], d: [6, 11], o: 0.85 }, { t: "float", n: 5, g: ["✦", "✧"], c: ["#f59e0b"], s: [16, 26], d: [4, 8], o: 0.6 }] },
+        amelia: { glyph: "⚠", bg: "repeating-linear-gradient(135deg, rgba(239,68,68,.08) 0 14px, transparent 14px 28px) 0 0/100% 46px no-repeat, repeating-linear-gradient(135deg, rgba(239,68,68,.08) 0 14px, transparent 14px 28px) 0 100%/100% 46px no-repeat, radial-gradient(ellipse 60% 40% at 50% 50%, rgba(127,29,29,.22), transparent 65%)",
+          p: [{ t: "float", n: 7, g: ["⚠", "ACCÈS REFUSÉ", "■"], c: ["#ef4444", "#fca5a5"], s: [12, 22], d: [3, 7], o: 0.55 }] }
+      };
+
+      function applyModalDecor(perso) {
+        const root = document.getElementById("modalDecor");
+        if (!root) return;
+        const bgEl = root.querySelector(".md-bg"), pEl = document.querySelector("#modalFx .md-parts");
+        const acc = perso.accent || (perso.palette && perso.palette[1]) || "#38bdf8";
+        let th = MD_THEMES[perso.id];
+        if (!th) th = { glyph: "✦", bg: "radial-gradient(ellipse 70% 45% at 15% 0%, " + hexToRgba(acc, 0.2) + ", transparent 62%), radial-gradient(ellipse 60% 40% at 90% 100%, " + hexToRgba(acc, 0.16) + ", transparent 62%)",
+          p: [{ t: "up", n: 12, sh: "dot", c: [acc], s: [2, 4], d: [7, 13] }, { t: "float", n: 6, g: ["✦", "✧"], c: [acc], s: [14, 22], d: [5, 9], o: 0.4 }] };
+        modalBox.style.setProperty("--md-glyph", JSON.stringify(th.glyph));
+        bgEl.style.background = th.bg;
+        pEl.textContent = "";
+        const small = window.innerWidth < 640;
+        const rnd = function (a, b) { return a + Math.random() * (b - a); };
+        const frag = document.createDocumentFragment();
+        th.p.forEach(function (sp) {
+          const n = Math.round(sp.n * (small ? 0.6 : 1));
+          for (let i = 0; i < n; i++) {
+            const el = document.createElement("i");
+            const col = sp.c[i % sp.c.length];
+            let cls = "md-p md-" + sp.t;
+            el.style.color = col;
+            if (sp.g) {
+              el.textContent = sp.g[(Math.random() * sp.g.length) | 0];
+              el.style.fontSize = rnd(sp.s[0], sp.s[1]).toFixed(0) + "px";
+              el.style.fontStyle = "normal";
+            } else if (sp.sh) {
+              cls += " md-" + sp.sh;
+              if (sp.sh === "dot" || sp.sh === "ring" || sp.sh === "smoke") { const z = rnd(sp.s[0], sp.s[1]).toFixed(1); el.style.width = el.style.height = z + "px"; }
+              else if (sp.sh === "feather") { el.style.setProperty("--rot", rnd(-200, 200).toFixed(0) + "deg"); }
+              else if (sp.sh === "conf") { el.style.setProperty("--rot", rnd(-540, 540).toFixed(0) + "deg"); }
+            }
+            el.className = cls;
+            el.style.left = rnd(2, 96).toFixed(1) + "%";
+            if (sp.t === "float") el.style.top = rnd(6, 90).toFixed(1) + "%";
+            el.style.setProperty("--d", rnd(sp.d[0], sp.d[1]).toFixed(1) + "s");
+            el.style.setProperty("--dl", (-Math.random() * sp.d[1]).toFixed(1) + "s");
+            el.style.setProperty("--dx", rnd(-50, 50).toFixed(0) + "px");
+            if (sp.o) el.style.setProperty("--o", sp.o);
+            frag.appendChild(el);
+          }
+        });
+        pEl.appendChild(frag);
+      }
+
       function openCharacterModal(perso) {
         activeCharacter = perso;
         modalBox.dataset.char = perso.id;
         applyModalPaletteTheme(perso);
+        applyModalDecor(perso);
         modalTitle.textContent = perso.nom;
         modalBadge.textContent = perso.badge;
 
