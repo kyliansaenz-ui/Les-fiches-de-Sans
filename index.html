@@ -4139,6 +4139,7 @@
     .dossier-power-name { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.28rem; font-family: 'Cinzel', Georgia, serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--kc); }
     .dossier-power-name::before { content: ""; width: 0.5rem; height: 0.5rem; transform: rotate(45deg); background: var(--kc); box-shadow: 0 0 10px var(--kc); flex-shrink: 0; }
     .dossier-power-text { line-height: 1.6; }
+    .dossier-power-more { margin: 0.7rem 0 0; line-height: 1.7; }
 
     /* histoire : bloc « récit » distinct, rail de chronique + lettrine */
     .dossier-section.k-histoire { background: linear-gradient(180deg, color-mix(in srgb, var(--kc) 9%, rgba(0, 0, 0, 0.18)), rgba(0, 0, 0, 0.1)); border-left-width: 4px; border-style: solid; border-color: color-mix(in srgb, var(--kc) 28%, transparent); border-left-color: var(--kc); box-shadow: 0 14px 38px rgba(0, 0, 0, 0.38), 0 0 40px color-mix(in srgb, var(--kc) 10%, transparent); }
@@ -6371,7 +6372,7 @@
           }
 
           const sec = currentSection || ensureSection("Présentation & Récit");
-          sec.blocks.push({ type: "line", text: trimmed });
+          sec.blocks.push({ type: "line", text: trimmed, adj: i > 0 && !!lines[i - 1].trim() });
         }
 
         flushBackticks();
@@ -6466,6 +6467,14 @@
             const line = blk.text;
             if (/^\(?\s*\d+\s*(?:ou|à|a|-)\s*\d+\s*lignes?\s*(?:minimum|min\.?)?\s*\)?\s*\.?$/i.test(line)) return;
 
+            /* suite d'une carte de pouvoir : ligne « + texte » (toujours), ou ligne collée juste dessous (sans ligne vide) */
+            const plusM = line.match(/^\+\s+(\S[\s\S]*)$/);
+            if (html.slice(-9) === "<!--pw-->" && (plusM || (blk.adj && cardsOn && !cardMatch(line) && !/^(?:💀|🔪|🩸|💨|⏳|🕰️|Palier\s*\d|✔|🚫|✅|❌|■|📁|🧱|[-–—]\s*\S|https?:|www\.)/i.test(line)))) {
+              html = html.slice(0, -21) + '<p class="dossier-power-more">' + formatInlineMarkdownHtml(plusM ? plusM[1] : line, accent) + "</p></div></div><!--pw-->";
+              return;
+            }
+            if (plusM) { html += '<p class="dossier-para">' + formatInlineMarkdownHtml(plusM[1], accent) + "</p>"; return; }
+
             // URL seule sur une ligne -> Gros bouton d'action stylisé
             if (/^(?:https?:\/\/|www\.)\S+$/i.test(line)) {
               html += buildCtaButtonHtml(line, persoName);
@@ -6499,7 +6508,7 @@
             if (cardsOn) {
               const pm = cardMatch(line);
               if (pm) {
-                html += '<div class="dossier-power"><div class="dossier-power-name">' + formatInlineMarkdownHtml(pm[1], accent) + '</div><div class="dossier-power-text">' + formatInlineMarkdownHtml(pm[2], accent) + "</div></div>";
+                html += '<div class="dossier-power"><div class="dossier-power-name">' + formatInlineMarkdownHtml(pm[1], accent) + '</div><div class="dossier-power-text">' + formatInlineMarkdownHtml(pm[2], accent) + "</div></div><!--pw-->";
                 return;
               }
             }
